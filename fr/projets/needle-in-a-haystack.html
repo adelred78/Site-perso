@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- Page générée par scripts/build.mjs : modifier src/ ou data/, puis relancer « node scripts/build.mjs ». -->
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Needle in a Haystack — Adel Redjemi</title>
+    <meta name="description" content="Une enquête passive en sources ouvertes, menée à deux : 113 entrées de journal, 111 captures indexées et contrôlées par empreinte SHA-256, un rapport et une carte des relations." />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
+    <script>
+      (function (d) {
+        d.classList.add('js');
+        try {
+          if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light';
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+
+    <link rel="canonical" href="https://adelredjemi.vercel.app/fr/projets/needle-in-a-haystack" />
+    <link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/projets/needle-in-a-haystack" />
+    <link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/projects/needle-in-a-haystack" />
+    <link rel="alternate" hreflang="x-default" href="https://adelredjemi.vercel.app/fr/projets/needle-in-a-haystack" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Needle in a Haystack — Enquête OSINT" />
+    <meta property="og:description" content="Une enquête menée uniquement à partir de sources publiques, où chaque affirmation renvoie à une preuve." />
+    <meta property="og:url" content="https://adelredjemi.vercel.app/fr/projets/needle-in-a-haystack" />
+    <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/needle-in-a-haystack/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Needle in a Haystack — Enquête OSINT" />
+    <meta name="twitter:description" content="Une enquête menée uniquement à partir de sources publiques, où chaque affirmation renvoie à une preuve." />
+    <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/projects/needle-in-a-haystack/og.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+    <link rel="icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" />
+
+    <link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/project.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="header" data-header>
+      <div class="wrap header__in">
+        <a class="header__logo" href="/fr/">Adel REDJEMI</a>
+        <nav class="nav" id="nav" data-nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="/fr/">Accueil</a></li>
+            <li><a href="/fr/projets" aria-current="true">Projets</a></li>
+            <li><a href="/fr/certifications">Certifications</a></li>
+            <li><a href="/fr/a-propos">À propos</a></li>
+            <li><a href="/fr/contact">Contact</a></li>
+            <li class="nav__lang"><a href="/en/projects/needle-in-a-haystack" hreflang="en" lang="en">View in English</a></li>
+          </ul>
+        </nav>
+        <div class="header__tools">
+          <p class="lang"><span aria-hidden="true">FR</span><a href="/en/projects/needle-in-a-haystack" hreflang="en" lang="en" aria-label="EN, View in English" title="View in English">EN</a></p>
+          <button class="tool" type="button" data-theme-toggle data-to-light="Passer en mode clair" data-to-dark="Passer en mode sombre" aria-label="Passer en mode clair">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <a class="button button--small" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">CV</a>
+          <button class="tool burger" type="button" data-burger data-open="Ouvrir le menu" data-close="Fermer le menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <article>
+        <header class="wrap project-head">
+          <a class="back" href="/fr/projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Tous les projets</a>
+          <p class="project-kind">Cybersécurité, projet académique <span class="muted">2026</span></p>
+          <h1>Needle in a Haystack</h1>
+          <p class="project-sub">Enquête OSINT</p>
+        </header>
+
+        <div class="wrap project">
+          <img class="project-cover" src="/assets/img/projects/needle-in-a-haystack/card.webp" width="1200" height="675" alt="Aperçu du projet Needle in a Haystack — Enquête OSINT" fetchpriority="high" />
+
+          <aside class="facts" aria-label="En bref">
+            <dl>
+              <div><dt>Équipe</dt><dd>2 personnes</dd></div>
+              <div><dt>Durée</dt><dd>Novembre – décembre 2026</dd></div>
+              <div><dt>Mon rôle</dt><dd>Enquête, journal et rapport</dd></div>
+              <div><dt>Résultat</dt><dd>113 entrées de journal, 111 captures vérifiables</dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>OSINT</li><li>SHA-256</li><li>Mind map</li></ul></dd></div>
+            </dl>
+          </aside>
+
+          <div class="project-body">
+          <p class="project-lede">Une enquête menée uniquement à partir de sources publiques, où chaque affirmation renvoie à une preuve.</p>
+          <section aria-labelledby="context">
+            <h2 id="context">Contexte</h2>
+            <p>Projet EPITECH d’OSINT, le renseignement en sources ouvertes, sur un scénario fictif. Une cliente remarque des anomalies sur sa voiture et veut comprendre qui l’utilise. Tout doit venir de publications accessibles à tous.</p>
+          </section>
+          <section aria-labelledby="problem">
+            <h2 id="problem">Problème</h2>
+            <p>Des dizaines de comptes, de photos et de commentaires, dont certains sont faux. Comment relier les bons indices, écarter les mauvais, et présenter une conclusion sans affirmer plus que ce que les preuves montrent&nbsp;?</p>
+          </section>
+          <section aria-labelledby="solution">
+            <h2 id="solution">Solution</h2>
+            <p>Une méthode strictement passive&nbsp;: aucun contact, aucune connexion à un compte. Chaque recherche est notée dans un journal, chaque capture est indexée avec son empreinte SHA-256, et le rapport renvoie à ces numéros. Une carte des relations montre comment chaque piste a été trouvée.</p>
+            <h3 class="sr-only">Comment ça marche</h3>
+            <ol class="flow" style="--steps: 5">
+              <li><b>Question</b><span class="muted">Ce qu’on cherche</span></li>
+              <li><b>Recherche</b><span class="muted">Sources publiques</span></li>
+              <li><b>Journal</b><span class="muted">Une ligne par piste</span></li>
+              <li><b>Preuve</b><span class="muted">Capture et SHA-256</span></li>
+              <li><b>Rapport</b><span class="muted">Avec ses limites</span></li>
+            </ol>
+          </section>
+          <section aria-labelledby="work">
+            <h2 id="work">Ce que j’ai fait</h2>
+            <ul class="done"><li>Mise en place de la méthode&nbsp;: plan, hypothèses, journal et index des preuves</li><li>Exploration des comptes publics de l’entourage et archivage des sources</li><li>Datation et mise à l’écart des comptes créés après les faits</li><li>Carte détaillée des relations et des chaînes de découverte</li><li>Rédaction du rapport, avec les incertitudes clairement indiquées</li></ul>
+          </section>
+          <section aria-labelledby="takeaways">
+            <h2 id="takeaways">Ce que j’en retiens</h2>
+            <dl class="lessons"><div><dt>Une ressemblance n’est pas une preuve</dt><dd>Même modèle, même couleur&nbsp;: cela oriente, cela ne prouve pas. Le rapport garde cette nuance partout.</dd></div><div><dt>Noter tout de suite</dt><dd>Une publication peut disparaître. Capturer, archiver et numéroter au moment où l’on trouve évite de perdre une piste.</dd></div><div><dt>Poser une limite</dt><dd>Certaines pistes ont été retirées parce que leur collecte posait question. Savoir s’arrêter fait partie de l’enquête.</dd></div></dl>
+          </section>
+
+          </div>
+        </div>
+      </article>
+
+      <nav class="section" aria-label="Autres projets">
+        <div class="wrap neighbours">
+          <a class="neighbour neighbour--prev" href="/fr/projets/exegol-ctf-labs">
+            <img src="/assets/img/projects/exegol-ctf-labs/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Projet précédent</span><b>Exegol / CTF Security Labs</b></span>
+          </a>
+          <a class="neighbour neighbour--next" href="/fr/projets/codewash">
+            <img src="/assets/img/projects/codewash/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Projet suivant</span><b>CodeWash</b><span class="muted">Reprise d’un code legacy</span></span>
+          </a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__main">
+        <div>
+          <a class="footer__logo" href="/fr/">Adel REDJEMI</a>
+          <p class="muted">Étudiant Bachelor 02 · EPITECH Paris · Cyber &amp; Full-Stack</p>
+          <p>Recherche un stage de 4 à 6 mois · mars 2027</p>
+        </div>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navigation</h2>
+          <ul>
+            <li><a href="/fr/">Accueil</a></li>
+            <li><a href="/fr/projets">Projets</a></li>
+            <li><a href="/fr/certifications">Certifications</a></li>
+            <li><a href="/fr/a-propos">À propos</a></li>
+            <li><a href="/fr/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
+            <li><span class="muted">Paris &amp; Île-de-France</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer__end">
+        <p>© 2026 Adel Redjemi. Tous droits réservés.</p>
+        <p>v3.0</p>
+      </div>
+    </footer>
+
+
+    <script type="module" src="/js/site.js"></script>
+  </body>
+</html>

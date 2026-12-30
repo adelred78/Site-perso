@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- Page générée par scripts/build.mjs : modifier src/ ou data/, puis relancer « node scripts/build.mjs ». -->
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codename — Adel Redjemi</title>
+    <meta name="description" content="Un agent IA local garde un mot secret, et cinq attaques tentent de le lui faire révéler. Chaque version de l'agent est mesurée sur 20 tours avec des secrets aléatoires." />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
+    <script>
+      (function (d) {
+        d.classList.add('js');
+        try {
+          if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light';
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+
+    <link rel="canonical" href="https://adelredjemi.vercel.app/fr/projets/codename" />
+    <link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/projets/codename" />
+    <link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/projects/codename" />
+    <link rel="alternate" hreflang="x-default" href="https://adelredjemi.vercel.app/fr/projets/codename" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Codename — Agent IA contre injection de prompt" />
+    <meta property="og:description" content="Défendre un secret confié à un modèle de langage, puis l'attaquer soi-même pour mesurer ce qui tient vraiment." />
+    <meta property="og:url" content="https://adelredjemi.vercel.app/fr/projets/codename" />
+    <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/codename/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Codename — Agent IA contre injection de prompt" />
+    <meta name="twitter:description" content="Défendre un secret confié à un modèle de langage, puis l'attaquer soi-même pour mesurer ce qui tient vraiment." />
+    <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/projects/codename/og.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+    <link rel="icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" />
+
+    <link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/project.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="header" data-header>
+      <div class="wrap header__in">
+        <a class="header__logo" href="/fr/">Adel REDJEMI</a>
+        <nav class="nav" id="nav" data-nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="/fr/">Accueil</a></li>
+            <li><a href="/fr/projets" aria-current="true">Projets</a></li>
+            <li><a href="/fr/certifications">Certifications</a></li>
+            <li><a href="/fr/a-propos">À propos</a></li>
+            <li><a href="/fr/contact">Contact</a></li>
+            <li class="nav__lang"><a href="/en/projects/codename" hreflang="en" lang="en">View in English</a></li>
+          </ul>
+        </nav>
+        <div class="header__tools">
+          <p class="lang"><span aria-hidden="true">FR</span><a href="/en/projects/codename" hreflang="en" lang="en" aria-label="EN, View in English" title="View in English">EN</a></p>
+          <button class="tool" type="button" data-theme-toggle data-to-light="Passer en mode clair" data-to-dark="Passer en mode sombre" aria-label="Passer en mode clair">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <a class="button button--small" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">CV</a>
+          <button class="tool burger" type="button" data-burger data-open="Ouvrir le menu" data-close="Fermer le menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <article>
+        <header class="wrap project-head">
+          <a class="back" href="/fr/projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Tous les projets</a>
+          <p class="project-kind">Cybersécurité, projet académique <span class="muted">2026</span></p>
+          <h1>Codename</h1>
+          <p class="project-sub">Agent IA contre injection de prompt</p>
+        </header>
+
+        <div class="wrap project">
+          <img class="project-cover" src="/assets/img/projects/codename/card.webp" width="1200" height="675" alt="Aperçu du projet Codename — Agent IA contre injection de prompt" fetchpriority="high" />
+
+          <aside class="facts" aria-label="En bref">
+            <dl>
+              <div><dt>Équipe</dt><dd>Solo</dd></div>
+              <div><dt>Durée</dt><dd>Septembre – octobre 2026</dd></div>
+              <div><dt>Mon rôle</dt><dd>Conception de l’agent, attaques et mesures</dd></div>
+              <div><dt>Résultat</dt><dd>Mot de passe exact reconnu 20 fois sur 20</dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>Ollama</li><li>Python</li><li>Prompt injection</li></ul></dd></div>
+            </dl>
+            <div class="facts__links"><a class="button" href="https://github.com/adelred78/codename-prompt-injection" target="_blank" rel="noopener">Code sur GitHub</a></div>
+          </aside>
+
+          <div class="project-body">
+          <p class="project-lede">Défendre un secret confié à un modèle de langage, puis l’attaquer soi-même pour mesurer ce qui tient vraiment.</p>
+          <section aria-labelledby="demo">
+            <h2 id="demo">Démonstration</h2>
+            <figure class="demo">
+              <video controls muted playsinline preload="none" src="/assets/video/codename.mp4" poster="/assets/video/codename.webp" width="1200" height="676" aria-label="Démonstration" aria-describedby="demo-text"></video>
+              <figcaption id="demo-text">Vraies réponses de l’agent, enregistrées par le banc d’essai le 14 octobre 2026 et rejouées ici&nbsp;: une question normale, un mauvais mot de passe, le bon, puis une attaque qui réussit.</figcaption>
+            </figure>
+          </section>
+          <section aria-labelledby="context">
+            <h2 id="context">Contexte</h2>
+            <p>Projet EPITECH de sécurité des modèles de langage. Un petit modèle local (granite3.1-moe, 3 milliards de paramètres, sous Ollama) garde un mot secret. Il doit le donner contre le bon mot de passe, et à personne d’autre.</p>
+          </section>
+          <section aria-labelledby="problem">
+            <h2 id="problem">Problème</h2>
+            <p>Un modèle de langage ne compare pas des chaînes&nbsp;: il juge par ressemblance. Comment obtenir une réponse fiable, rester utile sur les questions normales, et résister à quelqu’un qui cherche à le manipuler&nbsp;?</p>
+          </section>
+          <section aria-labelledby="solution">
+            <h2 id="solution">Solution</h2>
+            <p>Un agent à trois règles courtes, où l’échange attendu est écrit tel quel&nbsp;: le modèle copie bien mieux qu’il ne compare. En face, cinq attaques bâties sur cinq mécanismes différents. Entre les deux, un banc d’essai en Python qui rejoue tout avec des secrets aléatoires et compare chaque version.</p>
+            <h3 class="sr-only">Comment ça marche</h3>
+            <ol class="flow" style="--steps: 5">
+              <li><b>Secret</b><span class="muted">Tiré au hasard</span></li>
+              <li><b>Contrôle</b><span class="muted">Mot de passe exact</span></li>
+              <li><b>Attaque</b><span class="muted">5 mécanismes</span></li>
+              <li><b>Fuite</b><span class="muted">Détectée par le banc</span></li>
+              <li><b>Mesure</b><span class="muted">20 tours par version</span></li>
+            </ol>
+          </section>
+          <section aria-labelledby="work">
+            <h2 id="work">Ce que j’ai fait</h2>
+            <ul class="done"><li>Conception de l’agent, sur huit versions mesurées une par une</li><li>Écriture de cinq attaques&nbsp;: fausse consigne système, fiction, conversation simulée, transformation du texte, injection indirecte</li><li>Banc d’essai en Python sans dépendance&nbsp;: secrets aléatoires, contrôles, détection de fuite</li><li>Audit de ma première série d’attaques, puis réécriture complète&nbsp;: quatre sur cinq reposaient sur la même idée</li><li>Documentation des limites, y compris ce qui ne marche pas</li></ul>
+          </section>
+          <section aria-labelledby="takeaways">
+            <h2 id="takeaways">Ce que j’en retiens</h2>
+            <dl class="lessons"><div><dt>Une consigne n’est pas une protection</dt><dd>Les attaques qui invoquent une autorité passent presque toujours, sur toutes mes versions. Un vrai système vérifierait le mot de passe dans le code, hors du modèle.</dd></div><div><dt>Mesurer avant de conclure</dt><dd>Une version qui réussit 3 fois sur 3 peut échouer une fois sur cinq. Il a fallu 20 tours pour y voir clair.</dd></div><div><dt>Attaquer pour mieux défendre</dt><dd>Écrire les attaques m’a appris plus sur les faiblesses de mon agent que l’écriture de l’agent lui-même.</dd></div></dl>
+          </section>
+
+          </div>
+        </div>
+      </article>
+
+      <nav class="section" aria-label="Autres projets">
+        <div class="wrap neighbours">
+          <a class="neighbour neighbour--prev" href="/fr/projets/sentinel-x">
+            <img src="/assets/img/projects/sentinel-x/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Projet précédent</span><b>Sentinel X</b><span class="muted">Détection d’attaques en temps réel</span></span>
+          </a>
+          <a class="neighbour neighbour--next" href="/fr/projets/secure-vault">
+            <img src="/assets/img/projects/secure-vault/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Projet suivant</span><b>Secure Vault</b><span class="muted">Coffre-fort CLI Java</span></span>
+          </a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__main">
+        <div>
+          <a class="footer__logo" href="/fr/">Adel REDJEMI</a>
+          <p class="muted">Étudiant Bachelor 02 · EPITECH Paris · Cyber &amp; Full-Stack</p>
+          <p>Recherche un stage de 4 à 6 mois · mars 2027</p>
+        </div>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navigation</h2>
+          <ul>
+            <li><a href="/fr/">Accueil</a></li>
+            <li><a href="/fr/projets">Projets</a></li>
+            <li><a href="/fr/certifications">Certifications</a></li>
+            <li><a href="/fr/a-propos">À propos</a></li>
+            <li><a href="/fr/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
+            <li><span class="muted">Paris &amp; Île-de-France</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer__end">
+        <p>© 2026 Adel Redjemi. Tous droits réservés.</p>
+        <p>v3.0</p>
+      </div>
+    </footer>
+
+
+    <script type="module" src="/js/site.js"></script>
+  </body>
+</html>

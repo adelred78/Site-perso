@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/fr/projets/git-workflow",
+      "destination": "/fr/projets",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/git-workflow",
+      "destination": "/en/projects",
+      "permanent": true
+    },
+    {
       "source": "/projects/project-workshop",
       "destination": "/fr/projets/snack-o-matic",
       "permanent": true
@@ -44,12 +54,12 @@
     },
     {
       "source": "/fr/projets/dev-environment",
-      "destination": "/fr/projets/git-workflow",
+      "destination": "/fr/projets",
       "permanent": true
     },
     {
       "source": "/en/projects/dev-environment",
-      "destination": "/en/projects/git-workflow",
+      "destination": "/en/projects",
       "permanent": true
     },
     {

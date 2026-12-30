@@ -38,6 +38,14 @@
 
   <!-- FR — Projets détail -->
   <url><loc>https://adelredjemi.vercel.app/fr/projets/jobtracker</loc><priority>0.8</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/fr/projets/sentinel-x</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/fr/projets/codename</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/fr/projets/needle-in-a-haystack</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/fr/projets/codewash</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/fr/projets/dmz</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/fr/projets/persona</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/fr/projets/secure-vault</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/fr/projets/exegol-ctf-labs</loc><priority>0.7</priority></url>
   <url><loc>https://adelredjemi.vercel.app/fr/projets/snack-o-matic</loc><priority>0.7</priority></url>
   <url><loc>https://adelredjemi.vercel.app/fr/projets/hydrotrack</loc><priority>0.7</priority></url>
   <url><loc>https://adelredjemi.vercel.app/fr/projets/smartbike</loc><priority>0.7</priority></url>
@@ -46,7 +54,6 @@
   <url><loc>https://adelredjemi.vercel.app/fr/projets/arduino-led</loc><priority>0.6</priority></url>
   <url><loc>https://adelredjemi.vercel.app/fr/projets/epsi-tech</loc><priority>0.6</priority></url>
   <url><loc>https://adelredjemi.vercel.app/fr/projets/python-algo</loc><priority>0.6</priority></url>
-  <url><loc>https://adelredjemi.vercel.app/fr/projets/git-workflow</loc><priority>0.6</priority></url>
 
   <!-- EN -->
   <url>
@@ -81,6 +88,14 @@
   </url>
 
   <url><loc>https://adelredjemi.vercel.app/en/projects/jobtracker</loc><priority>0.8</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/en/projects/sentinel-x</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/en/projects/codename</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/en/projects/needle-in-a-haystack</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/en/projects/codewash</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/en/projects/dmz</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/en/projects/persona</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/en/projects/secure-vault</loc><priority>0.7</priority></url>
+  <url><loc>https://adelredjemi.vercel.app/en/projects/exegol-ctf-labs</loc><priority>0.7</priority></url>
   <url><loc>https://adelredjemi.vercel.app/en/projects/snack-o-matic</loc><priority>0.7</priority></url>
   <url><loc>https://adelredjemi.vercel.app/en/projects/hydrotrack</loc><priority>0.7</priority></url>
   <url><loc>https://adelredjemi.vercel.app/en/projects/smartbike</loc><priority>0.7</priority></url>
@@ -89,5 +104,4 @@
   <url><loc>https://adelredjemi.vercel.app/en/projects/arduino-led</loc><priority>0.6</priority></url>
   <url><loc>https://adelredjemi.vercel.app/en/projects/epsi-tech</loc><priority>0.6</priority></url>
   <url><loc>https://adelredjemi.vercel.app/en/projects/python-algo</loc><priority>0.6</priority></url>
-  <url><loc>https://adelredjemi.vercel.app/en/projects/git-workflow</loc><priority>0.6</priority></url>
 </urlset>

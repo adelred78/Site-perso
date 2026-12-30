@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- Page générée par scripts/build.mjs : modifier src/ ou data/, puis relancer « node scripts/build.mjs ». -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sentinel X — Adel Redjemi</title>
+    <meta name="description" content="A deliberately vulnerable web app made observable: JSON logs, metrics, Grafana dashboards and 8 Wazuh rules that raise an alert as soon as an attack starts. Team of three: I handled the logs, the metrics and Grafana." />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
+    <script>
+      (function (d) {
+        d.classList.add('js');
+        try {
+          if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light';
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+
+    <link rel="canonical" href="https://adelredjemi.vercel.app/en/projects/sentinel-x" />
+    <link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/projets/sentinel-x" />
+    <link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/projects/sentinel-x" />
+    <link rel="alternate" hreflang="x-default" href="https://adelredjemi.vercel.app/fr/projets/sentinel-x" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:title" content="Sentinel X — Real-time attack detection" />
+    <meta property="og:description" content="Making visible what an application goes through, then detecting attacks as they start." />
+    <meta property="og:url" content="https://adelredjemi.vercel.app/en/projects/sentinel-x" />
+    <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/sentinel-x/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sentinel X — Real-time attack detection" />
+    <meta name="twitter:description" content="Making visible what an application goes through, then detecting attacks as they start." />
+    <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/projects/sentinel-x/og.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+    <link rel="icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" />
+
+    <link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/project.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="header" data-header>
+      <div class="wrap header__in">
+        <a class="header__logo" href="/en/">Adel REDJEMI</a>
+        <nav class="nav" id="nav" data-nav aria-label="Main navigation">
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/projects" aria-current="true">Projects</a></li>
+            <li><a href="/en/certifications">Certifications</a></li>
+            <li><a href="/en/about">About</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+            <li class="nav__lang"><a href="/fr/projets/sentinel-x" hreflang="fr" lang="fr">Voir en français</a></li>
+          </ul>
+        </nav>
+        <div class="header__tools">
+          <p class="lang"><a href="/fr/projets/sentinel-x" hreflang="fr" lang="fr" aria-label="FR, Voir en français" title="Voir en français">FR</a><span aria-hidden="true">EN</span></p>
+          <button class="tool" type="button" data-theme-toggle data-to-light="Switch to light mode" data-to-dark="Switch to dark mode" aria-label="Switch to light mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <a class="button button--small" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">Resume</a>
+          <button class="tool burger" type="button" data-burger data-open="Open menu" data-close="Close menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <article>
+        <header class="wrap project-head">
+          <a class="back" href="/en/projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>All projects</a>
+          <p class="project-kind">Cybersecurity, academic project <span class="muted">2026</span></p>
+          <h1>Sentinel X</h1>
+          <p class="project-sub">Real-time attack detection</p>
+        </header>
+
+        <div class="wrap project">
+          <img class="project-cover" src="/assets/img/projects/sentinel-x/card.webp" width="1200" height="675" alt="Preview of the project Sentinel X — Real-time attack detection" fetchpriority="high" />
+
+          <aside class="facts" aria-label="At a glance">
+            <dl>
+              <div><dt>Team</dt><dd>3 people</dd></div>
+              <div><dt>Duration</dt><dd>October – November 2026</dd></div>
+              <div><dt>My role</dt><dd>Logs, metrics and dashboards</dd></div>
+              <div><dt>Result</dt><dd>3 simulated attacks, 3 detected</dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>Wazuh</li><li>Prometheus</li><li>Grafana</li><li>Docker</li><li>Node.js</li></ul></dd></div>
+            </dl>
+            <div class="facts__links"><a class="button" href="https://github.com/adelred78/sentinel-x" target="_blank" rel="noopener">Code on GitHub</a></div>
+          </aside>
+
+          <div class="project-body">
+          <p class="project-lede">Making visible what an application goes through, then detecting attacks as they start.</p>
+          <section aria-labelledby="demo">
+            <h2 id="demo">Demo</h2>
+            <figure class="demo">
+              <video controls muted playsinline preload="none" src="/assets/video/sentinel-x.mp4" poster="/assets/video/sentinel-x.webp" width="1280" height="720" aria-label="Demo" aria-describedby="demo-text"></video>
+              <figcaption id="demo-text">Five wrong passwords on the real application, and the brute force alert goes off. Here the rules are replayed by our simulator; the Wazuh and Grafana screens that follow are real captures from our tests.</figcaption>
+            </figure>
+          </section>
+          <section aria-labelledby="context">
+            <h2 id="context">Context</h2>
+            <p>EPITECH project. A small company sees suspicious activity on its support web app. The real problem is not the lack of threats, it is the lack of visibility: nobody knows what happens, or when.</p>
+          </section>
+          <section aria-labelledby="problem">
+            <h2 id="problem">Problem</h2>
+            <p>How do you know who does what on the application, spot an attack in real time, and avoid drowning the team in false alerts?</p>
+          </section>
+          <section aria-labelledby="solution">
+            <h2 id="solution">Solution</h2>
+            <p>The application writes one JSON line per request, with secrets masked. Wazuh reads these logs and applies 8 rules that raise alerts. In parallel, Prometheus collects metrics every 15 seconds and Grafana shows the trends. The whole stack starts with Docker Compose, locally only.</p>
+            <h3 class="sr-only">How it works</h3>
+            <ol class="flow" style="--steps: 5">
+              <li><b>Request</b><span class="muted">To the application</span></li>
+              <li><b>JSON log</b><span class="muted">Secrets masked</span></li>
+              <li><b>Wazuh</b><span class="muted">8 rules</span></li>
+              <li><b>Alert</b><span class="muted">With a severity level</span></li>
+              <li><b>Trend</b><span class="muted">Prometheus and Grafana</span></li>
+            </ol>
+          </section>
+          <section aria-labelledby="work">
+            <h2 id="work">What I did</h2>
+            <ul class="done"><li>Writing the team’s technical contract: log format, metrics, ports, conventions</li><li>JSON logging in the Node.js application, with secrets masked</li><li>A /metrics endpoint for Prometheus and a Grafana dashboard</li><li>Assembling the full stack in Docker Compose</li><li>A normal-traffic generator and a false-positive measurement: 0% over 20 one-minute windows</li></ul>
+          </section>
+          <section aria-labelledby="takeaways">
+            <h2 id="takeaways">What I learned</h2>
+            <dl class="lessons"><div><dt>Agree first</dt><dd>A contract written before coding let three people work in parallel without blocking each other.</dd></div><div><dt>Logs and metrics complete each other</dt><dd>Logs tell who and what. Metrics tell how many and how fast.</dd></div><div><dt>Measure false alerts</dt><dd>A rule that detects everything is useless if it also fires on normal traffic.</dd></div></dl>
+          </section>
+          <section aria-labelledby="gallery">
+            <h2 id="gallery">In pictures</h2>
+            <div class="gallery" data-gallery>
+              <figure><button type="button" data-zoom aria-label="Enlarge : Alerts sorted by severity in Wazuh"><img src="/assets/img/projects/sentinel-x/wazuh.webp" width="1500" height="940" alt="" loading="lazy" decoding="async" /></button><figcaption>Alerts sorted by severity in Wazuh</figcaption></figure>
+              <figure><button type="button" data-zoom aria-label="Enlarge : The two targets monitored by Prometheus"><img src="/assets/img/projects/sentinel-x/prometheus.webp" width="1600" height="522" alt="" loading="lazy" decoding="async" /></button><figcaption>The two targets monitored by Prometheus</figcaption></figure>
+            </div>
+          </section>
+          </div>
+        </div>
+      </article>
+
+      <nav class="section" aria-label="Other projects">
+        <div class="wrap neighbours">
+          <a class="neighbour neighbour--prev" href="/en/projects/arduino-led">
+            <img src="/assets/img/projects/arduino-led/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Previous project</span><b>Arduino LED Sequencer</b></span>
+          </a>
+          <a class="neighbour neighbour--next" href="/en/projects/codename">
+            <img src="/assets/img/projects/codename/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Next project</span><b>Codename</b><span class="muted">AI agent vs prompt injection</span></span>
+          </a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__main">
+        <div>
+          <a class="footer__logo" href="/en/">Adel REDJEMI</a>
+          <p class="muted">CS Student (B02) · EPITECH Paris · Cyber &amp; Full-Stack</p>
+          <p>Seeking a 4–6 month internship · March 2027</p>
+        </div>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navigation</h2>
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/projects">Projects</a></li>
+            <li><a href="/en/certifications">Certifications</a></li>
+            <li><a href="/en/about">About</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
+            <li><span class="muted">Paris &amp; Île-de-France</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer__end">
+        <p>© 2026 Adel Redjemi. All rights reserved.</p>
+        <p>v3.0</p>
+      </div>
+    </footer>
+
+    <dialog class="modal zoom" data-zoom-dialog aria-label="In pictures">
+      <figure><img alt="" data-zoom-image /><figcaption data-zoom-caption></figcaption></figure>
+      <button class="icon-button zoom__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </dialog>
+    <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/project-page.js"></script>
+  </body>
+</html>

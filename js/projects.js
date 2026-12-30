@@ -257,7 +257,7 @@ function renderDetail(root, project, allProjects, labels) {
   const c = project.content;
 
   // Prev / next
-  const sorted = [...allProjects].sort((a, b) => a.order - b.order);
+  const sorted = allProjects.filter((p) => p.content).sort((a, b) => a.order - b.order);
   const idx = sorted.findIndex((p) => p.slug === project.slug);
   const prev = idx > 0 ? sorted[idx - 1] : null;
   const next = idx < sorted.length - 1 ? sorted[idx + 1] : null;

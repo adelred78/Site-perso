@@ -1,0 +1,184 @@
+<!doctype html>
+<!-- Page générée par scripts/build.mjs : modifier src/ ou data/, puis relancer « node scripts/build.mjs ». -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CodeWash — Adel Redjemi</title>
+    <meta name="description" content="A React game taken over as a pair: main file cut from 1,704 to 882 lines, 255 tests, and a mobile Lighthouse score raised from 65 to 85." />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
+    <script>
+      (function (d) {
+        d.classList.add('js');
+        try {
+          if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light';
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+
+    <link rel="canonical" href="https://adelredjemi.vercel.app/en/projects/codewash" />
+    <link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/projets/codewash" />
+    <link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/projects/codewash" />
+    <link rel="alternate" hreflang="x-default" href="https://adelredjemi.vercel.app/fr/projets/codewash" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:title" content="CodeWash — Legacy code refactoring" />
+    <meta property="og:description" content="Taking over code nobody wants to touch, protecting it with tests, then improving it without breaking anything." />
+    <meta property="og:url" content="https://adelredjemi.vercel.app/en/projects/codewash" />
+    <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/codewash/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CodeWash — Legacy code refactoring" />
+    <meta name="twitter:description" content="Taking over code nobody wants to touch, protecting it with tests, then improving it without breaking anything." />
+    <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/projects/codewash/og.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+    <link rel="icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" />
+
+    <link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/project.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="header" data-header>
+      <div class="wrap header__in">
+        <a class="header__logo" href="/en/">Adel REDJEMI</a>
+        <nav class="nav" id="nav" data-nav aria-label="Main navigation">
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/projects" aria-current="true">Projects</a></li>
+            <li><a href="/en/certifications">Certifications</a></li>
+            <li><a href="/en/about">About</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+            <li class="nav__lang"><a href="/fr/projets/codewash" hreflang="fr" lang="fr">Voir en français</a></li>
+          </ul>
+        </nav>
+        <div class="header__tools">
+          <p class="lang"><a href="/fr/projets/codewash" hreflang="fr" lang="fr" aria-label="FR, Voir en français" title="Voir en français">FR</a><span aria-hidden="true">EN</span></p>
+          <button class="tool" type="button" data-theme-toggle data-to-light="Switch to light mode" data-to-dark="Switch to dark mode" aria-label="Switch to light mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <a class="button button--small" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">Resume</a>
+          <button class="tool burger" type="button" data-burger data-open="Open menu" data-close="Close menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <article>
+        <header class="wrap project-head">
+          <a class="back" href="/en/projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>All projects</a>
+          <p class="project-kind">Web, academic project <span class="muted">2026</span></p>
+          <h1>CodeWash</h1>
+          <p class="project-sub">Legacy code refactoring</p>
+        </header>
+
+        <div class="wrap project">
+          <img class="project-cover" src="/assets/img/projects/codewash/card.webp" width="1200" height="675" alt="Preview of the project CodeWash — Legacy code refactoring" fetchpriority="high" />
+
+          <aside class="facts" aria-label="At a glance">
+            <dl>
+              <div><dt>Team</dt><dd>2 people</dd></div>
+              <div><dt>Duration</dt><dd>November 2026</dd></div>
+              <div><dt>My role</dt><dd>Team lead: tests, CI and bug reporting</dd></div>
+              <div><dt>Result</dt><dd>From 0 to 255 tests</dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>React</li><li>Vite</li><li>Vitest</li><li>GitHub Actions</li></ul></dd></div>
+            </dl>
+          </aside>
+
+          <div class="project-body">
+          <p class="project-lede">Taking over code nobody wants to touch, protecting it with tests, then improving it without breaking anything.</p>
+          <section aria-labelledby="context">
+            <h2 id="context">Context</h2>
+            <p>EPITECH project. We are given an educational React game that works, but without a single test, and with a main file of nearly 1,500 lines. Our mission: stabilize it, clean it up and add features.</p>
+          </section>
+          <section aria-labelledby="problem">
+            <h2 id="problem">Problem</h2>
+            <p>How do you change code you do not know without breaking what works, and how do you prove you really made progress?</p>
+          </section>
+          <section aria-labelledby="solution">
+            <h2 id="solution">Solution</h2>
+            <p>Measure first, then protect, and only then change. The initial measurements are reproducible, characterization tests freeze the existing behaviour, and every change goes through a reviewed pull request and continuous integration. The main file, which had grown to 1,704 lines with the new features, came down to 882.</p>
+            <h3 class="sr-only">How it works</h3>
+            <ol class="flow" style="--steps: 4">
+              <li><b>Measure</b><span class="muted">Size, complexity</span></li>
+              <li><b>Protect</b><span class="muted">Characterization tests</span></li>
+              <li><b>Change</b><span class="muted">One topic per pull request</span></li>
+              <li><b>Check</b><span class="muted">CI and review</span></li>
+            </ol>
+          </section>
+          <section aria-labelledby="work">
+            <h2 id="work">What I did</h2>
+            <ul class="done"><li>Reproducible initial measurements: size, complexity, duplication, dependencies</li><li>Setting up Vitest and the first characterization tests</li><li>Continuous integration on a mirror repository: lint, format, tests and build</li><li>Coverage thresholds that block a regression</li><li>The bug reporting feature: screenshots, error log, configurable sending</li><li>Cross-reviewing my partner’s pull requests</li></ul>
+          </section>
+          <section aria-labelledby="takeaways">
+            <h2 id="takeaways">What I learned</h2>
+            <dl class="lessons"><div><dt>A test before touching anything</dt><dd>Freezing the current behaviour, even an imperfect one, gives you the freedom to reorganize everything afterwards.</dd></div><div><dt>Numbers settle debates</dt><dd>Mobile Lighthouse score from 65 to 85, duplication from 2.53% to 0.47%: progress is visible.</dd></div><div><dt>Write down the debt</dt><dd>Not everything was fixed, but everything is documented. The next team knows where to look.</dd></div></dl>
+          </section>
+
+          </div>
+        </div>
+      </article>
+
+      <nav class="section" aria-label="Other projects">
+        <div class="wrap neighbours">
+          <a class="neighbour neighbour--prev" href="/en/projects/needle-in-a-haystack">
+            <img src="/assets/img/projects/needle-in-a-haystack/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Previous project</span><b>Needle in a Haystack</b><span class="muted">OSINT investigation</span></span>
+          </a>
+          <a class="neighbour neighbour--next" href="/en/projects/dmz">
+            <img src="/assets/img/projects/dmz/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Next project</span><b>DMZ</b><span class="muted">Defense game in JavaFX</span></span>
+          </a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__main">
+        <div>
+          <a class="footer__logo" href="/en/">Adel REDJEMI</a>
+          <p class="muted">CS Student (B02) · EPITECH Paris · Cyber &amp; Full-Stack</p>
+          <p>Seeking a 4–6 month internship · March 2027</p>
+        </div>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navigation</h2>
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/projects">Projects</a></li>
+            <li><a href="/en/certifications">Certifications</a></li>
+            <li><a href="/en/about">About</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
+            <li><span class="muted">Paris &amp; Île-de-France</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer__end">
+        <p>© 2026 Adel Redjemi. All rights reserved.</p>
+        <p>v3.0</p>
+      </div>
+    </footer>
+
+
+    <script type="module" src="/js/site.js"></script>
+  </body>
+</html>

@@ -6,6 +6,29 @@ Portfolio personnel bilingue (FR / EN) d'Adel Redjemi, étudiant en Bachelor Inf
 
 ---
 
+## 🖤 Nouveau design (v3)
+
+Tout le site (FR + EN) utilise le nouveau design : accueil, Projets et ses 18 pages de détail, Certifications, À propos et Contact.
+
+| Pour changer… | Modifier | Puis lancer |
+|---|---|---|
+| Les textes de l'accueil | `src/home.content.mjs` | `node scripts/build.mjs` |
+| Les textes de Projets, Certifications ou Contact | `src/projects.mjs`, `src/certs.mjs`, `src/contact.mjs` | `node scripts/build.mjs` |
+| L'article À propos (textes, notes en marge, parcours, langues) | `src/about.content.mjs` | `node scripts/build.mjs` |
+| Un projet (carte et page de détail), une certification, une recommandation | `data/*.json` | `node scripts/build.mjs` |
+| L'en-tête, le pied de page, le `<head>` | `src/site.mjs` | `node scripts/build.mjs` |
+| Les couleurs des deux thèmes | haut de `css/site.css` | rien |
+| L'image d'un projet | `assets/img/projects/<slug>/card.webp` (1200 × 675), et `og.jpg` pour le partage | rien |
+| Le style d'une page | `css/home.css`, `projects.css`, `project.css` (détail), `certs.css`, `about.css`, `contact.css` ; `awards.css` pour les distinctions, `diploma.css` pour les cartes de certification | rien |
+
+⚠️ Les pages `fr/` et `en/` sont générées : ne pas les modifier à la main.
+
+Les lettres dessinées en haut de la page À propos (`src/lettering.mjs`) sont tirées de la police Funnel Display (licence OFL).
+
+Voir le site en local : `npx serve`
+
+---
+
 ## 🧱 Stack
 
 - **HTML5 / CSS3 / JavaScript** vanilla — aucun framework

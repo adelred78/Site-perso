@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- Page générée par scripts/build.mjs : modifier src/ ou data/, puis relancer « node scripts/build.mjs ». -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DMZ — Adel Redjemi</title>
+    <meta name="description" content="A server under attack from every side, protected by picking the right defense against each threat. A 2D game built as a pair, with an MVC architecture." />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
+    <script>
+      (function (d) {
+        d.classList.add('js');
+        try {
+          if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light';
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+
+    <link rel="canonical" href="https://adelredjemi.vercel.app/en/projects/dmz" />
+    <link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/projets/dmz" />
+    <link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/projects/dmz" />
+    <link rel="alternate" hreflang="x-default" href="https://adelredjemi.vercel.app/fr/projets/dmz" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:title" content="DMZ — Defense game in JavaFX" />
+    <meta property="og:description" content="A tower defense where every enemy and every turret matches a real cybersecurity concept." />
+    <meta property="og:url" content="https://adelredjemi.vercel.app/en/projects/dmz" />
+    <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/dmz/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DMZ — Defense game in JavaFX" />
+    <meta name="twitter:description" content="A tower defense where every enemy and every turret matches a real cybersecurity concept." />
+    <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/projects/dmz/og.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+    <link rel="icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" />
+
+    <link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/project.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="header" data-header>
+      <div class="wrap header__in">
+        <a class="header__logo" href="/en/">Adel REDJEMI</a>
+        <nav class="nav" id="nav" data-nav aria-label="Main navigation">
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/projects" aria-current="true">Projects</a></li>
+            <li><a href="/en/certifications">Certifications</a></li>
+            <li><a href="/en/about">About</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+            <li class="nav__lang"><a href="/fr/projets/dmz" hreflang="fr" lang="fr">Voir en français</a></li>
+          </ul>
+        </nav>
+        <div class="header__tools">
+          <p class="lang"><a href="/fr/projets/dmz" hreflang="fr" lang="fr" aria-label="FR, Voir en français" title="Voir en français">FR</a><span aria-hidden="true">EN</span></p>
+          <button class="tool" type="button" data-theme-toggle data-to-light="Switch to light mode" data-to-dark="Switch to dark mode" aria-label="Switch to light mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <a class="button button--small" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">Resume</a>
+          <button class="tool burger" type="button" data-burger data-open="Open menu" data-close="Close menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <article>
+        <header class="wrap project-head">
+          <a class="back" href="/en/projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>All projects</a>
+          <p class="project-kind">Programming, academic project <span class="muted">2026</span></p>
+          <h1>DMZ</h1>
+          <p class="project-sub">Defense game in JavaFX</p>
+        </header>
+
+        <div class="wrap project">
+          <img class="project-cover" src="/assets/img/projects/dmz/card.webp" width="1200" height="675" alt="Preview of the project DMZ — Defense game in JavaFX" fetchpriority="high" />
+
+          <aside class="facts" aria-label="At a glance">
+            <dl>
+              <div><dt>Team</dt><dd>2 people</dd></div>
+              <div><dt>Duration</dt><dd>October 2026</dd></div>
+              <div><dt>My role</dt><dd>Architecture, waves, turrets and menus</dd></div>
+              <div><dt>Result</dt><dd>5 levels, 25 waves, 285 tests</dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>Java</li><li>JavaFX</li><li>MVC</li><li>JUnit</li></ul></dd></div>
+            </dl>
+            <div class="facts__links"><a class="button button--main" href="https://adelred78.itch.io/dmz-tower-defense" target="_blank" rel="noopener">Download the game</a><a class="button" href="https://github.com/adelred78/dmz" target="_blank" rel="noopener">Code on GitHub</a></div>
+          </aside>
+
+          <div class="project-body">
+          <p class="project-lede">A tower defense where every enemy and every turret matches a real cybersecurity concept.</p>
+          <section aria-labelledby="demo">
+            <h2 id="demo">Demo</h2>
+            <figure class="demo">
+              <video controls muted playsinline preload="none" src="/assets/video/dmz.mp4" poster="/assets/video/dmz.webp" width="1280" height="720" aria-label="Demo" aria-describedby="demo-text"></video>
+              <figcaption id="demo-text">A level 3 run, played by a small program and cut down to 40 seconds: buying turrets, waves of viruses, worms and ransomware, then a narrow win.</figcaption>
+            </figure>
+          </section>
+          <section aria-labelledby="context">
+            <h2 id="context">Context</h2>
+            <p>EPITECH object-oriented programming project. In networking, a DMZ is a buffer zone between the Internet and the internal network. In the game, it is the room around the server: an admin robot defends the machine there against malware coming from four corridors.</p>
+          </section>
+          <section aria-labelledby="problem">
+            <h2 id="problem">Problem</h2>
+            <p>Making a real game, smooth and balanced, while proving a clean object-oriented architecture: enemies and turrets that share common behaviour and differ by a few rules.</p>
+          </section>
+          <section aria-labelledby="solution">
+            <h2 id="solution">Solution</h2>
+            <p>An MVC architecture where the model never depends on JavaFX, so it can be tested without opening a window. Three enemies (virus, worm, ransomware), three turrets (firewall, antivirus, backup), each strong against one threat and nearly useless against the others: buying the wrong one costs you the wave’s budget.</p>
+            <h3 class="sr-only">How it works</h3>
+            <ol class="flow" style="--steps: 5">
+              <li><b>Prepare</b><span class="muted">The wave is announced</span></li>
+              <li><b>Buy</b><span class="muted">The right defense</span></li>
+              <li><b>Fight</b><span class="muted">Shoot and move</span></li>
+              <li><b>Collect</b><span class="muted">Credits on the ground</span></li>
+              <li><b>Repair</b><span class="muted">The server, before moving on</span></li>
+            </ol>
+          </section>
+          <section aria-labelledby="work">
+            <h2 id="work">What I did</h2>
+            <ul class="done"><li>Prototype: window, game loop, arena, central server and robot movement</li><li>Setting up JUnit and JaCoCo from the start of the project</li><li>Waves for the five levels and enemy creation (Factory)</li><li>Turrets, slots and the effectiveness table</li><li>Game states: preparation, combat, pause, defeat, victory (State)</li><li>Menus, visual redesign and the final design document</li></ul>
+          </section>
+          <section aria-labelledby="takeaways">
+            <h2 id="takeaways">What I learned</h2>
+            <dl class="lessons"><div><dt>Patterns answer a need</dt><dd>Factory, Strategy, State and Observer came in when the code started repeating itself, not before.</dd></div><div><dt>Separate the model from the display</dt><dd>That is what made it possible to run 285 tests and redo all the visuals without touching the rules.</dd></div><div><dt>Write the rules first</dt><dd>A precise design document saves two people from debating every detail in the middle of the code.</dd></div></dl>
+          </section>
+          <section aria-labelledby="gallery">
+            <h2 id="gallery">In pictures</h2>
+            <div class="gallery" data-gallery>
+              <figure><button type="button" data-zoom aria-label="Enlarge : The MVC architecture: the model does not depend on the display"><img src="/assets/img/projects/dmz/uml.webp" width="1600" height="804" alt="" loading="lazy" decoding="async" /></button><figcaption>The MVC architecture: the model does not depend on the display</figcaption></figure>
+              <figure><button type="button" data-zoom aria-label="Enlarge : The game states, from the home screen to the end of a level"><img src="/assets/img/projects/dmz/etats.webp" width="1600" height="895" alt="" loading="lazy" decoding="async" /></button><figcaption>The game states, from the home screen to the end of a level</figcaption></figure>
+            </div>
+          </section>
+          </div>
+        </div>
+      </article>
+
+      <nav class="section" aria-label="Other projects">
+        <div class="wrap neighbours">
+          <a class="neighbour neighbour--prev" href="/en/projects/codewash">
+            <img src="/assets/img/projects/codewash/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Previous project</span><b>CodeWash</b><span class="muted">Legacy code refactoring</span></span>
+          </a>
+          <a class="neighbour neighbour--next" href="/en/projects/network-infra">
+            <img src="/assets/img/projects/network-infra/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Next project</span><b>STOCKME</b><span class="muted">Network &amp; Security Infrastructure</span></span>
+          </a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__main">
+        <div>
+          <a class="footer__logo" href="/en/">Adel REDJEMI</a>
+          <p class="muted">CS Student (B02) · EPITECH Paris · Cyber &amp; Full-Stack</p>
+          <p>Seeking a 4–6 month internship · March 2027</p>
+        </div>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navigation</h2>
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/projects">Projects</a></li>
+            <li><a href="/en/certifications">Certifications</a></li>
+            <li><a href="/en/about">About</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
+            <li><span class="muted">Paris &amp; Île-de-France</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer__end">
+        <p>© 2026 Adel Redjemi. All rights reserved.</p>
+        <p>v3.0</p>
+      </div>
+    </footer>
+
+    <dialog class="modal zoom" data-zoom-dialog aria-label="In pictures">
+      <figure><img alt="" data-zoom-image /><figcaption data-zoom-caption></figcaption></figure>
+      <button class="icon-button zoom__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </dialog>
+    <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/project-page.js"></script>
+  </body>
+</html>

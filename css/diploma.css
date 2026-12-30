@@ -1,0 +1,110 @@
+/* diploma.css — carte d'une certification : Accueil et Certifications (à charger après site.css). */
+
+.diplomas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.diplomas--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .diplomas--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.diploma {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 26px;
+  border: 1px solid var(--edge-tint, var(--card-edge));
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, var(--tint, var(--card)), var(--card) 75%);
+  font-size: 0.9375rem;
+}
+
+.diploma__state,
+.diploma__issuer {
+  color: var(--accent, var(--blue-ink));
+}
+
+.diploma__state b {
+  font-weight: 600;
+}
+
+.diploma__title {
+  margin-block: 8px 4px;
+  font-size: 1.375rem;
+  font-weight: 500;
+  font-family: var(--display);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.diploma__text {
+  max-width: 56ch;
+  text-wrap: pretty;
+  margin-block: 12px 18px;
+  color: var(--muted);
+}
+
+.diploma__text:last-child {
+  margin-bottom: 0;
+}
+
+.diploma .button {
+  margin-top: auto;
+}
+
+/* Obtenue : une légère teinte du sujet, posée sur le fond de la carte */
+.diploma--java {
+  --tint: #1d1108;
+  --edge-tint: #3d2716;
+  --accent: #f0a868;
+}
+
+.diploma--agile {
+  --tint: #081a14;
+  --edge-tint: #17382d;
+  --accent: #6fcfac;
+}
+
+[data-theme='light'] .diploma--java {
+  --tint: #fdeedf;
+  --edge-tint: #efd3b8;
+  --accent: #94480c;
+}
+
+[data-theme='light'] .diploma--agile {
+  --tint: #def5ec;
+  --edge-tint: #b5dccd;
+  --accent: #0b6b52;
+}
+
+/* Petit pictogramme au trait, en haut à droite */
+.diploma__icon {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+  opacity: 0.75;
+}
+
+.diploma--java .diploma__title,
+.diploma--agile .diploma__title {
+  padding-right: 48px;
+}
+
+@media (max-width: 760px) {
+  .diplomas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

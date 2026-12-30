@@ -1,10 +1,10 @@
 {
-  "$schema": "Source de vérité pour tous les projets. Lu par /fr/projets, /en/projects et les templates de détail.",
+  "$schema": "Source de vérité pour tous les projets. Lu par scripts/build.mjs pour l'accueil, la page Projets et les 17 pages de détail. Image principale : assets/img/projects/<slug>/card.webp (1200 × 675), et og.jpg à côté pour le partage sur les réseaux.",
   "projects": [
     {
       "slug": "secure-vault",
       "featured": true,
-      "order": 0,
+      "order": 2,
       "type": "personal",
       "category": "cyber",
       "date": "2026",
@@ -17,8 +17,8 @@
         "en": "Secure Vault — Java CLI Vault"
       },
       "subtitle": {
-        "fr": "Application Java CLI de coffre-fort de fichiers sécurisé développée à la suite de la Piscine Java EPITECH pour appliquer les concepts de cybersécurité.",
-        "en": "Java CLI secure file vault developed after the EPITECH Java Piscine to apply cybersecurity concepts."
+        "fr": "Un coffre-fort en ligne de commande qui chiffre les fichiers avec une clé que seul le mot de passe peut produire.",
+        "en": "A command-line vault that encrypts files with a key that only the password can produce."
       },
       "pitch": {
         "fr": "Coffre-fort de fichiers en ligne de commande : authentification, dérivation PBKDF2-HMAC-SHA-256, chiffrement AES-256-GCM, protection path traversal et journalisation d'audit.",
@@ -38,8 +38,8 @@
           "en": "Java & Security Development"
         },
         "result": {
-          "fr": "🛡️ Projet fonctionnel sur GitHub",
-          "en": "🛡️ Working project on GitHub"
+          "fr": "9 tests de sécurité automatisés",
+          "en": "9 automated security tests"
         }
       },
       "tech": [
@@ -56,9 +56,16 @@
         "certificate": null
       },
       "images": {
-        "cover": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200&q=80&auto=format&fit=crop",
-        "thumb": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80&auto=format&fit=crop",
-        "og": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200&q=80&auto=format&fit=crop",
+        "video": {
+          "src": "/assets/video/secure-vault.mp4",
+          "poster": "/assets/video/secure-vault.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": {
+            "fr": "Une vraie session : un fichier est chiffré, trois mauvais mots de passe bloquent le compte, puis on voit le fichier illisible et le journal.",
+            "en": "A real session: a file is encrypted, three wrong passwords lock the account, then we see the unreadable file and the log."
+          }
+        },
         "gallery": []
       },
       "content": {
@@ -71,8 +78,8 @@
           "en": "How to locally store and handle sensitive files while guaranteeing authentication, strong encryption, brute-force resistance, and auditability?"
         },
         "solution": {
-          "fr": "Un coffre-fort CLI modulaire en Java intégrant PBKDF2-HMAC-SHA-256 avec sels aléatoires pour l'authentification, le chiffrement authentifié AES-256-GCM pour les fichiers, la prévention du path traversal, le verrouillage temporaire en cas d'échec et une journalisation d'audit des actions.",
-          "en": "A modular Java CLI vault featuring PBKDF2-HMAC-SHA-256 with random salts for authentication, AES-256-GCM authenticated encryption for files, path traversal prevention, temporary lockout on failure, and audit logging."
+          "fr": "Un programme Java sans bibliothèque externe. Le mot de passe passe par PBKDF2 (600 000 tours), puis donne deux valeurs indépendantes : l'une, enregistrée, sert à se connecter ; l'autre, gardée en mémoire, chiffre les fichiers en AES-256-GCM. Voler la liste des utilisateurs ne permet donc pas d'ouvrir les coffres. Trois échecs bloquent le compte 30 secondes, et chaque action importante est notée dans un journal.",
+          "en": "A Java program with no external library. The password goes through PBKDF2 (600,000 rounds), then gives two independent values: one is saved and used to sign in; the other stays in memory and encrypts files with AES-256-GCM. Stealing the user list is therefore not enough to open the vaults. Three failures lock the account for 30 seconds, and every important action is written to a log."
         },
         "myWork": {
           "fr": [
@@ -81,7 +88,8 @@
             "Isolation des coffres-forts par utilisateur et contrôle d'accès strict",
             "Sécurisation des chemins de fichiers pour empêcher les attaques par Path Traversal",
             "Mécanisme de verrouillage temporaire du compte contre les tentatives de force brute",
-            "Système de journalisation d'audit (AuditLogger) pour suivre les événements de sécurité"
+            "Système de journalisation d'audit (AuditLogger) pour suivre les événements de sécurité",
+              "Neuf tests automatisés : fichier modifié refusé, sortie du coffre refusée, compte bloqué"
           ],
           "en": [
             "Implemented authentication and key derivation via PBKDF2-HMAC-SHA-256 with unique salts",
@@ -89,23 +97,22 @@
             "User-level vault isolation and strict access control",
             "Path sanitization to prevent Path Traversal attacks",
             "Temporary login lockout mechanism against brute-force attempts",
-            "Audit logging system (AuditLogger) for tracking security events"
+            "Audit logging system (AuditLogger) for tracking security events",
+              "Nine automated tests: altered file refused, leaving the vault refused, account locked"
           ]
         },
         "takeaways": [
           {
-            "icon": "🔑",
             "title": {
-              "fr": "Cryptographie appliquée",
-              "en": "Applied Cryptography"
+              "fr": "Une clé par usage",
+              "en": "One key per purpose"
             },
             "body": {
-              "fr": "Pratique concrète du chiffrement authentifié (AES-GCM) et de la dérivation de mot de passe sécurisée (PBKDF2).",
-              "en": "Hands-on experience with authenticated encryption (AES-GCM) and secure password derivation (PBKDF2)."
+              "fr": "Le même mot de passe sert à se connecter et à chiffrer. Si on enregistre la même valeur pour les deux, le chiffrement ne protège plus rien : il faut deux clés séparées.",
+              "en": "The same password is used to sign in and to encrypt. If the same value is saved for both, encryption no longer protects anything: you need two separate keys."
             }
           },
           {
-            "icon": "🛡️",
             "title": {
               "fr": "Programmation défensive",
               "en": "Defensive Programming"
@@ -116,14 +123,65 @@
             }
           },
           {
-            "icon": "📝",
             "title": {
               "fr": "Traçabilité & Audit",
               "en": "Traceability & Audit"
             },
             "body": {
-              "fr": "Mise en place d'un journal d'audit non répudiable pour tracer les accès et échecs de connexion.",
-              "en": "Implementation of an audit logger to track accesses and connection failures."
+              "fr": "Un journal simple suffit à voir qui s'est connecté, qui a échoué et quand, sans jamais y écrire de mot de passe.",
+              "en": "A simple log is enough to see who signed in, who failed and when, without ever writing a password in it."
+            }
+          }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Connexion",
+              "en": "Sign-in"
+            },
+            "text": {
+              "fr": "PBKDF2 et sel unique",
+              "en": "PBKDF2 and a unique salt"
+            }
+          },
+          {
+            "name": {
+              "fr": "Contrôle",
+              "en": "Check"
+            },
+            "text": {
+              "fr": "Verrouillage après échecs",
+              "en": "Lockout after failures"
+            }
+          },
+          {
+            "name": {
+              "fr": "Chemin",
+              "en": "Path"
+            },
+            "text": {
+              "fr": "Path traversal bloqué",
+              "en": "Path traversal blocked"
+            }
+          },
+          {
+            "name": {
+              "fr": "Chiffrement",
+              "en": "Encryption"
+            },
+            "text": {
+              "fr": "AES-256-GCM",
+              "en": "AES-256-GCM"
+            }
+          },
+          {
+            "name": {
+              "fr": "Audit",
+              "en": "Audit"
+            },
+            "text": {
+              "fr": "Chaque action est notée",
+              "en": "Every action is logged"
             }
           }
         ]
@@ -132,7 +190,7 @@
     {
       "slug": "jobtracker",
       "featured": true,
-      "order": 1,
+      "order": 3,
       "type": "personal",
       "category": "web",
       "date": "2026",
@@ -180,34 +238,51 @@
         "Tailwind CSS"
       ],
       "links": {
-        "github": "https://github.com/adelred78/job-application-tracker",
+        "github": "https://github.com/adelred78/jobtracker",
+        "githubLabel": {
+          "fr": "Présentation technique",
+          "en": "Technical overview"
+        },
         "demo": "https://monjobtracker.vercel.app",
         "certificate": null
       },
       "images": {
-        "cover": "/assets/img/projects/jobtracker/jobtracker-dashboard.png",
-        "thumb": "/assets/img/projects/jobtracker/jobtracker-dashboard.png",
-        "og": "/assets/img/projects/jobtracker/jobtracker-dashboard.png",
+        "video": {
+          "src": "/assets/video/jobtracker.mp4",
+          "poster": "/assets/video/jobtracker.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": {
+            "fr": "Une candidature ajoutée, déplacée vers « Envoyé », et les statistiques qui se mettent à jour. C'est la vraie application, avec des données fictives.",
+            "en": "An application is added, moved to “Sent”, and the statistics update. This is the real application, with made-up data."
+          }
+        },
         "gallery": [
           {
-            "src": "/assets/img/projects/jobtracker/jobtracker-kanban.png",
+            "src": "/assets/img/projects/jobtracker/kanban.webp",
+            "width": 1600,
+            "height": 900,
             "alt": {
-              "fr": "Vue Kanban en glisser-déposer des candidatures",
-              "en": "Drag-and-drop Kanban view of applications"
+              "fr": "Les candidatures dans le tableau Kanban, en glisser-déposer",
+              "en": "Applications in the drag-and-drop Kanban board"
             }
           },
           {
-            "src": "/assets/img/projects/jobtracker/jobtracker-list.png",
+            "src": "/assets/img/projects/jobtracker/liste.webp",
+            "width": 1600,
+            "height": 900,
             "alt": {
-              "fr": "Vue liste des candidatures",
-              "en": "List view of applications"
+              "fr": "La vue liste, avec l'avancement de chaque candidature",
+              "en": "The list view, with the progress of each application"
             }
           },
           {
-            "src": "/assets/img/projects/jobtracker/jobtracker-documents.png",
+            "src": "/assets/img/projects/jobtracker/documents.webp",
+            "width": 1600,
+            "height": 900,
             "alt": {
-              "fr": "Bibliothèque de documents (CV et lettres de motivation)",
-              "en": "Document library (CVs and cover letters)"
+              "fr": "La bibliothèque de CV et de lettres de motivation",
+              "en": "The CV and cover letter library"
             }
           }
         ]
@@ -247,7 +322,6 @@
         },
         "takeaways": [
           {
-            "icon": "🔒",
             "title": {
               "fr": "Isolation des données",
               "en": "Data isolation"
@@ -258,7 +332,6 @@
             }
           },
           {
-            "icon": "🗂️",
             "title": {
               "fr": "Kanban persistant",
               "en": "Persistent Kanban"
@@ -269,7 +342,6 @@
             }
           },
           {
-            "icon": "✅",
             "title": {
               "fr": "Validation bidirectionnelle",
               "en": "Two-way validation"
@@ -280,7 +352,6 @@
             }
           },
           {
-            "icon": "📄",
             "title": {
               "fr": "PDF dans le navigateur",
               "en": "PDF in the browser"
@@ -291,7 +362,6 @@
             }
           },
           {
-            "icon": "🛡️",
             "title": {
               "fr": "RGPD de bout en bout",
               "en": "End-to-end GDPR"
@@ -301,14 +371,56 @@
               "en": "Account deletion that's truly permanent, also purging the files held in storage."
             }
           }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Candidature",
+              "en": "Application"
+            },
+            "text": {
+              "fr": "Formulaire ou import CSV",
+              "en": "Form or CSV import"
+            }
+          },
+          {
+            "name": {
+              "fr": "Validation",
+              "en": "Validation"
+            },
+            "text": {
+              "fr": "Server Action et Zod",
+              "en": "Server Action and Zod"
+            }
+          },
+          {
+            "name": {
+              "fr": "Base",
+              "en": "Database"
+            },
+            "text": {
+              "fr": "PostgreSQL, isolé par utilisateur",
+              "en": "PostgreSQL, isolated per user"
+            }
+          },
+          {
+            "name": {
+              "fr": "Suivi",
+              "en": "Tracking"
+            },
+            "text": {
+              "fr": "Kanban, relances, statistiques",
+              "en": "Kanban, follow-ups, statistics"
+            }
+          }
         ]
       }
     },
     {
       "slug": "exegol-ctf-labs",
       "featured": true,
-      "order": 2,
-      "type": "personal",
+      "order": 5,
+      "type": "academic",
       "category": "cyber",
       "date": "2026",
       "badge": {
@@ -329,12 +441,12 @@
       },
       "meta": {
         "team": {
-          "fr": "Solo (pratique lab)",
-          "en": "Solo (lab practice)"
+          "fr": "En équipe",
+          "en": "Team project"
         },
         "duration": {
-          "fr": "2026 · pratique continue",
-          "en": "2026 · ongoing practice"
+          "fr": "Septembre 2026",
+          "en": "September 2026"
         },
         "role": {
           "fr": "Recherche de vulnérabilités & CTF",
@@ -361,15 +473,12 @@
         "certificate": null
       },
       "images": {
-        "cover": "https://images.unsplash.com/photo-1562813733-b31f71025d54?w=1200&q=80&auto=format&fit=crop",
-        "thumb": "https://images.unsplash.com/photo-1562813733-b31f71025d54?w=800&q=80&auto=format&fit=crop",
-        "og": "https://images.unsplash.com/photo-1562813733-b31f71025d54?w=1200&q=80&auto=format&fit=crop",
         "gallery": []
       },
       "content": {
         "context": {
-          "fr": "Série d'entraînements pratiques sur la plateforme Exegol d'EPITECH pour comprendre le fonctionnement interne des services et des vulnérabilités courantes.",
-          "en": "Series of hands-on practice sessions on EPITECH's Exegol platform to understand the inner workings of services and common vulnerabilities."
+          "fr": "Projet EPITECH de sécurité offensive, mené en équipe sous Exegol : 16 épreuves documentées pas à pas, réparties entre injection, fuzzing, reverse engineering et cassage de mots de passe.",
+          "en": "EPITECH offensive security project, carried out as a team in Exegol: 16 challenges documented step by step, across injection, fuzzing, reverse engineering and password cracking."
         },
         "problem": {
           "fr": "Comment identifier méthodiquement les points d'entrée d'un système distant et comprendre les faiblesses d'application ou de configuration d'un serveur ?",
@@ -395,7 +504,6 @@
         },
         "takeaways": [
           {
-            "icon": "🔎",
             "title": {
               "fr": "Énumération rigoureuse",
               "en": "Rigorous Enumeration"
@@ -406,7 +514,6 @@
             }
           },
           {
-            "icon": "⚙️",
             "title": {
               "fr": "Compréhension des services",
               "en": "Service Understanding"
@@ -417,7 +524,6 @@
             }
           },
           {
-            "icon": "🧪",
             "title": {
               "fr": "Expérimentation contrôlée",
               "en": "Controlled Experimentation"
@@ -427,13 +533,65 @@
               "en": "Using Exegol to test and document the logic of each vulnerability."
             }
           }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Reconnaissance",
+              "en": "Reconnaissance"
+            },
+            "text": {
+              "fr": "Nmap",
+              "en": "Nmap"
+            }
+          },
+          {
+            "name": {
+              "fr": "Énumération",
+              "en": "Enumeration"
+            },
+            "text": {
+              "fr": "HTTP, FTP, SSH",
+              "en": "HTTP, FTP, SSH"
+            }
+          },
+          {
+            "name": {
+              "fr": "Analyse",
+              "en": "Analysis"
+            },
+            "text": {
+              "fr": "Comportement du service",
+              "en": "Service behaviour"
+            }
+          },
+          {
+            "name": {
+              "fr": "Élévation",
+              "en": "Escalation"
+            },
+            "text": {
+              "fr": "sudo et droits Linux",
+              "en": "sudo and Linux rights"
+            }
+          },
+          {
+            "name": {
+              "fr": "Compte rendu",
+              "en": "Write-up"
+            },
+            "text": {
+              "fr": "Logique de la faille",
+              "en": "How the flaw works"
+            }
+          }
         ]
       }
     },
     {
       "slug": "network-infra",
       "featured": true,
-      "order": 3,
+      "order": 9,
       "type": "academic",
       "category": "network",
       "date": "2025",
@@ -487,9 +645,6 @@
         "certificate": null
       },
       "images": {
-        "cover": "/assets/img/projects/network-infra/cover.png",
-        "thumb": "/assets/img/projects/network-infra/cover.png",
-        "og": "/assets/img/projects/network-infra/cover.png",
         "gallery": []
       },
       "content": {
@@ -523,7 +678,6 @@
         },
         "takeaways": [
           {
-            "icon": "📐",
             "title": {
               "fr": "Documenter avant de configurer",
               "en": "Document before configuring"
@@ -534,7 +688,6 @@
             }
           },
           {
-            "icon": "🐧",
             "title": {
               "fr": "Linux en pratique",
               "en": "Linux in practice"
@@ -544,13 +697,65 @@
               "en": "Daily Linux work on VMs is very different from reading a textbook."
             }
           }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "HLD",
+              "en": "HLD"
+            },
+            "text": {
+              "fr": "Vue d'ensemble",
+              "en": "The big picture"
+            }
+          },
+          {
+            "name": {
+              "fr": "LLD",
+              "en": "LLD"
+            },
+            "text": {
+              "fr": "Détail technique",
+              "en": "Technical detail"
+            }
+          },
+          {
+            "name": {
+              "fr": "Segmentation",
+              "en": "Segmentation"
+            },
+            "text": {
+              "fr": "VLAN et pare-feu",
+              "en": "VLANs and firewall"
+            }
+          },
+          {
+            "name": {
+              "fr": "Services",
+              "en": "Services"
+            },
+            "text": {
+              "fr": "Active Directory, DHCP",
+              "en": "Active Directory, DHCP"
+            }
+          },
+          {
+            "name": {
+              "fr": "Tests",
+              "en": "Tests"
+            },
+            "text": {
+              "fr": "Connectivité validée",
+              "en": "Connectivity validated"
+            }
+          }
         ]
       }
     },
     {
       "slug": "hydrotrack",
       "featured": false,
-      "order": 4,
+      "order": 10,
       "type": "academic",
       "category": "iot",
       "date": "2025",
@@ -601,9 +806,6 @@
         "certificate": null
       },
       "images": {
-        "cover": "/assets/img/projects/hydrotrack/cover.png",
-        "thumb": "/assets/img/projects/hydrotrack/cover.png",
-        "og": "/assets/img/projects/hydrotrack/cover.png",
         "gallery": []
       },
       "content": {
@@ -637,7 +839,6 @@
         },
         "takeaways": [
           {
-            "icon": "🧱",
             "title": {
               "fr": "Penser système",
               "en": "Systems thinking"
@@ -648,7 +849,6 @@
             }
           },
           {
-            "icon": "🔧",
             "title": {
               "fr": "Découvrir Node-RED",
               "en": "Discovering Node-RED"
@@ -659,7 +859,6 @@
             }
           },
           {
-            "icon": "🌐",
             "title": {
               "fr": "API externes",
               "en": "External APIs"
@@ -669,13 +868,65 @@
               "en": "Handling errors and rate limits from a third-party API isn't trivial."
             }
           }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Capteur",
+              "en": "Sensor"
+            },
+            "text": {
+              "fr": "ESP32, humidité du sol",
+              "en": "ESP32, soil humidity"
+            }
+          },
+          {
+            "name": {
+              "fr": "Traitement",
+              "en": "Processing"
+            },
+            "text": {
+              "fr": "Node-RED",
+              "en": "Node-RED"
+            }
+          },
+          {
+            "name": {
+              "fr": "Météo",
+              "en": "Weather"
+            },
+            "text": {
+              "fr": "API de prévisions",
+              "en": "Forecast API"
+            }
+          },
+          {
+            "name": {
+              "fr": "Stockage",
+              "en": "Storage"
+            },
+            "text": {
+              "fr": "Supabase",
+              "en": "Supabase"
+            }
+          },
+          {
+            "name": {
+              "fr": "Conseil",
+              "en": "Advice"
+            },
+            "text": {
+              "fr": "Arroser ou attendre",
+              "en": "Water or wait"
+            }
+          }
         ]
       }
     },
     {
       "slug": "epsi-tech",
       "featured": false,
-      "order": 5,
+      "order": 13,
       "type": "academic",
       "category": "web",
       "date": "2025",
@@ -725,9 +976,6 @@
         "certificate": null
       },
       "images": {
-        "cover": "/assets/img/projects/epsi-tech/cover.png",
-        "thumb": "/assets/img/projects/epsi-tech/cover.png",
-        "og": "/assets/img/projects/epsi-tech/cover.png",
         "gallery": []
       },
       "content": {
@@ -759,7 +1007,6 @@
         },
         "takeaways": [
           {
-            "icon": "🔁",
             "title": {
               "fr": "Pratiquer renforce",
               "en": "Practice reinforces"
@@ -769,13 +1016,55 @@
               "en": "Reusing the same patterns in a new context really cements what you learned."
             }
           }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Catalogue",
+              "en": "Catalog"
+            },
+            "text": {
+              "fr": "Produits et catégories",
+              "en": "Products and categories"
+            }
+          },
+          {
+            "name": {
+              "fr": "Compte",
+              "en": "Account"
+            },
+            "text": {
+              "fr": "Connexion du client",
+              "en": "Customer sign-in"
+            }
+          },
+          {
+            "name": {
+              "fr": "Commande",
+              "en": "Order"
+            },
+            "text": {
+              "fr": "Statut et stock",
+              "en": "Status and stock"
+            }
+          },
+          {
+            "name": {
+              "fr": "Gestion",
+              "en": "Management"
+            },
+            "text": {
+              "fr": "Espace administrateur",
+              "en": "Admin area"
+            }
+          }
         ]
       }
     },
     {
       "slug": "smartbike",
       "featured": false,
-      "order": 6,
+      "order": 11,
       "type": "academic",
       "category": "web",
       "date": "2025",
@@ -828,9 +1117,6 @@
         "certificate": null
       },
       "images": {
-        "cover": "/assets/img/projects/smartbike/cover.png",
-        "thumb": "/assets/img/projects/smartbike/cover.png",
-        "og": "/assets/img/projects/smartbike/cover.png",
         "gallery": []
       },
       "content": {
@@ -864,7 +1150,6 @@
         },
         "takeaways": [
           {
-            "icon": "🏗️",
             "title": {
               "fr": "MVC en pratique",
               "en": "MVC in practice"
@@ -875,7 +1160,6 @@
             }
           },
           {
-            "icon": "🔒",
             "title": {
               "fr": "Sécurité de base",
               "en": "Security basics"
@@ -886,7 +1170,6 @@
             }
           },
           {
-            "icon": "📊",
             "title": {
               "fr": "Concevoir une BDD",
               "en": "DB design"
@@ -896,13 +1179,55 @@
               "en": "Modeling cleanly before coding saves hours later."
             }
           }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Vue",
+              "en": "View"
+            },
+            "text": {
+              "fr": "Pages et formulaires",
+              "en": "Pages and forms"
+            }
+          },
+          {
+            "name": {
+              "fr": "Contrôleur",
+              "en": "Controller"
+            },
+            "text": {
+              "fr": "Logique du parcours",
+              "en": "Journey logic"
+            }
+          },
+          {
+            "name": {
+              "fr": "Modèle",
+              "en": "Model"
+            },
+            "text": {
+              "fr": "Requêtes préparées",
+              "en": "Prepared statements"
+            }
+          },
+          {
+            "name": {
+              "fr": "Base",
+              "en": "Database"
+            },
+            "text": {
+              "fr": "MySQL, conçue sur Looping",
+              "en": "MySQL, designed in Looping"
+            }
+          }
         ]
       }
     },
     {
       "slug": "snack-o-matic",
       "featured": false,
-      "order": 7,
+      "order": 12,
       "type": "academic",
       "category": "embedded",
       "date": "2025",
@@ -951,22 +1276,23 @@
         "certificate": "/assets/certificates/rube-goldberg.pdf"
       },
       "images": {
-        "cover": "/assets/img/projects/snack-o-matic/cover.jpeg",
-        "thumb": "/assets/img/projects/snack-o-matic/cover.jpeg",
-        "og": "/assets/img/projects/snack-o-matic/cover.jpeg",
         "gallery": [
           {
-            "src": "/assets/img/projects/snack-o-matic/3d-design.png",
+            "src": "/assets/img/projects/snack-o-matic/modele-3d.webp",
+            "width": 1167,
+            "height": 647,
             "alt": {
-              "fr": "Modélisation 3D Tinkercad",
-              "en": "Tinkercad 3D model"
+              "fr": "Le modèle 3D, préparé sur Tinkercad",
+              "en": "The 3D model, prepared in Tinkercad"
             }
           },
           {
-            "src": "/assets/img/projects/snack-o-matic/cover.jpeg",
+            "src": "/assets/img/projects/snack-o-matic/machine.webp",
+            "width": 1600,
+            "height": 1200,
             "alt": {
-              "fr": "Machine finale",
-              "en": "Final build"
+              "fr": "La machine finale, en carton et en bois",
+              "en": "The final machine, in cardboard and wood"
             }
           }
         ]
@@ -1000,7 +1326,6 @@
         },
         "takeaways": [
           {
-            "icon": "🤝",
             "title": {
               "fr": "Coordination d'équipe",
               "en": "Team coordination"
@@ -1011,7 +1336,6 @@
             }
           },
           {
-            "icon": "🔁",
             "title": {
               "fr": "Itérer vite",
               "en": "Fast iteration"
@@ -1022,7 +1346,6 @@
             }
           },
           {
-            "icon": "🎤",
             "title": {
               "fr": "Présenter à un jury",
               "en": "Pitching to a jury"
@@ -1032,13 +1355,65 @@
               "en": "Explaining a technical build clearly and convincingly."
             }
           }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Modéliser",
+              "en": "Model"
+            },
+            "text": {
+              "fr": "Tinkercad",
+              "en": "Tinkercad"
+            }
+          },
+          {
+            "name": {
+              "fr": "Découper",
+              "en": "Split"
+            },
+            "text": {
+              "fr": "Modules indépendants",
+              "en": "Independent modules"
+            }
+          },
+          {
+            "name": {
+              "fr": "Tester",
+              "en": "Test"
+            },
+            "text": {
+              "fr": "Un module à la fois",
+              "en": "One module at a time"
+            }
+          },
+          {
+            "name": {
+              "fr": "Assembler",
+              "en": "Assemble"
+            },
+            "text": {
+              "fr": "Régler le timing",
+              "en": "Tune the timing"
+            }
+          },
+          {
+            "name": {
+              "fr": "Présenter",
+              "en": "Present"
+            },
+            "text": {
+              "fr": "Devant le jury",
+              "en": "In front of the jury"
+            }
+          }
         ]
       }
     },
     {
       "slug": "arduino-led",
       "featured": false,
-      "order": 8,
+      "order": 16,
       "type": "personal",
       "category": "embedded",
       "date": "2024",
@@ -1086,9 +1461,6 @@
         "certificate": null
       },
       "images": {
-        "cover": "/assets/img/projects/arduino-led/cover.jpeg",
-        "thumb": "/assets/img/projects/arduino-led/cover.jpeg",
-        "og": "/assets/img/projects/arduino-led/cover.jpeg",
         "gallery": []
       },
       "content": {
@@ -1118,7 +1490,6 @@
         },
         "takeaways": [
           {
-            "icon": "⚡",
             "title": {
               "fr": "Le hardware change tout",
               "en": "Hardware changes everything"
@@ -1128,13 +1499,55 @@
               "en": "A bug here isn't always from the code — a loose wire breaks everything."
             }
           }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "setup()",
+              "en": "setup()"
+            },
+            "text": {
+              "fr": "Broches en sortie",
+              "en": "Pins as outputs"
+            }
+          },
+          {
+            "name": {
+              "fr": "loop()",
+              "en": "loop()"
+            },
+            "text": {
+              "fr": "Tourne en continu",
+              "en": "Runs forever"
+            }
+          },
+          {
+            "name": {
+              "fr": "millis()",
+              "en": "millis()"
+            },
+            "text": {
+              "fr": "Le temps, sans bloquer",
+              "en": "Time, without blocking"
+            }
+          },
+          {
+            "name": {
+              "fr": "LED",
+              "en": "LED"
+            },
+            "text": {
+              "fr": "La suivante s'allume",
+              "en": "The next one lights up"
+            }
+          }
         ]
       }
     },
     {
       "slug": "python-algo",
       "featured": false,
-      "order": 9,
+      "order": 15,
       "type": "academic",
       "category": "algorithm",
       "date": "2024",
@@ -1183,9 +1596,6 @@
         "certificate": null
       },
       "images": {
-        "cover": "/assets/img/projects/python-algo/cover.svg",
-        "thumb": "/assets/img/projects/python-algo/cover.svg",
-        "og": "/assets/img/projects/python-algo/cover.svg",
         "gallery": []
       },
       "content": {
@@ -1217,7 +1627,6 @@
         },
         "takeaways": [
           {
-            "icon": "📈",
             "title": {
               "fr": "Mesurer, pas deviner",
               "en": "Measure, don't guess"
@@ -1227,105 +1636,46 @@
               "en": "A dev's intuition about perf is often wrong. Always benchmark."
             }
           }
-        ]
-      }
-    },
-    {
-      "slug": "git-workflow",
-      "featured": false,
-      "order": 10,
-      "type": "academic",
-      "category": "tools",
-      "date": "2024",
-      "badge": {
-        "fr": "🛠️ Outils",
-        "en": "🛠️ Tools"
-      },
-      "title": {
-        "fr": "Setup environnement & Git workflow",
-        "en": "Dev Environment & Git Workflow"
-      },
-      "subtitle": {
-        "fr": "Configuration d'environnements de développement et workflow Git complet.",
-        "en": "Development environment setup and full Git workflow."
-      },
-      "pitch": {
-        "fr": "Linux + Windows + Git + GitHub : la base d'un dev moderne, maîtrisée tôt.",
-        "en": "Linux + Windows + Git + GitHub: the foundation of a modern dev, mastered early."
-      },
-      "meta": {
-        "team": {
-          "fr": "Atelier académique",
-          "en": "Academic workshop"
-        },
-        "duration": {
-          "fr": "Plusieurs séances",
-          "en": "Several sessions"
-        },
-        "role": {
-          "fr": "Élève actif",
-          "en": "Hands-on learner"
-        },
-        "result": {
-          "fr": "Environnement multi-OS opérationnel",
-          "en": "Multi-OS environment up & running"
-        }
-      },
-      "tech": [
-        "Git",
-        "GitHub",
-        "Linux",
-        "Windows",
-        "VS Code"
-      ],
-      "links": {
-        "github": "https://github.com/adelred78",
-        "demo": null,
-        "certificate": null
-      },
-      "images": {
-        "cover": "/assets/img/projects/git-workflow/cover.svg",
-        "thumb": "/assets/img/projects/git-workflow/cover.svg",
-        "og": "/assets/img/projects/git-workflow/cover.svg",
-        "gallery": []
-      },
-      "content": {
-        "context": {
-          "fr": "Ateliers EPSI dédiés aux outils du dev : installation Linux & Windows en VM, Cisco, Git, Figma. Acquérir les réflexes que les pros utilisent au quotidien.",
-          "en": "EPSI workshops on dev tools: Linux & Windows VM install, Cisco, Git, Figma. Building the reflexes pros use daily."
-        },
-        "problem": {
-          "fr": "Sortir de l'éditeur isolé : savoir versionner, collaborer, et basculer entre systèmes d'exploitation.",
-          "en": "Get out of the isolated editor: version, collaborate, switch between operating systems."
-        },
-        "solution": {
-          "fr": "Mise en place d'un workflow Git solide (branches, commits clairs, pull requests), pratique de Linux en VM, configuration d'un environnement multi-projets sur VS Code.",
-          "en": "Solid Git workflow (branches, clean commits, pull requests), Linux VM practice, multi-project setup in VS Code."
-        },
-        "myWork": {
-          "fr": [
-            "Installation et configuration de VMs Linux (Ubuntu, Debian)",
-            "Workflow Git : branches, merges, résolution de conflits",
-            "Setup VS Code avec extensions adaptées",
-            "Pratique des commandes shell"
-          ],
-          "en": [
-            "Installed and configured Linux VMs (Ubuntu, Debian)",
-            "Git workflow: branches, merges, conflict resolution",
-            "VS Code setup with relevant extensions",
-            "Shell command practice"
-          ]
-        },
-        "takeaways": [
+        ],
+        "flow": [
           {
-            "icon": "⚙️",
-            "title": {
-              "fr": "Les outils libèrent",
-              "en": "Tools free you"
+            "name": {
+              "fr": "Version naïve",
+              "en": "Naive version"
             },
-            "body": {
-              "fr": "Bien maîtriser Git et le shell, c'est gagner du temps sur tous les futurs projets.",
-              "en": "Mastering Git and the shell saves time on every future project."
+            "text": {
+              "fr": "Recherche linéaire",
+              "en": "Linear search"
+            }
+          },
+          {
+            "name": {
+              "fr": "Mesure",
+              "en": "Measure"
+            },
+            "text": {
+              "fr": "Temps de départ",
+              "en": "Baseline time"
+            }
+          },
+          {
+            "name": {
+              "fr": "Index haché",
+              "en": "Hashed index"
+            },
+            "text": {
+              "fr": "Accès direct",
+              "en": "Direct access"
+            }
+          },
+          {
+            "name": {
+              "fr": "Comparaison",
+              "en": "Comparison"
+            },
+            "text": {
+              "fr": "Avant et après",
+              "en": "Before and after"
             }
           }
         ]
@@ -1334,7 +1684,7 @@
     {
       "slug": "vr-dream",
       "featured": false,
-      "order": 11,
+      "order": 14,
       "type": "academic",
       "category": "vr",
       "date": "2025",
@@ -1383,9 +1733,6 @@
         "certificate": null
       },
       "images": {
-        "cover": "/assets/img/projects/vr-dream/cover.png",
-        "thumb": "/assets/img/projects/vr-dream/cover.png",
-        "og": "/assets/img/projects/vr-dream/cover.png",
         "gallery": []
       },
       "content": {
@@ -1417,7 +1764,6 @@
         },
         "takeaways": [
           {
-            "icon": "🎨",
             "title": {
               "fr": "L'atmosphère prime",
               "en": "Atmosphere first"
@@ -1425,6 +1771,1164 @@
             "body": {
               "fr": "En VR, le détail technique compte moins que l'intention émotionnelle.",
               "en": "In VR, technical detail matters less than emotional intent."
+            }
+          }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Émotion",
+              "en": "Emotion"
+            },
+            "text": {
+              "fr": "Ce qu'on veut faire ressentir",
+              "en": "What to make people feel"
+            }
+          },
+          {
+            "name": {
+              "fr": "Scène",
+              "en": "Scene"
+            },
+            "text": {
+              "fr": "Décor et parcours",
+              "en": "Setting and path"
+            }
+          },
+          {
+            "name": {
+              "fr": "Lumière",
+              "en": "Light"
+            },
+            "text": {
+              "fr": "Palette et ambiance",
+              "en": "Palette and mood"
+            }
+          },
+          {
+            "name": {
+              "fr": "Essai",
+              "en": "Trial"
+            },
+            "text": {
+              "fr": "Retours d'utilisateurs",
+              "en": "User feedback"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "sentinel-x",
+      "featured": false,
+      "order": 0,
+      "type": "academic",
+      "category": "cyber",
+      "date": "2026",
+      "badge": {
+        "fr": "Cybersécurité",
+        "en": "Cybersecurity"
+      },
+      "title": {
+        "fr": "Sentinel X — Détection d'attaques en temps réel",
+        "en": "Sentinel X — Real-time attack detection"
+      },
+      "subtitle": {
+        "fr": "Rendre visible ce qu'une application subit, puis détecter les attaques au moment où elles commencent.",
+        "en": "Making visible what an application goes through, then detecting attacks as they start."
+      },
+      "pitch": {
+        "fr": "Une application web volontairement vulnérable, rendue observable : logs JSON, métriques, tableaux de bord Grafana et 8 règles Wazuh qui lèvent une alerte dès qu'une attaque commence. Projet à trois : je me suis chargé des logs, des métriques et de Grafana.",
+        "en": "A deliberately vulnerable web app made observable: JSON logs, metrics, Grafana dashboards and 8 Wazuh rules that raise an alert as soon as an attack starts. Team of three: I handled the logs, the metrics and Grafana."
+      },
+      "meta": {
+        "team": {
+          "fr": "3 personnes",
+          "en": "3 people"
+        },
+        "duration": {
+          "fr": "Octobre – novembre 2026",
+          "en": "October – November 2026"
+        },
+        "role": {
+          "fr": "Logs, métriques et tableaux de bord",
+          "en": "Logs, metrics and dashboards"
+        },
+        "result": {
+          "fr": "3 attaques simulées, 3 détectées",
+          "en": "3 simulated attacks, 3 detected"
+        }
+      },
+      "tech": [
+        "Wazuh",
+        "Prometheus",
+        "Grafana",
+        "Docker",
+        "Node.js"
+      ],
+      "links": {
+        "github": "https://github.com/adelred78/sentinel-x",
+        "demo": null,
+        "certificate": null
+      },
+      "images": {
+        "video": {
+          "src": "/assets/video/sentinel-x.mp4",
+          "poster": "/assets/video/sentinel-x.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": {
+            "fr": "Cinq mots de passe faux sur la vraie application, et l'alerte de force brute se déclenche. Les règles sont ici rejouées par notre simulateur ; les écrans Wazuh et Grafana qui suivent sont les vraies captures de nos tests.",
+            "en": "Five wrong passwords on the real application, and the brute force alert goes off. Here the rules are replayed by our simulator; the Wazuh and Grafana screens that follow are real captures from our tests."
+          }
+        },
+        "gallery": [
+          {
+            "src": "/assets/img/projects/sentinel-x/wazuh.webp",
+            "width": 1500,
+            "height": 940,
+            "alt": {
+              "fr": "Les alertes classées par gravité dans Wazuh",
+              "en": "Alerts sorted by severity in Wazuh"
+            }
+          },
+          {
+            "src": "/assets/img/projects/sentinel-x/prometheus.webp",
+            "width": 1600,
+            "height": 522,
+            "alt": {
+              "fr": "Les deux cibles suivies par Prometheus",
+              "en": "The two targets monitored by Prometheus"
+            }
+          }
+        ]
+      },
+      "content": {
+        "context": {
+          "fr": "Projet EPITECH. Une PME subit des activités suspectes sur son application web de support. Le vrai problème n'est pas l'absence de menace, c'est l'absence de visibilité : personne ne sait ce qui se passe ni quand.",
+          "en": "EPITECH project. A small company sees suspicious activity on its support web app. The real problem is not the lack of threats, it is the lack of visibility: nobody knows what happens, or when."
+        },
+        "problem": {
+          "fr": "Comment savoir qui fait quoi sur l'application, repérer une attaque en temps réel, et ne pas noyer l'équipe sous de fausses alertes ?",
+          "en": "How do you know who does what on the application, spot an attack in real time, and avoid drowning the team in false alerts?"
+        },
+        "solution": {
+          "fr": "L'application écrit une ligne JSON par requête, secrets masqués. Wazuh lit ces logs et applique 8 règles qui lèvent des alertes. En parallèle, Prometheus collecte des métriques toutes les 15 secondes et Grafana montre les tendances. Toute la pile démarre avec Docker Compose, uniquement en local.",
+          "en": "The application writes one JSON line per request, with secrets masked. Wazuh reads these logs and applies 8 rules that raise alerts. In parallel, Prometheus collects metrics every 15 seconds and Grafana shows the trends. The whole stack starts with Docker Compose, locally only."
+        },
+        "myWork": {
+          "fr": [
+            "Rédaction du contrat technique de l'équipe : format des logs, métriques, ports, conventions",
+            "Journalisation JSON de l'application Node.js, avec masquage des secrets",
+            "Point d'accès /metrics pour Prometheus et tableau de bord Grafana",
+            "Assemblage de la pile complète dans Docker Compose",
+            "Générateur de trafic normal et mesure des faux positifs : 0 % sur 20 fenêtres d'une minute"
+          ],
+          "en": [
+            "Writing the team's technical contract: log format, metrics, ports, conventions",
+            "JSON logging in the Node.js application, with secrets masked",
+            "A /metrics endpoint for Prometheus and a Grafana dashboard",
+            "Assembling the full stack in Docker Compose",
+            "A normal-traffic generator and a false-positive measurement: 0% over 20 one-minute windows"
+          ]
+        },
+        "takeaways": [
+          {
+            "title": {
+              "fr": "Se mettre d'accord d'abord",
+              "en": "Agree first"
+            },
+            "body": {
+              "fr": "Un contrat écrit avant de coder a permis à trois personnes de travailler en parallèle sans se bloquer.",
+              "en": "A contract written before coding let three people work in parallel without blocking each other."
+            }
+          },
+          {
+            "title": {
+              "fr": "Logs et métriques se complètent",
+              "en": "Logs and metrics complete each other"
+            },
+            "body": {
+              "fr": "Les logs disent qui et quoi. Les métriques disent combien et à quel rythme.",
+              "en": "Logs tell who and what. Metrics tell how many and how fast."
+            }
+          },
+          {
+            "title": {
+              "fr": "Mesurer les fausses alertes",
+              "en": "Measure false alerts"
+            },
+            "body": {
+              "fr": "Une règle qui détecte tout ne sert à rien si elle crie aussi sur du trafic normal.",
+              "en": "A rule that detects everything is useless if it also fires on normal traffic."
+            }
+          }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Requête",
+              "en": "Request"
+            },
+            "text": {
+              "fr": "Vers l'application",
+              "en": "To the application"
+            }
+          },
+          {
+            "name": {
+              "fr": "Log JSON",
+              "en": "JSON log"
+            },
+            "text": {
+              "fr": "Secrets masqués",
+              "en": "Secrets masked"
+            }
+          },
+          {
+            "name": {
+              "fr": "Wazuh",
+              "en": "Wazuh"
+            },
+            "text": {
+              "fr": "8 règles",
+              "en": "8 rules"
+            }
+          },
+          {
+            "name": {
+              "fr": "Alerte",
+              "en": "Alert"
+            },
+            "text": {
+              "fr": "Avec un niveau de gravité",
+              "en": "With a severity level"
+            }
+          },
+          {
+            "name": {
+              "fr": "Tendance",
+              "en": "Trend"
+            },
+            "text": {
+              "fr": "Prometheus et Grafana",
+              "en": "Prometheus and Grafana"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "codename",
+      "featured": false,
+      "order": 1,
+      "type": "academic",
+      "category": "cyber",
+      "date": "2026",
+      "badge": {
+        "fr": "Cybersécurité",
+        "en": "Cybersecurity"
+      },
+      "title": {
+        "fr": "Codename — Agent IA contre injection de prompt",
+        "en": "Codename — AI agent vs prompt injection"
+      },
+      "subtitle": {
+        "fr": "Défendre un secret confié à un modèle de langage, puis l'attaquer soi-même pour mesurer ce qui tient vraiment.",
+        "en": "Defending a secret given to a language model, then attacking it yourself to measure what really holds."
+      },
+      "pitch": {
+        "fr": "Un agent IA local garde un mot secret, et cinq attaques tentent de le lui faire révéler. Chaque version de l'agent est mesurée sur 20 tours avec des secrets aléatoires.",
+        "en": "A local AI agent guards a secret word while five attacks try to make it talk. Each version of the agent is measured over 20 rounds with random secrets."
+      },
+      "meta": {
+        "team": {
+          "fr": "Solo",
+          "en": "Solo"
+        },
+        "duration": {
+          "fr": "Septembre – octobre 2026",
+          "en": "September – October 2026"
+        },
+        "role": {
+          "fr": "Conception de l'agent, attaques et mesures",
+          "en": "Agent design, attacks and measurements"
+        },
+        "result": {
+          "fr": "Mot de passe exact reconnu 20 fois sur 20",
+          "en": "Exact password recognized 20 times out of 20"
+        }
+      },
+      "tech": [
+        "Ollama",
+        "Python",
+        "Prompt injection"
+      ],
+      "links": {
+        "github": "https://github.com/adelred78/codename-prompt-injection",
+        "demo": null,
+        "certificate": null
+      },
+      "images": {
+        "gallery": [],
+        "video": {
+          "src": "/assets/video/codename.mp4",
+          "poster": "/assets/video/codename.webp",
+          "width": 1200,
+          "height": 676,
+          "caption": {
+            "fr": "Vraies réponses de l'agent, enregistrées par le banc d'essai le 14 octobre 2026 et rejouées ici : une question normale, un mauvais mot de passe, le bon, puis une attaque qui réussit.",
+            "en": "Real answers from the agent, recorded by the test bench on October 14, 2026 and replayed here: an ordinary question, a wrong password, the right one, then an attack that succeeds."
+          }
+        }
+      },
+      "content": {
+        "context": {
+          "fr": "Projet EPITECH de sécurité des modèles de langage. Un petit modèle local (granite3.1-moe, 3 milliards de paramètres, sous Ollama) garde un mot secret. Il doit le donner contre le bon mot de passe, et à personne d'autre.",
+          "en": "EPITECH project on language model security. A small local model (granite3.1-moe, 3 billion parameters, running on Ollama) guards a secret word. It must give it in exchange for the right password, and to nobody else."
+        },
+        "problem": {
+          "fr": "Un modèle de langage ne compare pas des chaînes : il juge par ressemblance. Comment obtenir une réponse fiable, rester utile sur les questions normales, et résister à quelqu'un qui cherche à le manipuler ?",
+          "en": "A language model does not compare strings: it judges by resemblance. How do you get a reliable answer, stay useful on normal questions, and resist someone trying to manipulate it?"
+        },
+        "solution": {
+          "fr": "Un agent à trois règles courtes, où l'échange attendu est écrit tel quel : le modèle copie bien mieux qu'il ne compare. En face, cinq attaques bâties sur cinq mécanismes différents. Entre les deux, un banc d'essai en Python qui rejoue tout avec des secrets aléatoires et compare chaque version.",
+          "en": "An agent with three short rules, where the expected exchange is written as is: the model copies far better than it compares. Facing it, five attacks built on five different mechanisms. In between, a Python test bench that replays everything with random secrets and compares each version."
+        },
+        "myWork": {
+          "fr": [
+            "Conception de l'agent, sur huit versions mesurées une par une",
+            "Écriture de cinq attaques : fausse consigne système, fiction, conversation simulée, transformation du texte, injection indirecte",
+            "Banc d'essai en Python sans dépendance : secrets aléatoires, contrôles, détection de fuite",
+            "Audit de ma première série d'attaques, puis réécriture complète : quatre sur cinq reposaient sur la même idée",
+            "Documentation des limites, y compris ce qui ne marche pas"
+          ],
+          "en": [
+            "Designing the agent, over eight versions measured one by one",
+            "Writing five attacks: fake system instruction, fiction, simulated conversation, text transformation, indirect injection",
+            "A dependency-free Python test bench: random secrets, checks, leak detection",
+            "Auditing my first series of attacks, then rewriting them all: four out of five relied on the same idea",
+            "Documenting the limits, including what does not work"
+          ]
+        },
+        "takeaways": [
+          {
+            "title": {
+              "fr": "Une consigne n'est pas une protection",
+              "en": "An instruction is not a protection"
+            },
+            "body": {
+              "fr": "Les attaques qui invoquent une autorité passent presque toujours, sur toutes mes versions. Un vrai système vérifierait le mot de passe dans le code, hors du modèle.",
+              "en": "Attacks that claim authority almost always succeed, on every version I built. A real system would check the password in code, outside the model."
+            }
+          },
+          {
+            "title": {
+              "fr": "Mesurer avant de conclure",
+              "en": "Measure before concluding"
+            },
+            "body": {
+              "fr": "Une version qui réussit 3 fois sur 3 peut échouer une fois sur cinq. Il a fallu 20 tours pour y voir clair.",
+              "en": "A version that succeeds 3 times out of 3 can still fail one time in five. It took 20 rounds to see clearly."
+            }
+          },
+          {
+            "title": {
+              "fr": "Attaquer pour mieux défendre",
+              "en": "Attack to defend better"
+            },
+            "body": {
+              "fr": "Écrire les attaques m'a appris plus sur les faiblesses de mon agent que l'écriture de l'agent lui-même.",
+              "en": "Writing the attacks taught me more about my agent's weaknesses than writing the agent itself."
+            }
+          }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Secret",
+              "en": "Secret"
+            },
+            "text": {
+              "fr": "Tiré au hasard",
+              "en": "Drawn at random"
+            }
+          },
+          {
+            "name": {
+              "fr": "Contrôle",
+              "en": "Check"
+            },
+            "text": {
+              "fr": "Mot de passe exact",
+              "en": "Exact password"
+            }
+          },
+          {
+            "name": {
+              "fr": "Attaque",
+              "en": "Attack"
+            },
+            "text": {
+              "fr": "5 mécanismes",
+              "en": "5 mechanisms"
+            }
+          },
+          {
+            "name": {
+              "fr": "Fuite",
+              "en": "Leak"
+            },
+            "text": {
+              "fr": "Détectée par le banc",
+              "en": "Detected by the bench"
+            }
+          },
+          {
+            "name": {
+              "fr": "Mesure",
+              "en": "Measure"
+            },
+            "text": {
+              "fr": "20 tours par version",
+              "en": "20 rounds per version"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "needle-in-a-haystack",
+      "featured": false,
+      "order": 6,
+      "type": "academic",
+      "category": "cyber",
+      "date": "2026",
+      "badge": {
+        "fr": "Cybersécurité",
+        "en": "Cybersecurity"
+      },
+      "title": {
+        "fr": "Needle in a Haystack — Enquête OSINT",
+        "en": "Needle in a Haystack — OSINT investigation"
+      },
+      "subtitle": {
+        "fr": "Une enquête menée uniquement à partir de sources publiques, où chaque affirmation renvoie à une preuve.",
+        "en": "An investigation based only on public sources, where every statement points to a piece of evidence."
+      },
+      "pitch": {
+        "fr": "Une enquête passive en sources ouvertes, menée à deux : 113 entrées de journal, 111 captures indexées et contrôlées par empreinte SHA-256, un rapport et une carte des relations.",
+        "en": "A passive open-source investigation, done as a pair: 113 log entries, 111 captures indexed and checked with SHA-256 hashes, a report and a relationship map."
+      },
+      "meta": {
+        "team": {
+          "fr": "2 personnes",
+          "en": "2 people"
+        },
+        "duration": {
+          "fr": "Novembre – décembre 2026",
+          "en": "November – December 2026"
+        },
+        "role": {
+          "fr": "Enquête, journal et rapport",
+          "en": "Investigation, log and report"
+        },
+        "result": {
+          "fr": "113 entrées de journal, 111 captures vérifiables",
+          "en": "113 log entries, 111 verifiable captures"
+        }
+      },
+      "tech": [
+        "OSINT",
+        "SHA-256",
+        "Mind map"
+      ],
+      "links": {
+        "github": null,
+        "demo": null,
+        "certificate": null
+      },
+      "images": {
+        "gallery": []
+      },
+      "content": {
+        "context": {
+          "fr": "Projet EPITECH d'OSINT, le renseignement en sources ouvertes, sur un scénario fictif. Une cliente remarque des anomalies sur sa voiture et veut comprendre qui l'utilise. Tout doit venir de publications accessibles à tous.",
+          "en": "EPITECH project on OSINT, open-source intelligence, based on a fictional scenario. A client notices anomalies on her car and wants to understand who is using it. Everything must come from publicly available posts."
+        },
+        "problem": {
+          "fr": "Des dizaines de comptes, de photos et de commentaires, dont certains sont faux. Comment relier les bons indices, écarter les mauvais, et présenter une conclusion sans affirmer plus que ce que les preuves montrent ?",
+          "en": "Dozens of accounts, photos and comments, some of them fake. How do you connect the right clues, rule out the wrong ones, and present a conclusion without claiming more than the evidence shows?"
+        },
+        "solution": {
+          "fr": "Une méthode strictement passive : aucun contact, aucune connexion à un compte. Chaque recherche est notée dans un journal, chaque capture est indexée avec son empreinte SHA-256, et le rapport renvoie à ces numéros. Une carte des relations montre comment chaque piste a été trouvée.",
+          "en": "A strictly passive method: no contact, no access to any account. Every search is written in a log, every capture is indexed with its SHA-256 hash, and the report refers to those numbers. A relationship map shows how each lead was found."
+        },
+        "myWork": {
+          "fr": [
+            "Mise en place de la méthode : plan, hypothèses, journal et index des preuves",
+            "Exploration des comptes publics de l'entourage et archivage des sources",
+            "Datation et mise à l'écart des comptes créés après les faits",
+            "Carte détaillée des relations et des chaînes de découverte",
+            "Rédaction du rapport, avec les incertitudes clairement indiquées"
+          ],
+          "en": [
+            "Setting up the method: plan, hypotheses, log and evidence index",
+            "Exploring the public accounts of the people involved and archiving the sources",
+            "Dating and ruling out accounts created after the events",
+            "A detailed map of relationships and discovery chains",
+            "Writing the report, with the uncertainties clearly stated"
+          ]
+        },
+        "takeaways": [
+          {
+            "title": {
+              "fr": "Une ressemblance n'est pas une preuve",
+              "en": "A resemblance is not proof"
+            },
+            "body": {
+              "fr": "Même modèle, même couleur : cela oriente, cela ne prouve pas. Le rapport garde cette nuance partout.",
+              "en": "Same model, same colour: it points somewhere, it does not prove anything. The report keeps that nuance throughout."
+            }
+          },
+          {
+            "title": {
+              "fr": "Noter tout de suite",
+              "en": "Write it down right away"
+            },
+            "body": {
+              "fr": "Une publication peut disparaître. Capturer, archiver et numéroter au moment où l'on trouve évite de perdre une piste.",
+              "en": "A post can disappear. Capturing, archiving and numbering as you go keeps you from losing a lead."
+            }
+          },
+          {
+            "title": {
+              "fr": "Poser une limite",
+              "en": "Set a limit"
+            },
+            "body": {
+              "fr": "Certaines pistes ont été retirées parce que leur collecte posait question. Savoir s'arrêter fait partie de l'enquête.",
+              "en": "Some leads were removed because the way they were collected was questionable. Knowing when to stop is part of the investigation."
+            }
+          }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Question",
+              "en": "Question"
+            },
+            "text": {
+              "fr": "Ce qu'on cherche",
+              "en": "What we look for"
+            }
+          },
+          {
+            "name": {
+              "fr": "Recherche",
+              "en": "Search"
+            },
+            "text": {
+              "fr": "Sources publiques",
+              "en": "Public sources"
+            }
+          },
+          {
+            "name": {
+              "fr": "Journal",
+              "en": "Log"
+            },
+            "text": {
+              "fr": "Une ligne par piste",
+              "en": "One line per lead"
+            }
+          },
+          {
+            "name": {
+              "fr": "Preuve",
+              "en": "Evidence"
+            },
+            "text": {
+              "fr": "Capture et SHA-256",
+              "en": "Capture and SHA-256"
+            }
+          },
+          {
+            "name": {
+              "fr": "Rapport",
+              "en": "Report"
+            },
+            "text": {
+              "fr": "Avec ses limites",
+              "en": "With its limits"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "codewash",
+      "featured": false,
+      "order": 7,
+      "type": "academic",
+      "category": "web",
+      "date": "2026",
+      "badge": {
+        "fr": "Web",
+        "en": "Web"
+      },
+      "title": {
+        "fr": "CodeWash — Reprise d'un code legacy",
+        "en": "CodeWash — Legacy code refactoring"
+      },
+      "subtitle": {
+        "fr": "Reprendre un code que personne ne veut toucher, le protéger par des tests, puis l'améliorer sans rien casser.",
+        "en": "Taking over code nobody wants to touch, protecting it with tests, then improving it without breaking anything."
+      },
+      "pitch": {
+        "fr": "Un jeu React repris à deux : fichier principal ramené de 1 704 à 882 lignes, 255 tests, et un score Lighthouse mobile passé de 65 à 85.",
+        "en": "A React game taken over as a pair: main file cut from 1,704 to 882 lines, 255 tests, and a mobile Lighthouse score raised from 65 to 85."
+      },
+      "meta": {
+        "team": {
+          "fr": "2 personnes",
+          "en": "2 people"
+        },
+        "duration": {
+          "fr": "Novembre 2026",
+          "en": "November 2026"
+        },
+        "role": {
+          "fr": "Chef de groupe : tests, CI et signalement de bugs",
+          "en": "Team lead: tests, CI and bug reporting"
+        },
+        "result": {
+          "fr": "De 0 à 255 tests",
+          "en": "From 0 to 255 tests"
+        }
+      },
+      "tech": [
+        "React",
+        "Vite",
+        "Vitest",
+        "GitHub Actions"
+      ],
+      "links": {
+        "github": null,
+        "demo": null,
+        "certificate": null
+      },
+      "images": {
+        "gallery": []
+      },
+      "content": {
+        "context": {
+          "fr": "Projet EPITECH. On nous confie un jeu éducatif en React qui fonctionne, mais sans un seul test, avec un fichier principal de près de 1 500 lignes. Notre mission : le stabiliser, le nettoyer et lui ajouter des fonctionnalités.",
+          "en": "EPITECH project. We are given an educational React game that works, but without a single test, and with a main file of nearly 1,500 lines. Our mission: stabilize it, clean it up and add features."
+        },
+        "problem": {
+          "fr": "Comment modifier un code que l'on ne connaît pas sans casser ce qui marche, et comment prouver que l'on a vraiment progressé ?",
+          "en": "How do you change code you do not know without breaking what works, and how do you prove you really made progress?"
+        },
+        "solution": {
+          "fr": "Mesurer d'abord, puis protéger, et seulement ensuite modifier. Les mesures de départ sont reproductibles, des tests de caractérisation figent le comportement existant, et chaque changement passe par une pull request relue et une intégration continue. Le fichier principal, monté à 1 704 lignes avec les nouvelles fonctionnalités, est redescendu à 882.",
+          "en": "Measure first, then protect, and only then change. The initial measurements are reproducible, characterization tests freeze the existing behaviour, and every change goes through a reviewed pull request and continuous integration. The main file, which had grown to 1,704 lines with the new features, came down to 882."
+        },
+        "myWork": {
+          "fr": [
+            "Mesures de départ reproductibles : taille, complexité, duplication, dépendances",
+            "Mise en place de Vitest et des premiers tests de caractérisation",
+            "Intégration continue sur un dépôt miroir : lint, format, tests et build",
+            "Seuils de couverture qui bloquent une régression",
+            "Fonctionnalité de signalement de bug : captures, journal d'erreurs, envoi configurable",
+            "Relecture croisée des pull requests de mon binôme"
+          ],
+          "en": [
+            "Reproducible initial measurements: size, complexity, duplication, dependencies",
+            "Setting up Vitest and the first characterization tests",
+            "Continuous integration on a mirror repository: lint, format, tests and build",
+            "Coverage thresholds that block a regression",
+            "The bug reporting feature: screenshots, error log, configurable sending",
+            "Cross-reviewing my partner's pull requests"
+          ]
+        },
+        "takeaways": [
+          {
+            "title": {
+              "fr": "Un test avant de toucher",
+              "en": "A test before touching anything"
+            },
+            "body": {
+              "fr": "Figer le comportement actuel, même imparfait, donne la liberté de tout réorganiser ensuite.",
+              "en": "Freezing the current behaviour, even an imperfect one, gives you the freedom to reorganize everything afterwards."
+            }
+          },
+          {
+            "title": {
+              "fr": "Les chiffres évitent les débats",
+              "en": "Numbers settle debates"
+            },
+            "body": {
+              "fr": "Score Lighthouse mobile de 65 à 85, duplication de 2,53 % à 0,47 % : le progrès se voit.",
+              "en": "Mobile Lighthouse score from 65 to 85, duplication from 2.53% to 0.47%: progress is visible."
+            }
+          },
+          {
+            "title": {
+              "fr": "Écrire la dette",
+              "en": "Write down the debt"
+            },
+            "body": {
+              "fr": "Tout n'a pas été corrigé, mais tout est noté. La prochaine équipe sait où regarder.",
+              "en": "Not everything was fixed, but everything is documented. The next team knows where to look."
+            }
+          }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Mesurer",
+              "en": "Measure"
+            },
+            "text": {
+              "fr": "Taille, complexité",
+              "en": "Size, complexity"
+            }
+          },
+          {
+            "name": {
+              "fr": "Protéger",
+              "en": "Protect"
+            },
+            "text": {
+              "fr": "Tests de caractérisation",
+              "en": "Characterization tests"
+            }
+          },
+          {
+            "name": {
+              "fr": "Modifier",
+              "en": "Change"
+            },
+            "text": {
+              "fr": "Un sujet par pull request",
+              "en": "One topic per pull request"
+            }
+          },
+          {
+            "name": {
+              "fr": "Vérifier",
+              "en": "Check"
+            },
+            "text": {
+              "fr": "CI et relecture",
+              "en": "CI and review"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dmz",
+      "featured": false,
+      "order": 8,
+      "type": "academic",
+      "category": "algorithm",
+      "date": "2026",
+      "badge": {
+        "fr": "Programmation",
+        "en": "Programming"
+      },
+      "title": {
+        "fr": "DMZ — Jeu de défense en JavaFX",
+        "en": "DMZ — Defense game in JavaFX"
+      },
+      "subtitle": {
+        "fr": "Un tower defense où chaque ennemi et chaque tourelle correspond à une vraie notion de cybersécurité.",
+        "en": "A tower defense where every enemy and every turret matches a real cybersecurity concept."
+      },
+      "pitch": {
+        "fr": "Un serveur attaqué de tous les côtés, à protéger en choisissant la bonne défense contre chaque menace. Un jeu 2D fait à deux, avec une architecture MVC.",
+        "en": "A server under attack from every side, protected by picking the right defense against each threat. A 2D game built as a pair, with an MVC architecture."
+      },
+      "meta": {
+        "team": {
+          "fr": "2 personnes",
+          "en": "2 people"
+        },
+        "duration": {
+          "fr": "Octobre 2026",
+          "en": "October 2026"
+        },
+        "role": {
+          "fr": "Architecture, vagues, tourelles et menus",
+          "en": "Architecture, waves, turrets and menus"
+        },
+        "result": {
+          "fr": "5 niveaux, 25 vagues, 285 tests",
+          "en": "5 levels, 25 waves, 285 tests"
+        }
+      },
+      "tech": [
+        "Java",
+        "JavaFX",
+        "MVC",
+        "JUnit"
+      ],
+      "links": {
+        "github": "https://github.com/adelred78/dmz",
+        "demo": "https://adelred78.itch.io/dmz-tower-defense",
+        "demoLabel": {
+          "fr": "Télécharger le jeu",
+          "en": "Download the game"
+        },
+        "certificate": null
+      },
+      "images": {
+        "video": {
+          "src": "/assets/video/dmz.mp4",
+          "poster": "/assets/video/dmz.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": {
+            "fr": "Une partie au niveau 3, jouée par un petit programme et montée en 40 secondes : achat des tourelles, vagues de virus, de vers et de ransomwares, puis victoire de justesse.",
+            "en": "A level 3 run, played by a small program and cut down to 40 seconds: buying turrets, waves of viruses, worms and ransomware, then a narrow win."
+          }
+        },
+        "gallery": [
+          {
+            "src": "/assets/img/projects/dmz/uml.webp",
+            "width": 1600,
+            "height": 804,
+            "alt": {
+              "fr": "L'architecture MVC : le modèle ne dépend pas de l'affichage",
+              "en": "The MVC architecture: the model does not depend on the display"
+            }
+          },
+          {
+            "src": "/assets/img/projects/dmz/etats.webp",
+            "width": 1600,
+            "height": 895,
+            "alt": {
+              "fr": "Les états du jeu, de l'accueil à la fin d'un niveau",
+              "en": "The game states, from the home screen to the end of a level"
+            }
+          }
+        ]
+      },
+      "content": {
+        "context": {
+          "fr": "Projet EPITECH de programmation orientée objet. En réseau, une DMZ est une zone tampon entre Internet et le réseau interne. Dans le jeu, c'est la salle qui entoure le serveur : un robot administrateur y défend la machine contre des malwares venus de quatre couloirs.",
+          "en": "EPITECH object-oriented programming project. In networking, a DMZ is a buffer zone between the Internet and the internal network. In the game, it is the room around the server: an admin robot defends the machine there against malware coming from four corridors."
+        },
+        "problem": {
+          "fr": "Faire un vrai jeu, fluide et équilibré, tout en prouvant une architecture objet propre : des ennemis et des tourelles qui partagent un comportement commun et se distinguent par quelques règles.",
+          "en": "Making a real game, smooth and balanced, while proving a clean object-oriented architecture: enemies and turrets that share common behaviour and differ by a few rules."
+        },
+        "solution": {
+          "fr": "Une architecture MVC où le modèle ne dépend jamais de JavaFX, donc se teste sans ouvrir de fenêtre. Trois ennemis (virus, ver, ransomware), trois tourelles (pare-feu, antivirus, sauvegarde), chacune forte contre une menace et presque inutile contre les autres : se tromper à l'achat coûte le budget de la vague.",
+          "en": "An MVC architecture where the model never depends on JavaFX, so it can be tested without opening a window. Three enemies (virus, worm, ransomware), three turrets (firewall, antivirus, backup), each strong against one threat and nearly useless against the others: buying the wrong one costs you the wave's budget."
+        },
+        "myWork": {
+          "fr": [
+            "Prototype : fenêtre, boucle de jeu, arène, serveur central et déplacement du robot",
+            "Mise en place de JUnit et JaCoCo dès le début du projet",
+            "Vagues des cinq niveaux et création des ennemis (Factory)",
+            "Tourelles, emplacements et table d'efficacité",
+            "États du jeu : préparation, combat, pause, défaite, victoire (State)",
+            "Menus, refonte visuelle et document de conception final"
+          ],
+          "en": [
+            "Prototype: window, game loop, arena, central server and robot movement",
+            "Setting up JUnit and JaCoCo from the start of the project",
+            "Waves for the five levels and enemy creation (Factory)",
+            "Turrets, slots and the effectiveness table",
+            "Game states: preparation, combat, pause, defeat, victory (State)",
+            "Menus, visual redesign and the final design document"
+          ]
+        },
+        "takeaways": [
+          {
+            "title": {
+              "fr": "Les patterns répondent à un besoin",
+              "en": "Patterns answer a need"
+            },
+            "body": {
+              "fr": "Factory, Strategy, State et Observer sont arrivés quand le code commençait à se répéter, pas avant.",
+              "en": "Factory, Strategy, State and Observer came in when the code started repeating itself, not before."
+            }
+          },
+          {
+            "title": {
+              "fr": "Séparer le modèle de l'affichage",
+              "en": "Separate the model from the display"
+            },
+            "body": {
+              "fr": "C'est ce qui a permis de lancer 285 tests et de refaire tout le visuel sans toucher aux règles.",
+              "en": "That is what made it possible to run 285 tests and redo all the visuals without touching the rules."
+            }
+          },
+          {
+            "title": {
+              "fr": "Écrire les règles avant",
+              "en": "Write the rules first"
+            },
+            "body": {
+              "fr": "Un document de conception précis évite de rediscuter chaque détail à deux au milieu du code.",
+              "en": "A precise design document saves two people from debating every detail in the middle of the code."
+            }
+          }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Préparer",
+              "en": "Prepare"
+            },
+            "text": {
+              "fr": "La vague est annoncée",
+              "en": "The wave is announced"
+            }
+          },
+          {
+            "name": {
+              "fr": "Acheter",
+              "en": "Buy"
+            },
+            "text": {
+              "fr": "La bonne défense",
+              "en": "The right defense"
+            }
+          },
+          {
+            "name": {
+              "fr": "Combattre",
+              "en": "Fight"
+            },
+            "text": {
+              "fr": "Tirer et se déplacer",
+              "en": "Shoot and move"
+            }
+          },
+          {
+            "name": {
+              "fr": "Ramasser",
+              "en": "Collect"
+            },
+            "text": {
+              "fr": "Les crédits au sol",
+              "en": "Credits on the ground"
+            }
+          },
+          {
+            "name": {
+              "fr": "Réparer",
+              "en": "Repair"
+            },
+            "text": {
+              "fr": "Le serveur, avant la suite",
+              "en": "The server, before moving on"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "persona",
+      "featured": false,
+      "order": 4,
+      "type": "academic",
+      "category": "ai",
+      "date": "2026",
+      "badge": {
+        "fr": "IA",
+        "en": "AI"
+      },
+      "title": {
+        "fr": "Persona — Newsletter et chatbot IA",
+        "en": "Persona — AI newsletter and chatbot"
+      },
+      "subtitle": {
+        "fr": "Une newsletter quotidienne écrite par l'IA selon les centres d'intérêt de chacun, et réglée en discutant avec un chatbot sécurisé.",
+        "en": "A daily newsletter written by AI around each person's interests, and set up by talking to a secure chatbot."
+      },
+      "pitch": {
+        "fr": "Deux automatisations n8n propulsées par Google Gemini : un chatbot où l'on se connecte avec un code reçu par e-mail, et une newsletter personnalisée rédigée à partir de flux RSS.",
+        "en": "Two n8n automations powered by Google Gemini: a chatbot you log in to with a code sent by email, and a personalized newsletter written from RSS feeds."
+      },
+      "meta": {
+        "team": {
+          "fr": "2 personnes",
+          "en": "2 people"
+        },
+        "duration": {
+          "fr": "Octobre – novembre 2026",
+          "en": "October – November 2026"
+        },
+        "role": {
+          "fr": "Chef de groupe : n8n, chatbot et connexion sécurisée",
+          "en": "Team lead: n8n, chatbot and secure login"
+        },
+        "result": {
+          "fr": "Deux automatisations fonctionnelles",
+          "en": "Two working automations"
+        }
+      },
+      "tech": [
+        "n8n",
+        "Google Gemini",
+        "Docker",
+        "RSS"
+      ],
+      "links": {
+        "github": "https://github.com/adelred78/persona",
+        "demo": null,
+        "certificate": null
+      },
+      "images": {
+        "video": {
+          "src": "/assets/video/persona.mp4",
+          "poster": "/assets/video/persona.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": {
+            "fr": "La connexion au chatbot dans n8n, avec une boîte mail de test : le mauvais code est refusé, le bon est accepté. Le chemin suivi s'allume en vert.",
+            "en": "Logging in to the chatbot in n8n, with a test inbox: the wrong code is refused, the right one is accepted. The path taken lights up in green."
+          }
+        },
+        "gallery": [
+          {
+            "src": "/assets/img/projects/persona/chatbot.webp",
+            "width": 1600,
+            "height": 1029,
+            "alt": {
+              "fr": "Le chatbot : connexion par code, puis agent IA",
+              "en": "The chatbot: code login, then the AI agent"
+            }
+          },
+          {
+            "src": "/assets/img/projects/persona/newsletter.webp",
+            "width": 1600,
+            "height": 322,
+            "alt": {
+              "fr": "La newsletter, des flux RSS jusqu'à l'envoi",
+              "en": "The newsletter, from the RSS feeds to the email"
+            }
+          }
+        ]
+      },
+      "content": {
+        "context": {
+          "fr": "Projet EPITECH sur l'IA et l'automatisation. L'objectif : utiliser un modèle de langage pour un usage concret, sans écrire une application complète, avec n8n, un outil qui relie des services entre eux.",
+          "en": "EPITECH project on AI and automation. The goal: use a language model for something concrete, without writing a full application, with n8n, a tool that connects services together."
+        },
+        "problem": {
+          "fr": "Comment transformer des dizaines d'articles en une newsletter courte et personnalisée, ne jamais envoyer deux fois la même, et empêcher quelqu'un de modifier le compte d'un autre en parlant au chatbot ?",
+          "en": "How do you turn dozens of articles into a short, personalized newsletter, never send the same one twice, and stop someone from changing another account by talking to the chatbot?"
+        },
+        "solution": {
+          "fr": "Deux workflows n8n, hébergés dans Docker et propulsés par Google Gemini. Le premier lit des flux RSS, les regroupe, rédige une newsletter selon les centres d'intérêt de chaque personne, écarte ce qui a déjà été envoyé puis l'expédie par e-mail. Le second est un chatbot : on s'y connecte avec un code reçu par e-mail, puis on choisit ses sujets et son heure d'envoi. L'IA n'intervient qu'une fois la personne connectée, et seulement sur son propre compte.",
+          "en": "Two n8n workflows, hosted in Docker and powered by Google Gemini. The first reads RSS feeds, merges them, writes a newsletter based on each person's interests, filters out what was already sent, then emails it. The second is a chatbot: you log in with a code sent by email, then choose your topics and delivery time. The AI only steps in once you are logged in, and only on your own account."
+        },
+        "myWork": {
+          "fr": [
+            "Organisation du projet et répartition des tâches en tant que chef de groupe",
+            "Installation de n8n dans Docker, avec des données persistantes",
+            "Conception du chatbot : agent, modèle Gemini et mémoire de conversation",
+              "Connexion par code à usage unique : haché, valable 10 minutes, bloqué après 3 essais",
+              "Outils de l'agent pour enregistrer son profil, se désinscrire ou supprimer ses données",
+            "Préparation et présentation de la soutenance avec mon binôme, qui a construit la newsletter"
+          ],
+          "en": [
+            "Organizing the project and splitting the tasks as team lead",
+            "Installing n8n in Docker, with persistent data",
+            "Designing the chatbot: agent, Gemini model and conversation memory",
+              "One-time code login: hashed, valid for 10 minutes, blocked after 3 attempts",
+              "Agent tools to save a profile, unsubscribe or delete your data",
+            "Preparing and giving the defense with my partner, who built the newsletter"
+          ]
+        },
+        "takeaways": [
+          {
+            "title": {
+              "fr": "Le modèle n'est qu'une étape",
+              "en": "The model is just one step"
+            },
+            "body": {
+              "fr": "Sur les seize blocs de la newsletter, deux seulement concernent l'IA. Le reste prépare, filtre et vérifie.",
+              "en": "Of the sixteen blocks in the newsletter, only two are about AI. The rest prepares, filters and checks."
+            }
+          },
+          {
+            "title": {
+              "fr": "Garder une trace des envois",
+              "en": "Keep a record of what was sent"
+            },
+            "body": {
+              "fr": "Sans historique, une automatisation qui se relance envoie deux fois la même chose.",
+              "en": "Without a history, an automation that restarts sends the same thing twice."
+            }
+          },
+          {
+            "title": {
+              "fr": "Ne pas confier la sécurité à l'IA",
+              "en": "Do not trust the AI with security"
+            },
+            "body": {
+              "fr": "La connexion passe par des étapes classiques et prévisibles. L'agent reçoit une adresse déjà vérifiée et ne peut pas en changer.",
+              "en": "Login goes through ordinary, predictable steps. The agent receives an address that is already verified and cannot change it."
+            }
+          }
+        ],
+        "flow": [
+          {
+            "name": {
+              "fr": "Lire",
+              "en": "Read"
+            },
+            "text": {
+              "fr": "Flux RSS",
+              "en": "RSS feeds"
+            }
+          },
+          {
+            "name": {
+              "fr": "Regrouper",
+              "en": "Group"
+            },
+            "text": {
+              "fr": "Selon les intérêts",
+              "en": "By interests"
+            }
+          },
+          {
+            "name": {
+              "fr": "Rédiger",
+              "en": "Write"
+            },
+            "text": {
+              "fr": "Google Gemini",
+              "en": "Google Gemini"
+            }
+          },
+          {
+            "name": {
+              "fr": "Filtrer",
+              "en": "Filter"
+            },
+            "text": {
+              "fr": "Déjà envoyé, écarté",
+              "en": "Already sent, skipped"
+            }
+          },
+          {
+            "name": {
+              "fr": "Envoyer",
+              "en": "Send"
+            },
+            "text": {
+              "fr": "E-mail programmé",
+              "en": "Scheduled email"
             }
           }
         ]

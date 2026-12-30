@@ -1,0 +1,324 @@
+/* projects.css — page Projets (à charger après site.css). */
+
+/* ── Sélecteur rotatif ───────────────────────────────────── */
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 32px;
+  align-items: center;
+  padding-block: 28px 40px;
+}
+
+.picker__text p {
+  max-width: 420px;
+  margin-top: 28px;
+  color: var(--muted);
+}
+
+.segment {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 40px;
+  padding: 5px;
+  border: 1px solid var(--track);
+  border-radius: 28px;
+}
+
+.segment button {
+  min-height: 44px;
+  padding-inline: 20px;
+  border-radius: 22px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.segment button:hover {
+  color: var(--ink);
+}
+
+.segment button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.selector {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  height: 520px;
+  margin-inline: auto;
+}
+
+.selector__knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 50%;
+  box-shadow: -10px -14px 80px -12px var(--glow), 10px 16px 60px -28px var(--glow-soft);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.selector__knob.is-held {
+  cursor: grabbing;
+}
+
+.selector__turn {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.9s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+.is-held .selector__turn {
+  transition: none;
+}
+
+.selector__needle {
+  fill: var(--blue);
+}
+
+.selector__hub {
+  position: absolute;
+  inset: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 34%, #23262b, #08090a 62%, #000);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 0 0 3px var(--bg), 0 0 40px -6px var(--glow);
+  color: #f5f6f8;
+}
+
+.selector__hub b {
+  font-size: 3.25rem;
+  font-weight: 400;
+  font-family: var(--display);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.selector__hub span {
+  margin-top: 6px;
+  color: #a3a7af;
+  font-size: 1rem;
+}
+
+/* Chaque domaine est posé autour du cadran ; --x et --y sont calculés dans src/projects.mjs. */
+.selector__stop {
+  position: absolute;
+  top: calc(50% + var(--y));
+  left: calc(50% + var(--x));
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 6px;
+  color: var(--muted);
+  font-size: 1rem;
+  white-space: nowrap;
+  transform: translate(var(--shift), -50%);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.selector__stop small {
+  font-size: 0.9375rem;
+}
+
+.selector__stop:hover {
+  color: var(--ink);
+}
+
+.selector__stop[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.selector__stop[aria-pressed='true'] small {
+  color: var(--blue-ink);
+}
+
+/* Sans JavaScript, tous les projets sont affichés : les filtres n'ont pas lieu d'être. */
+html:not(.js) .segment,
+html:not(.js) .selector__stop {
+  display: none;
+}
+
+/* ── Blocs : tous de la même taille ──────────────────────── */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 24px;
+  padding-bottom: 96px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-size: 0.9375rem;
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+
+.tile:has(.link):hover {
+  border-color: var(--blue);
+}
+
+.tile[hidden] {
+  display: none;
+}
+
+.tiles.is-filtered .tile {
+  animation: rise 0.45s var(--out) backwards;
+}
+
+.tile__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--out);
+}
+
+.tile:has(.link):hover img {
+  transform: scale(1.035);
+}
+
+.tile__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 22px 16px;
+  border-top: 1px solid var(--card-edge);
+}
+
+.tile__kind {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  color: var(--blue-ink);
+}
+
+.tile h2 {
+  margin-block: 10px 12px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-family: var(--display);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.tile p {
+  text-wrap: pretty;
+}
+
+.tile__tech {
+  margin-block: 14px 16px;
+}
+
+.tile .link {
+  margin-top: auto;
+}
+
+/* Tout le bloc mène au projet. */
+.tile .link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.tiles__none {
+  padding-bottom: 120px;
+}
+
+/* ── Téléphone et tablette ───────────────────────────────── */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .picker {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 56px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .picker {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 48px 40px;
+  }
+
+  .selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    height: auto;
+  }
+
+  .selector__knob {
+    position: relative;
+    top: 0;
+    left: 0;
+    flex: none;
+    width: 230px;
+    height: 230px;
+    margin: 16px calc(50% - 115px) 24px;
+  }
+
+  .selector__hub b {
+    font-size: 3.25rem;
+  }
+
+  .selector__stop {
+    position: static;
+    align-items: center;
+    padding-inline: 18px;
+    border: 1px solid var(--track);
+    border-radius: 23px;
+    font-size: 1rem;
+    transform: none;
+  }
+
+  .selector__stop[aria-pressed='true'] {
+    border-color: var(--blue);
+  }
+}
+
+@media (max-width: 680px) {
+  .segment {
+    display: flex;
+  }
+
+  .segment button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    padding-bottom: 68px;
+  }
+}

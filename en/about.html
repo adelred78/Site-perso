@@ -1,617 +1,326 @@
 <!doctype html>
-<html lang="en">
+<!-- Page générée par scripts/build.mjs : modifier src/ ou data/, puis relancer « node scripts/build.mjs ». -->
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>About — Adel Redjemi · EPITECH Paris</title>
-    <meta name="description" content="Adel Redjemi's path: Computer Science Student (B02) at EPITECH Paris focused on cybersecurity, Java, Linux, and networking." />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Portrait of Adel Redjemi, Computer Science student (B02) at EPITECH Paris: a versatile profile, between full-stack development and cybersecurity." />
+    <meta name="theme-color" content="#000000" />
 
-    <!-- Thème appliqué avant le 1er paint pour éviter le flash (FOUC). Logique alignée sur theme.js -->
+    <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
     <script>
-      (function () {
+      (function (d) {
+        d.classList.add('js');
         try {
-          var t = localStorage.getItem('theme');
-          if (t !== 'light' && t !== 'dark')
-            t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', t);
+          if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light';
         } catch (e) {}
-      })();
+      })(document.documentElement);
     </script>
 
     <link rel="canonical" href="https://adelredjemi.vercel.app/en/about" />
     <link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/a-propos" />
     <link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/about" />
+    <link rel="alternate" hreflang="x-default" href="https://adelredjemi.vercel.app/fr/a-propos" />
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="About — Adel Redjemi" />
-    <meta property="og:description" content="Background, values and interests." />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:title" content="About — Adel Redjemi · EPITECH Paris" />
+    <meta property="og:description" content="A computer science student, between code and security: a portrait of Adel Redjemi." />
     <meta property="og:url" content="https://adelredjemi.vercel.app/en/about" />
     <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/og/og-home.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About — Adel Redjemi · EPITECH Paris" />
+    <meta name="twitter:description" content="A computer science student, between code and security: a portrait of Adel Redjemi." />
+    <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/og/og-home.jpg" />
 
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
-    <link rel="icon" href="/favicon.ico?v=2" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+    <link rel="icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&family=Onest:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/about.css" />
   </head>
   <body>
-    <a href="#main" class="skip-link">Skip to main content</a>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="header" data-header>
-      <div class="container header__inner">
-        <a href="/en/" class="header__logo">Adel <span class="text-accent">REDJEMI</span></a>
-        <nav class="header__nav" id="main-nav" data-nav aria-label="Main navigation">
-          <ul class="header__nav-list">
-            <li><a href="/en/" class="header__nav-link">Home</a></li>
-            <li><a href="/en/projects" class="header__nav-link">Projects</a></li>
-            <li><a href="/en/certifications" class="header__nav-link">Certifications</a></li>
-            <li><a href="/en/about" class="header__nav-link">About</a></li>
-            <li><a href="/en/contact" class="header__nav-link">Contact</a></li>
+      <div class="wrap header__in">
+        <a class="header__logo" href="/en/">Adel REDJEMI</a>
+        <nav class="nav" id="nav" data-nav aria-label="Main navigation">
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/projects">Projects</a></li>
+            <li><a href="/en/certifications">Certifications</a></li>
+            <li><a href="/en/about" aria-current="page">About</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+            <li class="nav__lang"><a href="/fr/a-propos" hreflang="fr" lang="fr">Voir en français</a></li>
           </ul>
         </nav>
-        <div class="header__actions">
-          <a href="/fr/a-propos" class="header__lang" data-lang-switch aria-label="Voir en français">FR</a>
-          <button class="header__theme" data-theme-toggle aria-pressed="false"></button>
-          <a href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" class="button button--outline button--small" target="_blank" rel="noopener">Resume</a>
-          <button class="header__burger" data-burger aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="header__tools">
+          <p class="lang"><a href="/fr/a-propos" hreflang="fr" lang="fr" aria-label="FR, Voir en français" title="Voir en français">FR</a><span aria-hidden="true">EN</span></p>
+          <button class="tool" type="button" data-theme-toggle data-to-light="Switch to light mode" data-to-dark="Switch to dark mode" aria-label="Switch to light mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <a class="button button--small" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">Resume</a>
+          <button class="tool burger" type="button" data-burger data-open="Open menu" data-close="Close menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+          </button>
         </div>
       </div>
     </header>
 
-    <main id="main" class="main main--padded about-page">
+    <main id="main">
 
-      <article class="about-article">
-        <header class="about-hero">
-          <div class="container">
-            <span class="about-hero__eyebrow">PORTRAIT · 2026 · 5 MIN READ</span>
-            <h1 class="about-hero__title">
-              A computer science student,<br />
-              <em>under construction.</em>
+      <article>
+        <header class="opening">
+          <div class="wrap">
+            <h1 class="lockup" style="--fit: 12.15; --phone: 8.25; --units: 8.545; --second: 4.3">
+              <span class="lockup__line">Computer science <br class="phone" />student,</span>
+              <span class="sr-only">code and security.</span>
+              <span class="lockup__drawn">
+            <svg class="word word--first" data-word viewBox="0 -740 4300 772" style="--w: 4.3" aria-hidden="true">
+              <defs><linearGradient id="first-fill" gradientUnits="userSpaceOnUse" x1="700" x2="2300" y1="0" y2="0"><stop class="fill-a" offset="0"/><stop class="fill-b" offset="1"/></linearGradient><linearGradient id="first-node" gradientUnits="userSpaceOnUse" x1="1600" x2="2300" y1="0" y2="0"><stop class="node-a" offset="0"/><stop class="node-b" offset="1"/></linearGradient><linearGradient id="first-hole" gradientUnits="userSpaceOnUse" x1="1600" x2="2300" y1="0" y2="0"><stop class="hole-a" offset="0"/><stop class="hole-b" offset="1"/></linearGradient></defs>
+              <path class="word__outline" data-d="outline" fill="url(#first-fill)" d="M154 -22C193 -1 238 10 290 10C424 10 512 -61 533 -182L408 -182C394 -126 354 -98 290 -98C208 -98 155 -154 155 -250C155 -347 208 -402 290 -402C351 -402 390 -376 406 -326L530 -326C507 -442 419 -510 290 -510C134 -510 31 -408 31 -250C31 -144 77 -65 154 -22ZM678 -22C758 21 880 20 958 -22C1037 -64 1082 -144 1082 -250C1082 -410 981 -510 819 -510C657 -510 553 -409 553 -250C553 -145 599 -65 678 -22ZM922 -139C897 -112 863 -98 818 -98C728 -98 677 -156 677 -251C677 -345 728 -402 818 -402C908 -402 958 -346 958 -250C958 -203 946 -166 922 -139ZM1233 -22C1269 -1 1312 10 1363 10C1446 10 1505 -22 1540 -80L1575 -80L1575 0L1702 0L1702 -124L1640 -124L1640 -700L1516 -700L1516 -428L1513 -428C1483 -480 1428 -510 1352 -510C1210 -510 1124 -408 1124 -250C1124 -146 1162 -65 1233 -22ZM1480 -131C1457 -109 1425 -97 1385 -97C1296 -97 1249 -155 1249 -250C1249 -345 1296 -403 1385 -403C1465 -403 1516 -354 1516 -277L1516 -223C1516 -184 1504 -154 1480 -131ZM1865 -22C1904 -1 1950 10 2004 10C2132 10 2220 -52 2243 -158L2118 -158C2103 -112 2065 -90 2003 -90C1921 -90 1870 -137 1860 -220L2246 -220L2246 -264C2246 -417 2152 -510 1999 -510C1842 -510 1741 -411 1741 -252C1741 -145 1786 -65 1865 -22ZM2126 -305L1864 -305C1878 -373 1927 -411 1999 -411C2072 -411 2117 -374 2126 -305ZM2556 -33C2589 -5 2635 9 2693 9C2777 9 2835 -24 2870 -80L2905 -80L2905 0L3032 0L3032 -124L2973 -124L2973 -316C2973 -442 2894 -510 2749 -510C2618 -510 2535 -453 2515 -346L2639 -346C2652 -389 2688 -411 2748 -411C2819 -411 2855 -380 2855 -319L2855 -299L2703 -299C2576 -299 2507 -243 2507 -146C2507 -99 2523 -62 2556 -33ZM2785 -102C2763 -92 2739 -86 2711 -86C2657 -86 2625 -111 2625 -152C2625 -193 2653 -214 2709 -214L2855 -214L2855 -202C2855 -159 2828 -122 2785 -102ZM3131 -376L3131 0L3255 0L3255 -279C3255 -357 3299 -399 3380 -399C3461 -399 3504 -357 3504 -279L3504 0L3628 0L3628 -301C3628 -428 3549 -509 3413 -509C3327 -509 3269 -477 3232 -420L3197 -420L3197 -500L3069 -500L3069 -376L3131 -376ZM3803 -22C3839 -1 3882 10 3933 10C4016 10 4075 -22 4110 -80L4145 -80L4145 0L4272 0L4272 -124L4210 -124L4210 -700L4086 -700L4086 -428L4083 -428C4053 -480 3998 -510 3922 -510C3780 -510 3694 -408 3694 -250C3694 -146 3732 -65 3803 -22ZM4050 -131C4027 -109 3995 -97 3955 -97C3866 -97 3819 -155 3819 -250C3819 -345 3866 -403 3955 -403C4035 -403 4086 -354 4086 -277L4086 -223C4086 -184 4074 -154 4050 -131Z"/>
+              <path class="word__handles" data-d="handles" stroke="url(#first-node)" d="M154 -22L193 -1M238 10L290 10M290 10L424 10M512 -61L533 -182M408 -182L394 -126M354 -98L290 -98M290 -98L208 -98M155 -154L155 -250M155 -250L155 -347M208 -402L290 -402M290 -402L351 -402M390 -376L406 -326M530 -326L507 -442M419 -510L290 -510M290 -510L134 -510M31 -408L31 -250M31 -250L31 -144M77 -65L154 -22M678 -22L758 21M880 20L958 -22M958 -22L1037 -64M1082 -144L1082 -250M1082 -250L1082 -410M981 -510L819 -510M819 -510L657 -510M553 -409L553 -250M553 -250L553 -145M599 -65L678 -22M922 -139L897 -112M863 -98L818 -98M818 -98L728 -98M677 -156L677 -251M677 -251L677 -345M728 -402L818 -402M818 -402L908 -402M958 -346L958 -250M958 -250L958 -203M946 -166L922 -139M1233 -22L1269 -1M1312 10L1363 10M1363 10L1446 10M1505 -22L1540 -80M1513 -428L1483 -480M1428 -510L1352 -510M1352 -510L1210 -510M1124 -408L1124 -250M1124 -250L1124 -146M1162 -65L1233 -22M1480 -131L1457 -109M1425 -97L1385 -97M1385 -97L1296 -97M1249 -155L1249 -250M1249 -250L1249 -345M1296 -403L1385 -403M1385 -403L1465 -403M1516 -354L1516 -277M1516 -223L1516 -184M1504 -154L1480 -131M1865 -22L1904 -1M1950 10L2004 10M2004 10L2132 10M2220 -52L2243 -158M2118 -158L2103 -112M2065 -90L2003 -90M2003 -90L1921 -90M1870 -137L1860 -220M2246 -264L2246 -417M2152 -510L1999 -510M1999 -510L1842 -510M1741 -411L1741 -252M1741 -252L1741 -145M1786 -65L1865 -22M1864 -305L1878 -373M1927 -411L1999 -411M1999 -411L2072 -411M2117 -374L2126 -305M2556 -33L2589 -5M2635 9L2693 9M2693 9L2777 9M2835 -24L2870 -80M2973 -316L2973 -442M2894 -510L2749 -510M2749 -510L2618 -510M2535 -453L2515 -346M2639 -346L2652 -389M2688 -411L2748 -411M2748 -411L2819 -411M2855 -380L2855 -319M2703 -299L2576 -299M2507 -243L2507 -146M2507 -146L2507 -99M2523 -62L2556 -33M2785 -102L2763 -92M2739 -86L2711 -86M2711 -86L2657 -86M2625 -111L2625 -152M2625 -152L2625 -193M2653 -214L2709 -214M2855 -202L2855 -159M2828 -122L2785 -102M3255 -279L3255 -357M3299 -399L3380 -399M3380 -399L3461 -399M3504 -357L3504 -279M3628 -301L3628 -428M3549 -509L3413 -509M3413 -509L3327 -509M3269 -477L3232 -420M3803 -22L3839 -1M3882 10L3933 10M3933 10L4016 10M4075 -22L4110 -80M4083 -428L4053 -480M3998 -510L3922 -510M3922 -510L3780 -510M3694 -408L3694 -250M3694 -250L3694 -146M3732 -65L3803 -22M4050 -131L4027 -109M3995 -97L3955 -97M3955 -97L3866 -97M3819 -155L3819 -250M3819 -250L3819 -345M3866 -403L3955 -403M3955 -403L4035 -403M4086 -354L4086 -277M4086 -223L4086 -184M4074 -154L4050 -131"/>
+              <path class="word__tips" data-d="tips" stroke="url(#first-node)" d="M193 -1h0M238 10h0M424 10h0M512 -61h0M394 -126h0M354 -98h0M208 -98h0M155 -154h0M155 -347h0M208 -402h0M351 -402h0M390 -376h0M507 -442h0M419 -510h0M134 -510h0M31 -408h0M31 -144h0M77 -65h0M758 21h0M880 20h0M1037 -64h0M1082 -144h0M1082 -410h0M981 -510h0M657 -510h0M553 -409h0M553 -145h0M599 -65h0M897 -112h0M863 -98h0M728 -98h0M677 -156h0M677 -345h0M728 -402h0M908 -402h0M958 -346h0M958 -203h0M946 -166h0M1269 -1h0M1312 10h0M1446 10h0M1505 -22h0M1483 -480h0M1428 -510h0M1210 -510h0M1124 -408h0M1124 -146h0M1162 -65h0M1457 -109h0M1425 -97h0M1296 -97h0M1249 -155h0M1249 -345h0M1296 -403h0M1465 -403h0M1516 -354h0M1516 -184h0M1504 -154h0M1904 -1h0M1950 10h0M2132 10h0M2220 -52h0M2103 -112h0M2065 -90h0M1921 -90h0M1870 -137h0M2246 -417h0M2152 -510h0M1842 -510h0M1741 -411h0M1741 -145h0M1786 -65h0M1878 -373h0M1927 -411h0M2072 -411h0M2117 -374h0M2589 -5h0M2635 9h0M2777 9h0M2835 -24h0M2973 -442h0M2894 -510h0M2618 -510h0M2535 -453h0M2652 -389h0M2688 -411h0M2819 -411h0M2855 -380h0M2576 -299h0M2507 -243h0M2507 -99h0M2523 -62h0M2763 -92h0M2739 -86h0M2657 -86h0M2625 -111h0M2625 -193h0M2653 -214h0M2855 -159h0M2828 -122h0M3255 -357h0M3299 -399h0M3461 -399h0M3504 -357h0M3628 -428h0M3549 -509h0M3327 -509h0M3269 -477h0M3839 -1h0M3882 10h0M4016 10h0M4075 -22h0M4053 -480h0M3998 -510h0M3780 -510h0M3694 -408h0M3694 -146h0M3732 -65h0M4027 -109h0M3995 -97h0M3866 -97h0M3819 -155h0M3819 -345h0M3866 -403h0M4035 -403h0M4086 -354h0M4086 -184h0M4074 -154h0"/>
+              <path class="word__anchors" data-d="anchors" stroke="url(#first-node)" d="M154 -22h0M290 10h0M533 -182h0M408 -182h0M290 -98h0M155 -250h0M290 -402h0M406 -326h0M530 -326h0M290 -510h0M31 -250h0M154 -22h0M678 -22h0M958 -22h0M1082 -250h0M819 -510h0M553 -250h0M678 -22h0M922 -139h0M818 -98h0M677 -251h0M818 -402h0M958 -250h0M922 -139h0M1233 -22h0M1363 10h0M1540 -80h0M1575 -80h0M1575 0h0M1702 0h0M1702 -124h0M1640 -124h0M1640 -700h0M1516 -700h0M1516 -428h0M1513 -428h0M1352 -510h0M1124 -250h0M1233 -22h0M1480 -131h0M1385 -97h0M1249 -250h0M1385 -403h0M1516 -277h0M1516 -223h0M1480 -131h0M1865 -22h0M2004 10h0M2243 -158h0M2118 -158h0M2003 -90h0M1860 -220h0M2246 -220h0M2246 -264h0M1999 -510h0M1741 -252h0M1865 -22h0M2126 -305h0M1864 -305h0M1999 -411h0M2126 -305h0M2556 -33h0M2693 9h0M2870 -80h0M2905 -80h0M2905 0h0M3032 0h0M3032 -124h0M2973 -124h0M2973 -316h0M2749 -510h0M2515 -346h0M2639 -346h0M2748 -411h0M2855 -319h0M2855 -299h0M2703 -299h0M2507 -146h0M2556 -33h0M2785 -102h0M2711 -86h0M2625 -152h0M2709 -214h0M2855 -214h0M2855 -202h0M2785 -102h0M3131 -376h0M3131 0h0M3255 0h0M3255 -279h0M3380 -399h0M3504 -279h0M3504 0h0M3628 0h0M3628 -301h0M3413 -509h0M3232 -420h0M3197 -420h0M3197 -500h0M3069 -500h0M3069 -376h0M3131 -376h0M3803 -22h0M3933 10h0M4110 -80h0M4145 -80h0M4145 0h0M4272 0h0M4272 -124h0M4210 -124h0M4210 -700h0M4086 -700h0M4086 -428h0M4083 -428h0M3922 -510h0M3694 -250h0M3803 -22h0M4050 -131h0M3955 -97h0M3819 -250h0M3955 -403h0M4086 -277h0M4086 -223h0M4050 -131h0"/>
+              <path class="word__holes" data-d="anchors" stroke="url(#first-hole)" d="M154 -22h0M290 10h0M533 -182h0M408 -182h0M290 -98h0M155 -250h0M290 -402h0M406 -326h0M530 -326h0M290 -510h0M31 -250h0M154 -22h0M678 -22h0M958 -22h0M1082 -250h0M819 -510h0M553 -250h0M678 -22h0M922 -139h0M818 -98h0M677 -251h0M818 -402h0M958 -250h0M922 -139h0M1233 -22h0M1363 10h0M1540 -80h0M1575 -80h0M1575 0h0M1702 0h0M1702 -124h0M1640 -124h0M1640 -700h0M1516 -700h0M1516 -428h0M1513 -428h0M1352 -510h0M1124 -250h0M1233 -22h0M1480 -131h0M1385 -97h0M1249 -250h0M1385 -403h0M1516 -277h0M1516 -223h0M1480 -131h0M1865 -22h0M2004 10h0M2243 -158h0M2118 -158h0M2003 -90h0M1860 -220h0M2246 -220h0M2246 -264h0M1999 -510h0M1741 -252h0M1865 -22h0M2126 -305h0M1864 -305h0M1999 -411h0M2126 -305h0M2556 -33h0M2693 9h0M2870 -80h0M2905 -80h0M2905 0h0M3032 0h0M3032 -124h0M2973 -124h0M2973 -316h0M2749 -510h0M2515 -346h0M2639 -346h0M2748 -411h0M2855 -319h0M2855 -299h0M2703 -299h0M2507 -146h0M2556 -33h0M2785 -102h0M2711 -86h0M2625 -152h0M2709 -214h0M2855 -214h0M2855 -202h0M2785 -102h0M3131 -376h0M3131 0h0M3255 0h0M3255 -279h0M3380 -399h0M3504 -279h0M3504 0h0M3628 0h0M3628 -301h0M3413 -509h0M3232 -420h0M3197 -420h0M3197 -500h0M3069 -500h0M3069 -376h0M3131 -376h0M3803 -22h0M3933 10h0M4110 -80h0M4145 -80h0M4145 0h0M4272 0h0M4272 -124h0M4210 -124h0M4210 -700h0M4086 -700h0M4086 -428h0M4083 -428h0M3922 -510h0M3694 -250h0M3803 -22h0M4050 -131h0M3955 -97h0M3819 -250h0M3955 -403h0M4086 -277h0M4086 -223h0M4050 -131h0"/>
+            </svg>
+            <svg class="word word--second" data-word viewBox="0 -740 3955 772" style="--w: 3.955" aria-hidden="true">
+              <defs><linearGradient id="second-fill" gradientUnits="userSpaceOnUse" x1="3300" x2="1400" y1="0" y2="0"><stop class="fill-a" offset="0"/><stop class="fill-b" offset="1"/></linearGradient><linearGradient id="second-node" gradientUnits="userSpaceOnUse" x1="2200" x2="1400" y1="0" y2="0"><stop class="node-a" offset="0"/><stop class="node-b" offset="1"/></linearGradient><linearGradient id="second-hole" gradientUnits="userSpaceOnUse" x1="2200" x2="1400" y1="0" y2="0"><stop class="hole-a" offset="0"/><stop class="hole-b" offset="1"/></linearGradient></defs>
+              <path class="word__guides" d="M-20000 -675H20000M-20000 -500H20000M-20000 0H20000"/>
+              <path class="word__outline" data-d="outline" fill="url(#second-fill)" d="M99 -35C141 -5 198 10 270 10C410 10 486 -50 486 -151C486 -230 440 -275 338 -295L226 -316C185 -324 167 -340 167 -365C167 -400 198 -418 254 -418C318 -418 350 -395 362 -346L481 -346C473 -450 392 -510 260 -510C130 -510 51 -450 51 -355C51 -282 99 -236 197 -217L308 -196C353 -187 371 -171 371 -141C371 -104 339 -86 275 -86C199 -86 161 -110 152 -162L32 -162C35 -108 58 -66 99 -35ZM646 -22C686 -1 732 10 786 10C913 10 1002 -52 1025 -158L900 -158C884 -112 846 -90 785 -90C703 -90 651 -137 642 -220L1027 -220L1027 -264C1027 -417 934 -510 781 -510C624 -510 523 -411 523 -252C523 -145 567 -65 646 -22ZM908 -305L645 -305C660 -373 709 -411 781 -411C854 -411 899 -374 908 -305ZM1192 -22C1231 -1 1276 10 1328 10C1462 10 1550 -61 1571 -182L1447 -182C1432 -126 1393 -98 1328 -98C1247 -98 1194 -154 1194 -250C1194 -347 1246 -402 1328 -402C1389 -402 1428 -376 1444 -326L1569 -326C1546 -442 1457 -510 1328 -510C1173 -510 1069 -408 1069 -250C1069 -144 1115 -65 1192 -22ZM1671 -45C1708 -9 1760 9 1828 9C1918 9 1973 -22 2011 -80L2046 -80L2046 0L2174 0L2174 -124L2112 -124L2112 -500L1988 -500L1988 -221C1988 -145 1941 -101 1859 -101C1780 -101 1739 -140 1739 -218L1739 -500L1615 -500L1615 -194C1615 -131 1634 -82 1671 -45ZM2281 -376L2281 0L2403 0L2403 -255C2403 -341 2448 -398 2539 -398L2586 -398L2586 -505L2544 -505C2470 -505 2408 -470 2381 -403L2346 -403L2346 -500L2219 -500L2219 -376L2281 -376ZM2648 -500L2648 0L2772 0L2772 -500L2648 -500ZM2661 -575C2688 -548 2733 -548 2760 -576C2787 -603 2787 -647 2760 -675C2732 -702 2688 -702 2661 -674C2633 -647 2633 -603 2661 -575ZM2945 -25C2963 -8 2988 0 3021 0L3173 0L3173 -97L3042 -97L3042 -403L3161 -403L3161 -500L3040 -500L3040 -650L2919 -650L2919 -500L2829 -500L2829 -403L2917 -403L2917 -101C2917 -67 2926 -42 2945 -25ZM3240 101L3240 200L3357 200C3425 200 3449 164 3476 103L3519 0L3733 -500L3607 -500L3462 -146L3459 -146L3309 -500L3178 -500L3396 -2L3353 101L3240 101ZM3837 10C3880 10 3915 -25 3915 -68C3915 -112 3880 -147 3837 -147C3793 -147 3759 -112 3759 -68C3759 -25 3793 10 3837 10Z"/>
+              <path class="word__handles" data-d="handles" stroke="url(#second-node)" d="M99 -35L141 -5M198 10L270 10M270 10L410 10M486 -50L486 -151M486 -151L486 -230M440 -275L338 -295M226 -316L185 -324M167 -340L167 -365M167 -365L167 -400M198 -418L254 -418M254 -418L318 -418M350 -395L362 -346M481 -346L473 -450M392 -510L260 -510M260 -510L130 -510M51 -450L51 -355M51 -355L51 -282M99 -236L197 -217M308 -196L353 -187M371 -171L371 -141M371 -141L371 -104M339 -86L275 -86M275 -86L199 -86M161 -110L152 -162M32 -162L35 -108M58 -66L99 -35M646 -22L686 -1M732 10L786 10M786 10L913 10M1002 -52L1025 -158M900 -158L884 -112M846 -90L785 -90M785 -90L703 -90M651 -137L642 -220M1027 -264L1027 -417M934 -510L781 -510M781 -510L624 -510M523 -411L523 -252M523 -252L523 -145M567 -65L646 -22M645 -305L660 -373M709 -411L781 -411M781 -411L854 -411M899 -374L908 -305M1192 -22L1231 -1M1276 10L1328 10M1328 10L1462 10M1550 -61L1571 -182M1447 -182L1432 -126M1393 -98L1328 -98M1328 -98L1247 -98M1194 -154L1194 -250M1194 -250L1194 -347M1246 -402L1328 -402M1328 -402L1389 -402M1428 -376L1444 -326M1569 -326L1546 -442M1457 -510L1328 -510M1328 -510L1173 -510M1069 -408L1069 -250M1069 -250L1069 -144M1115 -65L1192 -22M1671 -45L1708 -9M1760 9L1828 9M1828 9L1918 9M1973 -22L2011 -80M1988 -221L1988 -145M1941 -101L1859 -101M1859 -101L1780 -101M1739 -140L1739 -218M1615 -194L1615 -131M1634 -82L1671 -45M2403 -255L2403 -341M2448 -398L2539 -398M2544 -505L2470 -505M2408 -470L2381 -403M2661 -575L2688 -548M2733 -548L2760 -576M2760 -576L2787 -603M2787 -647L2760 -675M2760 -675L2732 -702M2688 -702L2661 -674M2661 -674L2633 -647M2633 -603L2661 -575M2945 -25L2963 -8M2988 0L3021 0M2917 -101L2917 -67M2926 -42L2945 -25M3357 200L3425 200M3449 164L3476 103M3837 10L3880 10M3915 -25L3915 -68M3915 -68L3915 -112M3880 -147L3837 -147M3837 -147L3793 -147M3759 -112L3759 -68M3759 -68L3759 -25M3793 10L3837 10"/>
+              <path class="word__tips" data-d="tips" stroke="url(#second-node)" d="M141 -5h0M198 10h0M410 10h0M486 -50h0M486 -230h0M440 -275h0M185 -324h0M167 -340h0M167 -400h0M198 -418h0M318 -418h0M350 -395h0M473 -450h0M392 -510h0M130 -510h0M51 -450h0M51 -282h0M99 -236h0M353 -187h0M371 -171h0M371 -104h0M339 -86h0M199 -86h0M161 -110h0M35 -108h0M58 -66h0M686 -1h0M732 10h0M913 10h0M1002 -52h0M884 -112h0M846 -90h0M703 -90h0M651 -137h0M1027 -417h0M934 -510h0M624 -510h0M523 -411h0M523 -145h0M567 -65h0M660 -373h0M709 -411h0M854 -411h0M899 -374h0M1231 -1h0M1276 10h0M1462 10h0M1550 -61h0M1432 -126h0M1393 -98h0M1247 -98h0M1194 -154h0M1194 -347h0M1246 -402h0M1389 -402h0M1428 -376h0M1546 -442h0M1457 -510h0M1173 -510h0M1069 -408h0M1069 -144h0M1115 -65h0M1708 -9h0M1760 9h0M1918 9h0M1973 -22h0M1988 -145h0M1941 -101h0M1780 -101h0M1739 -140h0M1615 -131h0M1634 -82h0M2403 -341h0M2448 -398h0M2470 -505h0M2408 -470h0M2688 -548h0M2733 -548h0M2787 -603h0M2787 -647h0M2732 -702h0M2688 -702h0M2633 -647h0M2633 -603h0M2963 -8h0M2988 0h0M2917 -67h0M2926 -42h0M3425 200h0M3449 164h0M3880 10h0M3915 -25h0M3915 -112h0M3880 -147h0M3793 -147h0M3759 -112h0M3759 -25h0M3793 10h0"/>
+              <path class="word__anchors" data-d="anchors" stroke="url(#second-node)" d="M99 -35h0M270 10h0M486 -151h0M338 -295h0M226 -316h0M167 -365h0M254 -418h0M362 -346h0M481 -346h0M260 -510h0M51 -355h0M197 -217h0M308 -196h0M371 -141h0M275 -86h0M152 -162h0M32 -162h0M99 -35h0M646 -22h0M786 10h0M1025 -158h0M900 -158h0M785 -90h0M642 -220h0M1027 -220h0M1027 -264h0M781 -510h0M523 -252h0M646 -22h0M908 -305h0M645 -305h0M781 -411h0M908 -305h0M1192 -22h0M1328 10h0M1571 -182h0M1447 -182h0M1328 -98h0M1194 -250h0M1328 -402h0M1444 -326h0M1569 -326h0M1328 -510h0M1069 -250h0M1192 -22h0M1671 -45h0M1828 9h0M2011 -80h0M2046 -80h0M2046 0h0M2174 0h0M2174 -124h0M2112 -124h0M2112 -500h0M1988 -500h0M1988 -221h0M1859 -101h0M1739 -218h0M1739 -500h0M1615 -500h0M1615 -194h0M1671 -45h0M2281 -376h0M2281 0h0M2403 0h0M2403 -255h0M2539 -398h0M2586 -398h0M2586 -505h0M2544 -505h0M2381 -403h0M2346 -403h0M2346 -500h0M2219 -500h0M2219 -376h0M2281 -376h0M2648 -500h0M2648 0h0M2772 0h0M2772 -500h0M2648 -500h0M2661 -575h0M2760 -576h0M2760 -675h0M2661 -674h0M2661 -575h0M2945 -25h0M3021 0h0M3173 0h0M3173 -97h0M3042 -97h0M3042 -403h0M3161 -403h0M3161 -500h0M3040 -500h0M3040 -650h0M2919 -650h0M2919 -500h0M2829 -500h0M2829 -403h0M2917 -403h0M2917 -101h0M2945 -25h0M3240 101h0M3240 200h0M3357 200h0M3476 103h0M3519 0h0M3733 -500h0M3607 -500h0M3462 -146h0M3459 -146h0M3309 -500h0M3178 -500h0M3396 -2h0M3353 101h0M3240 101h0M3837 10h0M3915 -68h0M3837 -147h0M3759 -68h0M3837 10h0"/>
+              <path class="word__holes" data-d="anchors" stroke="url(#second-hole)" d="M99 -35h0M270 10h0M486 -151h0M338 -295h0M226 -316h0M167 -365h0M254 -418h0M362 -346h0M481 -346h0M260 -510h0M51 -355h0M197 -217h0M308 -196h0M371 -141h0M275 -86h0M152 -162h0M32 -162h0M99 -35h0M646 -22h0M786 10h0M1025 -158h0M900 -158h0M785 -90h0M642 -220h0M1027 -220h0M1027 -264h0M781 -510h0M523 -252h0M646 -22h0M908 -305h0M645 -305h0M781 -411h0M908 -305h0M1192 -22h0M1328 10h0M1571 -182h0M1447 -182h0M1328 -98h0M1194 -250h0M1328 -402h0M1444 -326h0M1569 -326h0M1328 -510h0M1069 -250h0M1192 -22h0M1671 -45h0M1828 9h0M2011 -80h0M2046 -80h0M2046 0h0M2174 0h0M2174 -124h0M2112 -124h0M2112 -500h0M1988 -500h0M1988 -221h0M1859 -101h0M1739 -218h0M1739 -500h0M1615 -500h0M1615 -194h0M1671 -45h0M2281 -376h0M2281 0h0M2403 0h0M2403 -255h0M2539 -398h0M2586 -398h0M2586 -505h0M2544 -505h0M2381 -403h0M2346 -403h0M2346 -500h0M2219 -500h0M2219 -376h0M2281 -376h0M2648 -500h0M2648 0h0M2772 0h0M2772 -500h0M2648 -500h0M2661 -575h0M2760 -576h0M2760 -675h0M2661 -674h0M2661 -575h0M2945 -25h0M3021 0h0M3173 0h0M3173 -97h0M3042 -97h0M3042 -403h0M3161 -403h0M3161 -500h0M3040 -500h0M3040 -650h0M2919 -650h0M2919 -500h0M2829 -500h0M2829 -403h0M2917 -403h0M2917 -101h0M2945 -25h0M3240 101h0M3240 200h0M3357 200h0M3476 103h0M3519 0h0M3733 -500h0M3607 -500h0M3462 -146h0M3459 -146h0M3309 -500h0M3178 -500h0M3396 -2h0M3353 101h0M3240 101h0M3837 10h0M3915 -68h0M3837 -147h0M3759 -68h0M3837 10h0"/>
+            </svg>
+              </span>
             </h1>
-            <p class="about-hero__lede">
-              Computer Science Student (B02) at EPITECH Paris focused on cybersecurity, Java, Linux, and networking.
-              Here is my trajectory from programming foundations to practical cybersecurity.
-            </p>
-            <div class="about-hero__meta">
-              <span>By Adel Redjemi</span>
-              <span aria-hidden="true">·</span>
-              <span>May 2026</span>
-              <span aria-hidden="true">·</span>
-              <span>5 min</span>
+            <p class="opening__hint" data-hint hidden>Drag a point to bend the letter.</p>
+            <div class="opening__intro">
+              <p class="opening__lede">Computer Science student (B02) at EPITECH Paris, I am building a versatile profile, between full-stack development and cybersecurity: creating applications end to end, and knowing how to protect them.</p>
+              <p class="opening__by"><span>By Adel Redjemi</span> <time class="muted" datetime="2026-12">December 2026</time> <span class="muted">3&nbsp;min read</span></p>
             </div>
           </div>
         </header>
 
-        <figure class="about-figure about-figure--cover">
-          <!-- Cover: swap to /assets/img/about/cover.jpg once dropped -->
-          <img src="https://images.unsplash.com/photo-1488229297570-58520851e868?w=1600&q=80&auto=format&fit=crop" alt="Laptop glowing with code in a dark room — student coding at night" loading="lazy" />
-          <figcaption>My laptop screen during a late-night sprint — HydroTrack project, winter 2025.</figcaption>
-        </figure>
-
-        <div class="about-body">
-
-          <section class="about-section">
-            <h2 class="about-h2"><span class="about-h2__num">01</span> From Lycée Amara Rachid to EPITECH Paris</h2>
-
-            <figure class="about-figure about-figure--inline about-figure--right">
-              <img src="/assets/img/about/lycee-amara-rachid.jpg" alt="Lycée Amara Rachid in Ben Aknoun, Algiers" loading="lazy" />
-              <figcaption>Lycée Amara Rachid — Ben Aknoun, Algiers: where it all started.</figcaption>
-            </figure>
-
-            <p class="about-p">
-              I grew up with math. At Lycée Amara Rachid in Ben Aknoun (Algiers), I chose the
-              mathematics track out of genuine interest, not strategy. In July 2025, I earned my
-              baccalauréat with <strong>Mention Très Bien — 16.28/20</strong> (highest French
-              honors). The diploma wasn't an end, it was a door.
-            </p>
-
-            <p class="about-p">
-              In parallel, I completed an intensive 192-hour full-stack web development training program at <a class="external-link" href="https://code213.tech/" target="_blank" rel="noopener"><strong>Code213</strong><span class="external-link__arrow" aria-hidden="true">↗</span></a> in El Biar (Algiers). 192 hours focused on HTML, CSS, JavaScript, and web application development where I laid my first programming foundations.
-            </p>
-
-            <figure class="about-figure about-figure--inline about-figure--left">
-              <img src="/assets/img/about/code213-alger.jpg" alt="Code213 — dev school in Algiers" loading="lazy" />
-              <figcaption>Algiers — where I built my coding foundations with Code213.</figcaption>
-            </figure>
-
-            <p class="about-p">
-              In 2025, I began higher education in Bachelor 1 at <strong>EPSI Paris</strong> (Courbevoie), gaining broad foundations across the IT stack (full-stack web development, networking, algorithms, and databases). I then continued my studies at <strong>EPITECH Paris</strong> for Bachelor 02 (B02). In September 2026, successfully completing the <strong>EPITECH Java Piscine</strong> served as the key milestone to focus my trajectory on cybersecurity and secure tool development.
-            </p>
-
-            <figure class="about-figure about-figure--inline about-figure--right">
-              <img src="/assets/img/about/epsi-paris.jpg" alt="EPITECH Paris" loading="lazy" />
-              <figcaption>EPITECH Paris.</figcaption>
-            </figure>
-
-            <p class="about-p">
-              Today, I focus on building practical and credible cybersecurity experience:
-              developing secure Java tools (<strong>Secure Vault</strong>), prompt-injection testing against a local AI agent (<strong>Codename</strong>), and solving CTF challenges in an <strong>Exegol</strong> environment.
-            </p>
-          </section>
-
-          <blockquote class="about-pullquote">
-            "Yesterday is history, tomorrow is a mystery, but today is a gift. That's why it's
-            called the present."
-          </blockquote>
-
-          <section class="about-section">
-            <h2 class="about-h2"><span class="about-h2__num">02</span> Why Cybersecurity</h2>
-
-            <figure class="about-figure about-figure--inline about-figure--left">
-              <img src="/assets/img/about/la-defense.jpg" alt="The La Défense business district" loading="lazy" />
-              <figcaption>La Défense — daily academic environment.</figcaption>
-            </figure>
-
-            <p class="about-p">
-              What drives me in cybersecurity is understanding how systems and networks function below the surface. Analyzing TCP/IP packet flows, inspecting authentication and encryption mechanisms, and understanding attack logic to effectively defend systems.
-            </p>
-
-            <p class="about-p">
-              At EPITECH, I build my skill set around 4 key pillars: <strong>offensive security foundations</strong> (Nmap enumeration, Exegol CTFs, vulnerability research), <strong>defensive security</strong> (Wireshark/tcpdump packet analysis, SSH log investigation, detection), <strong>network infrastructure</strong> (GNS3, ESXi, pfSense, Active Directory), and <strong>secure Java development</strong>.
-            </p>
-
-            <a
-              href="https://adelredjemi.medium.com/pourquoi-ai-je-choisi-d%C3%A9tudier-l-informatique-a3414de416ac"
-              target="_blank"
-              rel="noopener"
-              class="article-cta"
-              aria-label="Read on Medium: Why did I choose to study computer science"
-            >
-              <div class="article-cta__top">
-                <svg class="article-cta__logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M2.846 6.887c.03-.295-.083-.586-.303-.784l-2.24-2.7v-.403h6.958l5.378 11.795 4.728-11.795H24v.403l-1.916 1.837c-.165.126-.247.333-.213.538v13.498c-.034.204.048.411.213.537l1.871 1.837v.403h-9.412v-.403l1.939-1.882c.19-.19.19-.246.19-.537V7.794L13.301 20.708h-.731L7.5 9.245v7.689c-.052.385.076.774.347 1.052l2.521 3.058v.403H3.21v-.403l2.521-3.058c.27-.279.39-.67.325-1.052V6.887z" />
-                </svg>
-                <span class="article-cta__label">Article · Medium</span>
-              </div>
-              <h3 class="article-cta__title">Why did I choose to study computer science?</h3>
-              <p class="article-cta__sub">The full story behind the decision (originally in French).</p>
-              <div class="article-cta__bottom">
-                <span class="article-cta__meta">5 min · adelredjemi.medium.com</span>
-                <span class="article-cta__btn">
-                  Read <span aria-hidden="true">↗</span>
-                </span>
-              </div>
+        <div class="article wrap" data-article>
+          <svg class="leaders" data-leaders aria-hidden="true"></svg>
+        <section class="chapter" aria-labelledby="path">
+          <div class="article__text">
+            <h2 class="title" id="path">From high school to EPITECH</h2>
+            <div class="noted">
+            <div class="note" id="note-bac" role="note">
+                <p class="note__figure">16.28<small>/20</small></p>
+                <p>Math baccalauréat average, mention Très Bien, July 2025.</p>
+            </div>
+              <p>I grew up with math. At Lycée Amara Rachid, I chose the mathematics track out of genuine interest, not strategy. In July 2025, I earned my baccalauréat with <a class="ref" href="#note-bac" data-ref>high honors</a>. The diploma wasn’t an end, it was a door.</p>
+            </div>
+            <div class="noted">
+            <div class="note" id="note-code213" role="note">
+                <p class="note__figure">192<small>h</small></p>
+                <p>Of practice, and my first lines of code.</p>
+            </div>
+              <p>In parallel, I completed an <a class="ref" href="#note-code213" data-ref>intensive program</a> in full-stack web development at <a class="ref-link" href="https://code213.tech/" target="_blank" rel="noopener">Code213</a>: HTML, CSS, JavaScript and web application development. That is where I laid my first programming foundations.</p>
+            </div>
+            <div class="noted">
+            <div class="note" id="note-epsi" role="note">
+                <img src="/assets/img/about/campus-courbevoie.webp" width="1000" height="528" alt="The campus seen from above, with its rooftop terrace" loading="lazy" decoding="async" />
+                <p>The campus of my first year.</p>
+            </div>
+              <p>In 2025, I began higher education with a Bachelor 1 at <a class="ref" href="#note-epsi" data-ref>EPSI Paris</a>, gaining solid foundations across the IT stack: full-stack web development, networking, algorithms and databases. The year ended in a company, at Glikt, where I designed and built <strong>Glikt Inventaire</strong>, a B2B SaaS inventory management platform.</p>
+            </div>
+            <p>I then continued my studies at <strong>EPITECH Paris</strong>, in Bachelor 02. In September 2026, completing the <strong>Java Piscine</strong> was a turning point: I added cybersecurity to my developer profile.</p>
+            <div class="noted">
+            <div class="note" id="note-labs" role="note">
+                <div class="note__projects"><a href="/en/projects/secure-vault"><img src="/assets/img/projects/secure-vault/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" /><span><b>Secure Vault</b><span class="muted">A vault in Java</span></span></a><a href="/en/projects/codewash"><img src="/assets/img/projects/codewash/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" /><span><b>CodeWash</b><span class="muted">React code takeover</span></span></a><a href="/en/projects/sentinel-x"><img src="/assets/img/projects/sentinel-x/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" /><span><b>Sentinel X</b><span class="muted">Attack detection</span></span></a></div>
+            </div>
+              <p>Today, my <a class="ref" href="#note-labs" data-ref>projects</a> mix both: an encrypted vault in Java with <strong>Secure Vault</strong>, a React game taken over and tested with <strong>CodeWash</strong>, an application made observable and monitored with <strong>Sentinel X</strong>.</p>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" aria-labelledby="profile">
+          <div class="article__text">
+            <h2 class="title" id="profile">Between development and&nbsp;security</h2>
+            <p>I don’t choose between the two. Building teaches me how an application is made; studying security teaches me how it can break. Each side makes me better at the other.</p>
+            <div class="noted">
+            <div class="note" id="note-jobtracker" role="note">
+                <img src="/assets/img/projects/jobtracker/card.webp" width="1200" height="675" alt="The JobTracker dashboard" loading="lazy" decoding="async" />
+                <p>JobTracker, live in beta.</p>
+            </div>
+              <p>On the development side, I like building a complete product, from the database to the interface. With <strong>JobTracker</strong>, I went all the way to production: accounts, a Kanban board, documents, and <a class="ref" href="#note-jobtracker" data-ref>isolated data</a> for every user.</p>
+            </div>
+            <div class="noted">
+            <div class="note" id="note-packet" role="note">
+                <pre class="packet" aria-hidden="true">45 00 00 28 1c 46 40 00
+40 06 9a 87 <b class="byte byte--a">c0</b> <b class="byte byte--a">a8</b> <b class="byte byte--a">01</b> <b class="byte byte--a">0a</b>
+<b class="byte byte--b">c0</b> <b class="byte byte--b">00</b> <b class="byte byte--b">02</b> <b class="byte byte--b">50</b> d4 31 <b class="byte byte--c">01</b> <b class="byte byte--c">bb</b>
+7f 3a 9c 04 00 00 00 00
+50 <b class="byte byte--d">02</b> fa f0 3f c3 00 00</pre>
+                <dl class="packet-key"><div><dt><i class="byte--a" aria-hidden="true"></i>192.168.1.10</dt><dd>source</dd></div><div><dt><i class="byte--b" aria-hidden="true"></i>192.0.2.80</dt><dd>destination</dd></div><div><dt><i class="byte--c" aria-hidden="true"></i>443</dt><dd>HTTPS port</dd></div><div><dt><i class="byte--d" aria-hidden="true"></i>SYN</dt><dd>connection request</dd></div></dl>
+                <p>A SYN packet, the first word of a connection. Everything is there, in 40 bytes.</p>
+            </div>
+              <p>On the security side, I like going beyond interfaces to understand how systems and networks really work: analyzing the <a class="ref" href="#note-packet" data-ref>journey of a TCP/IP packet</a>, inspecting authentication and encryption mechanisms, and understanding the logic of an attack to defend against it better.</p>
+            </div>
+            <div class="sides"><div><h3>Development</h3><dl><div><dt>Interfaces</dt><dd>React, Next.js, TypeScript, Tailwind CSS.</dd></div><div><dt>Back end and data</dt><dd>Supabase, PostgreSQL, PHP, MySQL, Java.</dd></div><div><dt>Quality</dt><dd>Testing, continuous integration, Git.</dd></div></dl></div><div><h3>Cybersecurity</h3><dl><div><dt>Offensive</dt><dd>Nmap, CTFs in Exegol, prompt injection.</dd></div><div><dt>Defensive</dt><dd>Wireshark, tcpdump, Wazuh, log analysis.</dd></div><div><dt>Infrastructure</dt><dd>GNS3, ESXi, pfSense, Active Directory.</dd></div></dl></div></div>
+            <a class="medium" href="https://adelredjemi.medium.com/pourquoi-ai-je-choisi-d%C3%A9tudier-l-informatique-a3414de416ac" target="_blank" rel="noopener">
+              <span class="medium__text"><svg class="medium__logo" viewBox="0 0 719 160" role="img" aria-label="Medium"><path fill="currentColor" d="m174.104 9.734.215-.047V8.02H130.39L89.6 103.89 48.81 8.021H1.472v1.666l.212.047c8.018 1.81 12.09 4.509 12.09 14.242V137.93c0 9.734-4.087 12.433-12.106 14.243l-.212.047v1.671h32.118v-1.665l-.213-.048c-8.018-1.809-12.089-4.509-12.089-14.242V30.586l52.399 123.305h2.972l53.925-126.743V140.75c-.687 7.688-4.721 10.062-11.982 11.701l-.215.05v1.652h55.948v-1.652l-.215-.05c-7.269-1.639-11.4-4.013-12.087-11.701l-.037-116.774h.037c0-9.733 4.071-12.432 12.087-14.242m25.555 75.488c.915-20.474 8.268-35.252 20.606-35.507 3.806.063 6.998 1.312 9.479 3.714 5.272 5.118 7.751 15.812 7.368 31.793zm-.553 5.77h65.573v-.275c-.186-15.656-4.721-27.834-13.466-36.196-7.559-7.227-18.751-11.203-30.507-11.203h-.263c-6.101 0-13.584 1.48-18.909 4.16-6.061 2.807-11.407 7.003-15.855 12.511-7.161 8.874-11.499 20.866-12.554 34.343q-.05.606-.092 1.212a50 50 0 0 0-.065 1.151 85.807 85.807 0 0 0-.094 5.689c.71 30.524 17.198 54.917 46.483 54.917 25.705 0 40.675-18.791 44.407-44.013l-1.886-.664c-6.557 13.556-18.334 21.771-31.738 20.769-18.297-1.369-32.314-19.922-31.042-42.395m139.722 41.359c-2.151 5.101-6.639 7.908-12.653 7.908s-11.513-4.129-15.418-11.63c-4.197-8.053-6.405-19.436-6.405-32.92 0-28.067 8.729-46.22 22.24-46.22 5.657 0 10.111 2.807 12.236 7.704zm43.499 20.008c-8.019-1.897-12.089-4.722-12.089-14.951V1.309l-48.716 14.353v1.757l.299-.024c6.72-.543 11.278.386 13.925 2.83 2.072 1.915 3.082 4.853 3.082 8.987v18.66c-4.803-3.067-10.516-4.56-17.448-4.56-14.059 0-26.909 5.92-36.176 16.672-9.66 11.205-14.767 26.518-14.767 44.278-.003 31.72 15.612 53.039 38.851 53.039 13.595 0 24.533-7.449 29.54-20.013v16.865h43.711v-1.746zM424.1 19.819c0-9.904-7.468-17.374-17.375-17.374-9.859 0-17.573 7.632-17.573 17.374s7.721 17.374 17.573 17.374c9.907 0 17.375-7.47 17.375-17.374m11.499 132.546c-8.019-1.897-12.089-4.722-12.089-14.951h-.035V43.635l-43.714 12.551v1.705l.263.024c9.458.842 12.047 4.1 12.047 15.152v81.086h43.751v-1.746zm112.013 0c-8.018-1.897-12.089-4.722-12.089-14.951V43.635l-41.621 12.137v1.71l.246.026c7.733.813 9.967 4.257 9.967 15.36v59.279c-2.578 5.102-7.415 8.131-13.274 8.336-9.503 0-14.736-6.419-14.736-18.073V43.638l-43.714 12.55v1.703l.262.024c9.459.84 12.05 4.097 12.05 15.152v50.17a56.3 56.3 0 0 0 .91 10.444l.787 3.423c3.701 13.262 13.398 20.197 28.59 20.197 12.868 0 24.147-7.966 29.115-20.43v17.311h43.714v-1.747zm169.818 1.788v-1.749l-.213-.05c-8.7-2.006-12.089-5.789-12.089-13.49v-63.79c0-19.89-11.171-31.761-29.883-31.761-13.64 0-25.141 7.882-29.569 20.16-3.517-13.01-13.639-20.16-28.606-20.16-13.146 0-23.449 6.938-27.869 18.657V43.643L545.487 55.68v1.715l.263.024c9.345.829 12.047 4.181 12.047 14.95v81.784h40.787v-1.746l-.215-.053c-6.941-1.631-9.181-4.606-9.181-12.239V66.998c1.836-4.289 5.537-9.37 12.853-9.37 9.086 0 13.692 6.296 13.692 18.697v77.828h40.797v-1.746l-.215-.053c-6.94-1.631-9.18-4.606-9.18-12.239V75.066a42 42 0 0 0-.578-7.26c1.947-4.661 5.86-10.177 13.475-10.177 9.214 0 13.691 6.114 13.691 18.696v77.828z"/></svg><b>Why did I choose to study computer science?</b><span class="muted">An article I wrote, 4 min read, in French</span></span>
+              <span class="button button--small">Read the article</span>
             </a>
-          </section>
-
-          <section class="about-section">
-            <h2 class="about-h2"><span class="about-h2__num">03</span> How I work</h2>
-
-            <p class="about-p">
-              I learn by building, not by piling up courses. I test, I break things, I fix them —
-              and when something gives out, I want to understand why rather than work around it.
-              That's usually where I make the most progress.
-            </p>
-
-            <p class="about-p">
-              In teams, I prefer concrete roles. On the Rube Goldberg project, I was in charge of
-              the 3D design on Tinkercad. A precise module, a tight deadline, a jury demo. Result:
-              <strong>1st place locally</strong> with national-level qualification.
-            </p>
-          </section>
-
-          <footer class="about-author">
-            <div class="about-author__line"></div>
-            <p class="about-author__attribution">
-              <span class="about-author__label">Written by</span>
-              <span class="about-author__name">Adel REDJEMI</span>
-            </p>
-            <p class="about-author__sub">May 2026 · Paris &amp; Île-de-France</p>
+          </div>
+        </section>
+        <section class="chapter" aria-labelledby="method">
+          <div class="article__text">
+            <h2 class="title" id="method">How I work</h2>
+            <p>I learn from both sides: in class, for the foundations, and on my projects, to put them to the test. I test, I break things, I fix them. And when something gives out, I want to understand why rather than work around it. That’s usually where I make the most progress.</p>
+            <div class="noted">
+            <div class="note" id="note-rube" role="note">
+                <img src="/assets/img/projects/snack-o-matic/card.webp" width="1200" height="675" alt="The Rube Goldberg machine: yellow ramps, cardboard and triggers" loading="lazy" decoding="async" />
+                <p>The machine, built by a team of five.</p>
+            </div>
+              <p>In teams, I prefer concrete roles. On the Rube Goldberg project, I was in charge of the 3D design on Tinkercad. A precise module, a tight deadline, a demo in front of a jury. The result: <a class="ref" href="#note-rube" data-ref>1st place locally</a>, with national-level qualification.</p>
+            </div>
+          </div>
+        </section>
+          <div class="closing">
+          <p class="article__quote">I learn by building.</p>
+          <footer class="signature">
+            <p class="muted">Written by</p>
+            <p class="signature__name">Adel Redjemi</p>
+            <p class="muted">December 2026</p>
           </footer>
+          </div>
         </div>
       </article>
 
-      <section class="section section--journey">
-        <div class="container">
-          <header class="section__heading section__heading--center">
-            <span class="section__eyebrow">TIMELINE · 2025 → 2026</span>
-            <h2 class="section__title">My path</h2>
-            <p class="section__subtitle">
-              Five steps, one clear trajectory — from high school to a real engineering team.
-            </p>
-          </header>
-
-          <ol class="journey" aria-label="Chronological path">
-
-            <li class="journey__item" data-phase="now" data-reveal>
-              <div class="journey__aside">
-                <span class="journey__step" aria-hidden="true">01</span>
-                <span class="journey__step-year" aria-hidden="true">2026 — Present</span>
-                <span class="journey__step-label" aria-hidden="true">Bachelor 02</span>
-              </div>
-              <div class="journey__marker" aria-hidden="true">
-                <span class="journey__marker-ring"></span>
-                <span class="journey__marker-dot"></span>
-              </div>
-              <article class="journey__card">
-                <div class="journey__card-glow" aria-hidden="true"></div>
-                <header class="journey__head">
-                  <span class="journey__status">
-                    <span class="journey__pulse" aria-hidden="true"></span>
-                    In progress
-                  </span>
-                  <span class="journey__period">2026 → Present</span>
-                </header>
-                <h3 class="journey__role">Bachelor in CS &amp; Cybersecurity</h3>
-                <p class="journey__place">EPITECH Paris</p>
-                <p class="journey__desc">
-                  Computer science studies focused on cybersecurity: secure Java, Linux, networks, and CTF solving in Exegol.
-                </p>
-                <div class="journey__metrics">
-                  <div class="journey__metric">
-                    <span class="journey__metric-num">B02</span>
-                    <span class="journey__metric-lbl">level</span>
-                  </div>
-                  <div class="journey__metric">
-                    <span class="journey__metric-num">4–6<span class="journey__metric-unit">mo</span></span>
-                    <span class="journey__metric-lbl">internship search</span>
-                  </div>
-                </div>
-                <ul class="journey__chips" aria-label="Scope">
-                  <li>Cybersecurity</li>
-                  <li>Java</li>
-                  <li>Linux</li>
-                  <li>Wireshark</li>
-                  <li>Nmap</li>
-                  <li>Exegol</li>
-                </ul>
-              </article>
+      <section class="section" aria-labelledby="lessons-title">
+        <div class="wrap">
+          <h2 class="title" id="lessons-title">What three projects taught me</h2>
+          <ul class="lessons">
+            <li>
+              <h3>Teamwork</h3>
+              <p>Splitting the modules, syncing the triggers, presenting to the jury. I learned to protect the group’s tempo when someone gets stuck.</p>
+              <a class="lesson__project" href="/en/projects/snack-o-matic"><img src="/assets/img/projects/snack-o-matic/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" /><span><span class="muted">Rube Goldberg</span><span class="link">View project</span></span></a>
             </li>
-
-            <li class="journey__item" data-phase="school" data-reveal>
-              <div class="journey__aside">
-                <span class="journey__step" aria-hidden="true">02</span>
-                <span class="journey__step-year" aria-hidden="true">September 2026</span>
-                <span class="journey__step-label" aria-hidden="true">Java Piscine</span>
-              </div>
-              <div class="journey__marker" aria-hidden="true">
-                <span class="journey__marker-ring"></span>
-                <span class="journey__marker-dot"></span>
-              </div>
-              <article class="journey__card">
-                <div class="journey__card-glow" aria-hidden="true"></div>
-                <header class="journey__head">
-                  <span class="journey__status">Milestone</span>
-                  <span class="journey__period">September 2026</span>
-                </header>
-                <h3 class="journey__role">EPITECH Java Piscine</h3>
-                <p class="journey__place">EPITECH Paris</p>
-                <p class="journey__desc">
-                  Intensive immersion in Java algorithms and OOP. Key milestone leading to the creation of personal security projects (Secure Vault).
-                </p>
-                <div class="journey__metrics">
-                  <div class="journey__metric">
-                    <span class="journey__metric-num">100<span class="journey__metric-unit">%</span></span>
-                    <span class="journey__metric-lbl">hands-on OOP</span>
-                  </div>
-                </div>
-                <ul class="journey__chips" aria-label="Disciplines">
-                  <li>Java</li>
-                  <li>OOP</li>
-                  <li>Algorithms</li>
-                  <li>Java NIO</li>
-                  <li>Secured Code</li>
-                </ul>
-              </article>
+            <li>
+              <h3>Technical rigor</h3>
+              <p>HLD and LLD documents, VLAN segmentation, Linux deployment: the architecture held up under testing. Whatever isn’t documented doesn’t exist.</p>
+              <a class="lesson__project" href="/en/projects/network-infra"><img src="/assets/img/projects/network-infra/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" /><span><span class="muted">STOCKME</span><span class="link">View project</span></span></a>
             </li>
-
-            <li class="journey__item" data-phase="school" data-reveal>
-              <div class="journey__aside">
-                <span class="journey__step" aria-hidden="true">03</span>
-                <span class="journey__step-year" aria-hidden="true">2025 — 2026</span>
-                <span class="journey__step-label" aria-hidden="true">Bachelor 1</span>
-              </div>
-              <div class="journey__marker" aria-hidden="true">
-                <span class="journey__marker-ring"></span>
-                <span class="journey__marker-dot"></span>
-              </div>
-              <article class="journey__card">
-                <div class="journey__card-glow" aria-hidden="true"></div>
-                <header class="journey__head">
-                  <span class="journey__status">Foundations</span>
-                  <span class="journey__period">2025 → 2026</span>
-                </header>
-                <h3 class="journey__role">EPSI Paris — Bachelor 1 in Computer Science</h3>
-                <p class="journey__place">EPSI Paris — Courbevoie (92)</p>
-                <p class="journey__desc">
-                  First foundation year: full-stack web development, algorithms, networking basics, virtualization, and SQL databases.
-                </p>
-                <div class="journey__metrics">
-                  <div class="journey__metric">
-                    <span class="journey__metric-num">B1</span>
-                    <span class="journey__metric-lbl">level</span>
-                  </div>
-                  <div class="journey__metric">
-                    <span class="journey__metric-num">1<span class="journey__metric-unit">yr</span></span>
-                    <span class="journey__metric-lbl">generalist curriculum</span>
-                  </div>
-                </div>
-                <ul class="journey__chips" aria-label="Foundations">
-                  <li>Full-Stack</li>
-                  <li>Algorithms</li>
-                  <li>Networking</li>
-                  <li>SQL</li>
-                  <li>Virtualization</li>
-                </ul>
-              </article>
+            <li>
+              <h3>Fast learning</h3>
+              <p>ESP32, Node&#8209;RED and Supabase with no prior experience, and a working prototype within weeks. Learning fast means knowing where to look.</p>
+              <a class="lesson__project" href="/en/projects/hydrotrack"><img src="/assets/img/projects/hydrotrack/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" /><span><span class="muted">HydroTrack</span><span class="link">View project</span></span></a>
             </li>
-
-            <li class="journey__item" data-phase="bootcamp" data-reveal>
-              <div class="journey__aside">
-                <span class="journey__step" aria-hidden="true">04</span>
-                <span class="journey__step-year" aria-hidden="true">2025</span>
-                <span class="journey__step-label" aria-hidden="true">Bootcamp</span>
-              </div>
-              <div class="journey__marker" aria-hidden="true">
-                <span class="journey__marker-ring"></span>
-                <span class="journey__marker-dot"></span>
-              </div>
-              <article class="journey__card">
-                <div class="journey__card-glow" aria-hidden="true"></div>
-                <header class="journey__head">
-                  <span class="journey__status">Web Bootcamp</span>
-                  <span class="journey__period">Winter 2025</span>
-                </header>
-                <h3 class="journey__role">Full-Stack Web Development Bootcamp</h3>
-                <p class="journey__place"><a class="external-link" href="https://code213.tech/" target="_blank" rel="noopener">Code213<span class="external-link__arrow" aria-hidden="true">↗</span></a> — El Biar, Algiers</p>
-                <p class="journey__desc">
-                  Intensive training program (192h): HTML, CSS, JavaScript fundamentals, and introductory full-stack web application development.
-                </p>
-                <div class="journey__metrics">
-                  <div class="journey__metric">
-                    <span class="journey__metric-num">192<span class="journey__metric-unit">h</span></span>
-                    <span class="journey__metric-lbl">of training</span>
-                  </div>
-                  <div class="journey__metric">
-                    <span class="journey__metric-num">3</span>
-                    <span class="journey__metric-lbl">languages</span>
-                  </div>
-                </div>
-                <ul class="journey__chips" aria-label="Stack">
-                  <li>HTML5</li>
-                  <li>CSS3</li>
-                  <li>JavaScript</li>
-                  <li>Full-Stack Web</li>
-                </ul>
-              </article>
-            </li>
-
-            <li class="journey__item" data-phase="bac" data-reveal>
-              <div class="journey__aside">
-                <span class="journey__step" aria-hidden="true">05</span>
-                <span class="journey__step-year" aria-hidden="true">July 2025</span>
-                <span class="journey__step-label" aria-hidden="true">Baccalauréat</span>
-              </div>
-              <div class="journey__marker" aria-hidden="true">
-                <span class="journey__marker-ring"></span>
-                <span class="journey__marker-dot"></span>
-              </div>
-              <article class="journey__card">
-                <div class="journey__card-glow" aria-hidden="true"></div>
-                <header class="journey__head">
-                  <span class="journey__status journey__status--gold">
-                    <span class="journey__status-icon" aria-hidden="true">★</span>
-                    Highest Honors
-                  </span>
-                  <span class="journey__period">July 2025</span>
-                </header>
-                <h3 class="journey__role">Math Baccalauréat</h3>
-                <p class="journey__place">Lycée Amara Rachid — Ben Aknoun, Algiers</p>
-                <p class="journey__desc">
-                  Science track, mathematics specialty. Earned with <strong>Mention Très Bien</strong> (16.28/20),
-                  the highest distinction in the Algerian system.
-                </p>
-                <div class="journey__metrics">
-                  <div class="journey__metric journey__metric--gold">
-                    <span class="journey__metric-num">16.28<span class="journey__metric-unit">/20</span></span>
-                    <span class="journey__metric-lbl">final average</span>
-                  </div>
-                  <div class="journey__metric">
-                    <span class="journey__metric-num">TB</span>
-                    <span class="journey__metric-lbl">distinction</span>
-                  </div>
-                </div>
-                <ul class="journey__chips" aria-label="Specialties">
-                  <li>Mathematics</li>
-                  <li>Physics</li>
-                  <li>Sciences</li>
-                </ul>
-              </article>
-            </li>
-
-          </ol>
+          </ul>
         </div>
       </section>
 
-      <section class="section section--lessons">
-        <div class="container">
-          <header class="section__heading section__heading--center">
-            <span class="section__eyebrow">WHAT PROJECTS TAUGHT ME</span>
-            <h2 class="section__title">Soft skills</h2>
-            <p class="section__subtitle">Three skills, three projects. No fluff.</p>
-          </header>
-
-          <ol class="lessons" aria-label="Three concrete lessons">
-
-            <li class="lesson" data-reveal>
-              <span class="lesson__num" aria-hidden="true">01</span>
-              <div class="lesson__content">
-                <header class="lesson__head">
-                  <h3 class="lesson__title">Teamwork</h3>
-                  <a class="lesson__source" href="/en/projects/snack-o-matic">
-                    Rube Goldberg
-                    <span aria-hidden="true" class="lesson__source-arrow">↗</span>
-                  </a>
-                </header>
-                <p class="lesson__body">
-                  Coordinated a 5-person team on the machine. Module breakdown, trigger sync,
-                  jury presentation — <strong>1st place locally</strong>. I learned to protect
-                  the group's tempo when someone gets stuck.
-                </p>
-              </div>
+      <section class="section" aria-labelledby="path-title">
+        <div class="wrap">
+          <h2 class="title" id="path-title">My path</h2>
+          <div class="path" data-path data-start="2025" data-years="3">
+            <div class="path__scale" aria-hidden="true"><span style="left: 0.00%">2025</span><span style="left: 33.33%">2026</span><span style="left: 66.67%">2027</span><i data-today style="left: 66.67%"><b>Today</b></i></div>
+            <ol class="path__steps">
+            <li>
+              <div class="step__text"><h3>4 to 6 month internship</h3><p>Cybersecurity or full-stack development</p><p class="step__when">From March 2027</p></div>
+              <div class="step__track" aria-hidden="true"><span class="bar bar--next"  style="left: 72.22%; width: 16.67%"></span></div>
             </li>
-
-            <li class="lesson" data-reveal>
-              <span class="lesson__num" aria-hidden="true">02</span>
-              <div class="lesson__content">
-                <header class="lesson__head">
-                  <h3 class="lesson__title">Technical rigor</h3>
-                  <a class="lesson__source" href="/en/projects/network-infra">
-                    Network Infra
-                    <span aria-hidden="true" class="lesson__source-arrow">↗</span>
-                  </a>
-                </header>
-                <p class="lesson__body">
-                  Secure corporate network infrastructure — HLD/LLD docs, VLAN segmentation,
-                  Linux deployment in a virtual environment. <strong>The architecture held under
-                  tests</strong>. Whatever isn't documented doesn't exist.
-                </p>
-              </div>
+            <li>
+              <div class="step__text"><h3>Bachelor 02, computer science and cybersecurity</h3><p>EPITECH Paris</p><p class="step__when">Since September 2026</p></div>
+              <div class="step__track" aria-hidden="true"><span class="bar bar--open"  data-since="20" style="left: 55.56%; width: 11.11%"></span></div>
             </li>
-
-            <li class="lesson" data-reveal>
-              <span class="lesson__num" aria-hidden="true">03</span>
-              <div class="lesson__content">
-                <header class="lesson__head">
-                  <h3 class="lesson__title">Fast learner</h3>
-                  <a class="lesson__source" href="/en/projects/hydrotrack">
-                    HydroTrack
-                    <span aria-hidden="true" class="lesson__source-arrow">↗</span>
-                  </a>
-                </header>
-                <p class="lesson__body">
-                  ESP32, Node-RED, Supabase — zero prior experience. <strong>Working IoT
-                  prototype within weeks</strong>, cross-referencing weather data. Learning fast
-                  means knowing where to look.
-                </p>
-              </div>
+            <li>
+              <div class="step__text"><h3>Java Piscine</h3><p>EPITECH Paris</p><p class="step__when">September 2026</p></div>
+              <div class="step__track" aria-hidden="true"><span class="bar bar--point"  style="left: 55.56%; width: 2.78%"></span></div>
             </li>
-
-          </ol>
-        </div>
-      </section>
-
-      <section class="section section--profile">
-        <div class="container">
-          <div class="profile-sheet">
-
-            <div class="profile-sheet__block">
-              <span class="profile-sheet__eyebrow">Languages</span>
-              <div class="lang-blocks">
-                <div class="lang-block" data-reveal>
-                  <span class="lang-block__flag" aria-hidden="true">🇫🇷</span>
-                  <div class="lang-block__body">
-                    <strong class="lang-block__name">French</strong>
-                    <span class="lang-block__meta">Bilingual</span>
-                  </div>
-                </div>
-                <div class="lang-block" data-reveal>
-                  <span class="lang-block__flag" aria-hidden="true">🇬🇧</span>
-                  <div class="lang-block__body">
-                    <strong class="lang-block__name">English</strong>
-                    <span class="lang-block__meta">Professional</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="profile-sheet__separator" aria-hidden="true"></div>
-
-            <div class="profile-sheet__block">
-              <span class="profile-sheet__eyebrow">Passions</span>
-              <ul class="profile-sheet__list">
-                <li class="profile-line" data-reveal>
-                  <strong class="profile-line__label">Cybersecurity &amp; Labs</strong>
-                  <span class="profile-line__dash" aria-hidden="true">—</span>
-                  <span class="profile-line__meta">Exegol CTFs, TryHackMe, log &amp; network investigation</span>
-                </li>
-                <li class="profile-line" data-reveal>
-                  <strong class="profile-line__label">Web Development</strong>
-                  <span class="profile-line__dash" aria-hidden="true">—</span>
-                  <span class="profile-line__meta">Full-stack SaaS, from database to interface: Next.js, React, TypeScript, Supabase</span>
-                </li>
-                <li class="profile-line" data-reveal>
-                  <strong class="profile-line__label">Java Projects</strong>
-                  <span class="profile-line__dash" aria-hidden="true">—</span>
-                  <span class="profile-line__meta">Building CLI tools &amp; secure applications</span>
-                </li>
-                <li class="profile-line" data-reveal>
-                  <strong class="profile-line__label">Chess &amp; Strategy</strong>
-                  <span class="profile-line__dash" aria-hidden="true">—</span>
-                  <span class="profile-line__meta">Strategic game</span>
-                </li>
-              </ul>
-            </div>
-
+            <li>
+              <div class="step__text"><h3>Full-stack developer internship</h3><p>Glikt</p><p class="step__when">April – June 2026</p></div>
+              <div class="step__track" aria-hidden="true"><span class="bar"  style="left: 41.67%; width: 8.33%"></span></div>
+            </li>
+            <li>
+              <div class="step__text"><h3>Bachelor 1, computer science</h3><p>EPSI Paris</p><p class="step__when">2025 – 2026</p></div>
+              <div class="step__track" aria-hidden="true"><span class="bar"  style="left: 22.22%; width: 27.78%"></span></div>
+            </li>
+            <li>
+              <div class="step__text"><h3>Math baccalauréat, high honors</h3><p>Lycée Amara Rachid</p><p class="step__when">July 2025</p></div>
+              <div class="step__track" aria-hidden="true"><span class="bar bar--point"  style="left: 16.67%; width: 2.78%"></span></div>
+            </li>
+            <li>
+              <div class="step__text"><h3>Full-stack web development program</h3><p>Code213</p><p class="step__when">Winter 2025</p></div>
+              <div class="step__track" aria-hidden="true"><span class="bar"  style="left: 0.00%; width: 8.33%"></span></div>
+            </li>
+            </ol>
           </div>
         </div>
       </section>
 
-      <section class="section">
-        <div class="container">
-          <header class="section__heading">
-            <h2 class="section__title">My resume</h2>
-            <p class="section__subtitle">Available in two languages</p>
-          </header>
-          <div class="cv-download"><a href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener" class="button button--primary">Download in English ↓</a>
-            <a href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener" class="button button--outline">Télécharger en français ↓</a></div>
+      <section class="section" aria-labelledby="languages-title">
+        <div class="wrap more">
+          <div>
+            <h2 class="more__title" id="languages-title">Languages</h2>
+            <ul class="languages">
+              <li><img class="flag" src="/assets/img/flags/fr.svg" width="66" height="44" alt="" /><span><b>French</b><span class="muted">Bilingual</span></span></li>
+              <li><img class="flag" src="/assets/img/flags/gb.svg" width="66" height="44" alt="" /><span><b>English</b><span class="muted">Professional</span></span></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="more__title">Passions</h2>
+            <dl class="passions">
+              <div><dt>Cybersecurity and labs</dt><dd class="muted">CTFs in Exegol, log and network investigation</dd></div>
+              <div><dt>Web development</dt><dd class="muted">Full-stack SaaS with Next.js, React, TypeScript and Supabase</dd></div>
+              <div><dt>Java projects</dt><dd class="muted">Command-line tools and secure applications</dd></div>
+              <div><dt>Piano</dt><dd class="muted">I’m learning to play</dd></div>
+              <div><dt>Sport</dt><dd class="muted">Strength training at the gym</dd></div>
+              <div><dt>Chess</dt><dd class="muted">Strategy and reflection</dd></div>
+            </dl>
+            <div class="actions"><a class="button button--main" href="/en/contact">Contact me</a><a class="button" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">View my resume</a></div>
+          </div>
         </div>
       </section>
     </main>
+
     <footer class="footer">
-      <div class="container">
-        <div class="footer__main">
-          <div class="footer__brand">
-            <a href="/en/" class="footer__logo">Adel <span class="text-accent">REDJEMI</span></a>
-            <p class="footer__tagline">CS Student (B02) · EPITECH Paris · Cyber &amp; Full-Stack</p>
-            <p class="footer__status">
-              <span class="footer__status-dot" aria-hidden="true"></span>
-              <span>Seeking a 4–6 month internship · March 2027</span>
-            </p>
-            <div class="footer__socials">
-              <a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener" aria-label="LinkedIn" class="footer__social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
-              <a href="https://github.com/adelred78" target="_blank" rel="noopener" aria-label="GitHub" class="footer__social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-              <a href="mailto:redjemitechkraft@gmail.com" aria-label="Email" class="footer__social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
-            </div>
-          </div>
-
-          <div class="footer__col">
-            <h4 class="footer__heading">Navigation</h4>
-            <ul class="footer__links">
-              <li><a href="/en/">Home</a></li>
-              <li><a href="/en/projects">Projects</a></li>
-              <li><a href="/en/certifications">Certifications</a></li>
-              <li><a href="/en/about">About</a></li>
-              <li><a href="/en/contact">Contact</a></li>
-            </ul>
-          </div>
-
-          <div class="footer__col">
-            <h4 class="footer__heading">Contact</h4>
-            <ul class="footer__links">
-              <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
-              <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
-              <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
-              <li><span class="footer__muted">Paris &amp; Île-de-France</span></li>
-            </ul>
-          </div>
+      <div class="wrap footer__main">
+        <div>
+          <a class="footer__logo" href="/en/">Adel REDJEMI</a>
+          <p class="muted">CS Student (B02) · EPITECH Paris · Cyber &amp; Full-Stack</p>
+          <p>Seeking a 4–6 month internship · March 2027</p>
         </div>
-
-        <div class="footer__bottom">
-          <p class="footer__copyright">© 2026 Adel Redjemi. All rights reserved.</p>
-          <p class="footer__version">v2.0</p>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navigation</h2>
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/projects">Projects</a></li>
+            <li><a href="/en/certifications">Certifications</a></li>
+            <li><a href="/en/about">About</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
+            <li><span class="muted">Paris &amp; Île-de-France</span></li>
+          </ul>
         </div>
+      </div>
+      <div class="wrap footer__end">
+        <p>© 2026 Adel Redjemi. All rights reserved.</p>
+        <p>v3.0</p>
       </div>
     </footer>
 
-    <script type="module" src="/js/main.js"></script>
+
+    <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/about.js"></script>
   </body>
 </html>

@@ -1,0 +1,514 @@
+/* project.css — page de détail d'un projet (à charger après site.css). */
+
+:root {
+  --text: #c9ccd2;
+}
+
+:root[data-theme='light'] {
+  --text: #2c3038;
+}
+
+/* ── En-tête ─────────────────────────────────────────────── */
+.project-head {
+  padding-block: 40px 56px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 40px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.back svg {
+  width: 18px;
+  height: 18px;
+}
+
+.project-kind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  color: var(--blue-ink);
+}
+
+.project-head h1 {
+  margin-block: 16px 0;
+  font-size: clamp(2.625rem, 6.6vw, 5.5rem);
+  font-weight: 500;
+  font-family: var(--display);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.project-sub {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  line-height: 1.35;
+}
+
+/* ── Le récit à gauche, les données du projet à droite ───── */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  grid-template-rows: auto 1fr;
+  gap: 0 72px;
+  align-items: start;
+  padding-bottom: 136px;
+}
+
+.project-cover {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius);
+}
+
+/* La colonne reste visible pendant la lecture. */
+.facts {
+  position: sticky;
+  top: calc(var(--header) + 24px);
+  grid-area: 1 / 2 / span 2;
+  padding: 8px 28px 28px;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.facts dl > div {
+  padding-block: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dl > div:last-child {
+  border-bottom: 0;
+}
+
+.facts dt {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.nb {
+  white-space: nowrap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.tags li {
+  padding: 4px 10px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-s);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.facts__links {
+  display: grid;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.facts__links .button {
+  min-height: 48px;
+  padding-inline: 16px;
+}
+
+/* ── Texte ───────────────────────────────────────────────── */
+.project-body {
+  padding-top: 72px;
+  color: var(--text);
+  font-size: 1.1875rem;
+  line-height: 1.8;
+}
+
+.project-lede {
+  color: var(--ink);
+  font-size: clamp(1.375rem, 2.3vw, 1.75rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.project-body section {
+  margin-top: 88px;
+}
+
+.project-body h2 {
+  margin-bottom: 22px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 2.8vw, 2.375rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.project-body p,
+.project-body li,
+.project-body dd {
+  text-wrap: pretty;
+}
+
+/* Le parcours en étapes : une ligne, un repère par étape */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+  margin: 52px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  padding: 32px 16px 0 0;
+}
+
+.flow li::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--blue);
+}
+
+.flow li:last-child::before {
+  width: 0;
+}
+
+.flow li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--blue);
+  background: var(--bg);
+}
+
+.flow li:last-child::after {
+  background: var(--blue);
+}
+
+.flow b {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.flow .muted {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.done li {
+  position: relative;
+  padding: 0 0 20px 30px;
+  line-height: 1.65;
+}
+
+.done li:last-child {
+  padding-bottom: 0;
+}
+
+.done li::before {
+  content: '';
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--blue);
+}
+
+.lessons {
+  display: grid;
+  gap: 36px;
+}
+
+.lessons dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lessons dd {
+  margin-top: 6px;
+}
+
+/* ── Galerie ─────────────────────────────────────────────── */
+.demo {
+  margin: 0;
+}
+
+.demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius);
+  background: #000;
+}
+
+.demo figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.gallery {
+  display: grid;
+  gap: 48px;
+  padding-top: 10px;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery button {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius);
+  cursor: zoom-in;
+  transition: border-color 0.25s;
+}
+
+.gallery button:hover {
+  border-color: var(--blue);
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+}
+
+.gallery figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.zoom figure {
+  margin: 0;
+  animation: rise-zoom 0.35s var(--out) backwards;
+}
+
+.zoom img {
+  width: auto;
+  max-width: min(100%, 1500px);
+  height: auto;
+  max-height: calc(100vh - 120px);
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
+
+.zoom figcaption {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.zoom__close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--bg);
+}
+
+@keyframes rise-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* ── Projet précédent et suivant ─────────────────────────── */
+.neighbours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.neighbour {
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  transition: border-color 0.25s;
+}
+
+.neighbour:hover {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+
+.neighbour img {
+  height: auto;
+  border-radius: var(--radius-s);
+}
+
+.neighbour span > * {
+  display: block;
+}
+
+.neighbour b {
+  margin-block: 3px;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.neighbour--next {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 180px);
+  text-align: right;
+}
+
+.neighbour--next img {
+  order: 1;
+}
+
+/* ── Tablette : les données passent sous l'image ─────────── */
+@media (max-width: 1040px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    padding-bottom: 96px;
+  }
+
+  .facts {
+    position: static;
+    grid-area: auto;
+    margin-top: 32px;
+    padding: 8px 24px 24px;
+  }
+
+  .facts dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .facts dl > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .facts__links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .project-body {
+    max-width: 760px;
+    padding-top: 56px;
+  }
+
+  .neighbours {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .project-head h1 {
+    font-size: 10vw;
+  }
+}
+
+/* ── Téléphone ───────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .project-head {
+    padding-block: 20px 32px;
+  }
+
+  .back {
+    margin-bottom: 20px;
+  }
+
+  .facts dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts dl > div {
+    padding-block: 14px;
+  }
+
+  .project-body {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .project-body section {
+    margin-top: 64px;
+  }
+
+  /* La ligne passe à la verticale. */
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 36px;
+  }
+
+  .flow li {
+    padding: 0 0 28px 34px;
+  }
+
+  .flow li:last-child {
+    padding-bottom: 0;
+  }
+
+  .flow li::before {
+    top: 8px;
+    left: 5px;
+    width: 2px;
+    height: 100%;
+  }
+
+  .flow li:last-child::before {
+    height: 0;
+  }
+
+  .flow li::after {
+    top: 6px;
+  }
+
+  .neighbour,
+  .neighbour--next {
+    grid-template-columns: minmax(0, 116px) minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px;
+    text-align: left;
+  }
+
+  .neighbour--next img {
+    order: 0;
+  }
+}

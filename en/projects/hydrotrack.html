@@ -1,123 +1,185 @@
 <!doctype html>
-<html lang="en">
+<!-- Page générée par scripts/build.mjs : modifier src/ ou data/, puis relancer « node scripts/build.mjs ». -->
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HydroTrack — Smart Watering Platform — Adel Redjemi</title>
+    <title>HydroTrack — Adel Redjemi</title>
     <meta name="description" content="Smart IoT watering platform: ESP32, Node-RED and Supabase combined with a weather API." />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#000000" />
 
-    <!-- Thème appliqué avant le 1er paint pour éviter le flash (FOUC). Logique alignée sur theme.js -->
+    <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
     <script>
-      (function () {
+      (function (d) {
+        d.classList.add('js');
         try {
-          var t = localStorage.getItem('theme');
-          if (t !== 'light' && t !== 'dark')
-            t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', t);
+          if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light';
         } catch (e) {}
-      })();
+      })(document.documentElement);
     </script>
 
+    <link rel="canonical" href="https://adelredjemi.vercel.app/en/projects/hydrotrack" />
     <link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/projets/hydrotrack" />
     <link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/projects/hydrotrack" />
     <link rel="alternate" hreflang="x-default" href="https://adelredjemi.vercel.app/fr/projets/hydrotrack" />
-    <link rel="canonical" href="https://adelredjemi.vercel.app/en/projects/hydrotrack" />
 
-    <meta property="og:type" content="article" />
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="HydroTrack — Smart Watering Platform — Adel Redjemi" />
-    <meta property="og:description" content="Smart IoT watering platform: ESP32, Node-RED and Supabase combined with a weather API." />
-    <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/hydrotrack/cover.png" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:title" content="HydroTrack — Smart Watering Platform" />
+    <meta property="og:description" content="ESP32 sensors, Node-RED flows, Supabase backend. Cross-references weather data and soil humidity to optimize watering." />
     <meta property="og:url" content="https://adelredjemi.vercel.app/en/projects/hydrotrack" />
+    <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/hydrotrack/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HydroTrack — Smart Watering Platform" />
+    <meta name="twitter:description" content="ESP32 sensors, Node-RED flows, Supabase backend. Cross-references weather data and soil humidity to optimize watering." />
+    <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/projects/hydrotrack/og.jpg" />
 
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
-    <link rel="icon" href="/favicon.ico?v=2" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+    <link rel="icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Onest:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/project.css" />
   </head>
   <body>
-    <a href="#main" class="skip-link">Skip to main content</a>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="header" data-header>
-      <div class="container header__inner">
-        <a href="/en/" class="header__logo">Adel <span class="text-accent">REDJEMI</span></a>
-        <nav class="header__nav" id="main-nav" data-nav aria-label="Main navigation">
-          <ul class="header__nav-list">
-            <li><a href="/en/" class="header__nav-link">Home</a></li>
-            <li><a href="/en/projects" class="header__nav-link">Projects</a></li>
-            <li><a href="/en/certifications" class="header__nav-link">Certifications</a></li>
-            <li><a href="/en/about" class="header__nav-link">About</a></li>
-            <li><a href="/en/contact" class="header__nav-link">Contact</a></li>
+      <div class="wrap header__in">
+        <a class="header__logo" href="/en/">Adel REDJEMI</a>
+        <nav class="nav" id="nav" data-nav aria-label="Main navigation">
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/projects" aria-current="true">Projects</a></li>
+            <li><a href="/en/certifications">Certifications</a></li>
+            <li><a href="/en/about">About</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+            <li class="nav__lang"><a href="/fr/projets/hydrotrack" hreflang="fr" lang="fr">Voir en français</a></li>
           </ul>
         </nav>
-        <div class="header__actions">
-          <a href="/fr/projets/hydrotrack" class="header__lang" data-lang-switch aria-label="Voir en français">FR</a>
-          <button class="header__theme" data-theme-toggle aria-pressed="false"></button>
-          <a href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" class="button button--outline button--small" target="_blank" rel="noopener">Resume</a>
-          <button class="header__burger" data-burger aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="header__tools">
+          <p class="lang"><a href="/fr/projets/hydrotrack" hreflang="fr" lang="fr" aria-label="FR, Voir en français" title="Voir en français">FR</a><span aria-hidden="true">EN</span></p>
+          <button class="tool" type="button" data-theme-toggle data-to-light="Switch to light mode" data-to-dark="Switch to dark mode" aria-label="Switch to light mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <a class="button button--small" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">Resume</a>
+          <button class="tool burger" type="button" data-burger data-open="Open menu" data-close="Close menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+          </button>
         </div>
       </div>
     </header>
 
-    <main id="main" class="main main--detail" data-project-detail>
-      <section class="container section">
-        <p>Loading project…</p>
-      </section>
+    <main id="main">
+
+      <article>
+        <header class="wrap project-head">
+          <a class="back" href="/en/projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>All projects</a>
+          <p class="project-kind">Embedded and IoT, academic project <span class="muted">2025</span></p>
+          <h1>HydroTrack</h1>
+          <p class="project-sub">Smart Watering Platform</p>
+        </header>
+
+        <div class="wrap project">
+          <img class="project-cover" src="/assets/img/projects/hydrotrack/card.webp" width="1200" height="675" alt="Preview of the project HydroTrack — Smart Watering Platform" fetchpriority="high" />
+
+          <aside class="facts" aria-label="At a glance">
+            <dl>
+              <div><dt>Duration</dt><dd>Several weeks</dd></div>
+              <div><dt>My role</dt><dd>IoT + Web Dev</dd></div>
+              <div><dt>Result</dt><dd>Working prototype</dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>ESP32</li><li>Node-RED</li><li>Supabase</li><li>PostgreSQL</li><li>API météo</li></ul></dd></div>
+            </dl>
+            <div class="facts__links"><a class="button" href="https://github.com/adelred78" target="_blank" rel="noopener">My GitHub</a></div>
+          </aside>
+
+          <div class="project-body">
+          <p class="project-lede">ESP32 sensors, Node-RED flows, Supabase backend. Cross-references weather data and soil humidity to optimize watering.</p>
+          <section aria-labelledby="context">
+            <h2 id="context">Context</h2>
+            <p>EPSI academic project focused on smart agriculture. The challenge: help farmers water at the right time: neither too much, nor too little. A sensor alone isn’t enough: you need to cross what it measures with upcoming weather.</p>
+          </section>
+          <section aria-labelledby="problem">
+            <h2 id="problem">Problem</h2>
+            <p>How do you combine real-time sensor data (soil humidity) with external forecasts (weather API), store it cleanly, and surface a clear decision to the user? All on cheap embedded hardware.</p>
+          </section>
+          <section aria-labelledby="solution">
+            <h2 id="solution">Solution</h2>
+            <p>Three-layer architecture: (1) ESP32 reads humidity and ships measurements, (2) Node-RED orchestrates, queries the weather API, cross-references with the measurement and writes to Supabase, (3) a web interface reads Supabase and shows status + watering recommendation.</p>
+            <h3 class="sr-only">How it works</h3>
+            <ol class="flow" style="--steps: 5">
+              <li><b>Sensor</b><span class="muted">ESP32, soil humidity</span></li>
+              <li><b>Processing</b><span class="muted">Node-RED</span></li>
+              <li><b>Weather</b><span class="muted">Forecast API</span></li>
+              <li><b>Storage</b><span class="muted">Supabase</span></li>
+              <li><b>Advice</b><span class="muted">Water or wait</span></li>
+            </ol>
+          </section>
+          <section aria-labelledby="work">
+            <h2 id="work">What I did</h2>
+            <ul class="done"><li>Programmed the ESP32 (humidity sensor + data shipping)</li><li>Designed Node-RED flows (business logic)</li><li>Integrated the weather API (forecast retrieval)</li><li>Modeled and populated the Supabase database</li><li>Built the web interface (data viewing + automatic notifications)</li></ul>
+          </section>
+          <section aria-labelledby="takeaways">
+            <h2 id="takeaways">What I learned</h2>
+            <dl class="lessons"><div><dt>Systems thinking</dt><dd>An IoT project is 5 bricks that have to hold together: sensor, transport, processing, storage, display.</dd></div><div><dt>Discovering Node-RED</dt><dd>A low-code tool that’s surprisingly powerful for prototyping IoT flows.</dd></div><div><dt>External APIs</dt><dd>Handling errors and rate limits from a third-party API isn’t trivial.</dd></div></dl>
+          </section>
+
+          </div>
+        </div>
+      </article>
+
+      <nav class="section" aria-label="Other projects">
+        <div class="wrap neighbours">
+          <a class="neighbour neighbour--prev" href="/en/projects/network-infra">
+            <img src="/assets/img/projects/network-infra/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Previous project</span><b>STOCKME</b><span class="muted">Network &amp; Security Infrastructure</span></span>
+          </a>
+          <a class="neighbour neighbour--next" href="/en/projects/smartbike">
+            <img src="/assets/img/projects/smartbike/card.webp" width="1200" height="675" alt="" loading="lazy" decoding="async" />
+            <span><span class="muted">Next project</span><b>SmartBike</b><span class="muted">Fullstack E-commerce</span></span>
+          </a>
+        </div>
+      </nav>
     </main>
+
     <footer class="footer">
-      <div class="container">
-        <div class="footer__main">
-          <div class="footer__brand">
-            <a href="/en/" class="footer__logo">Adel <span class="text-accent">REDJEMI</span></a>
-            <p class="footer__tagline">CS Student (B02) · EPITECH Paris · Cyber &amp; Full-Stack</p>
-            <p class="footer__status">
-              <span class="footer__status-dot" aria-hidden="true"></span>
-              <span>Seeking a 4–6 month internship · March 2027</span>
-            </p>
-            <div class="footer__socials">
-              <a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener" aria-label="LinkedIn" class="footer__social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
-              <a href="https://github.com/adelred78" target="_blank" rel="noopener" aria-label="GitHub" class="footer__social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-              <a href="mailto:redjemitechkraft@gmail.com" aria-label="Email" class="footer__social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
-            </div>
-          </div>
-
-          <div class="footer__col">
-            <h4 class="footer__heading">Navigation</h4>
-            <ul class="footer__links">
-              <li><a href="/en/">Home</a></li>
-              <li><a href="/en/projects">Projects</a></li>
-              <li><a href="/en/certifications">Certifications</a></li>
-              <li><a href="/en/about">About</a></li>
-              <li><a href="/en/contact">Contact</a></li>
-            </ul>
-          </div>
-
-          <div class="footer__col">
-            <h4 class="footer__heading">Contact</h4>
-            <ul class="footer__links">
-              <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
-              <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
-              <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
-              <li><span class="footer__muted">Paris &amp; Île-de-France</span></li>
-            </ul>
-          </div>
+      <div class="wrap footer__main">
+        <div>
+          <a class="footer__logo" href="/en/">Adel REDJEMI</a>
+          <p class="muted">CS Student (B02) · EPITECH Paris · Cyber &amp; Full-Stack</p>
+          <p>Seeking a 4–6 month internship · March 2027</p>
         </div>
-
-        <div class="footer__bottom">
-          <p class="footer__copyright">© 2026 Adel Redjemi. All rights reserved.</p>
-          <p class="footer__version">v2.0</p>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navigation</h2>
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/projects">Projects</a></li>
+            <li><a href="/en/certifications">Certifications</a></li>
+            <li><a href="/en/about">About</a></li>
+            <li><a href="/en/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
+            <li><span class="muted">Paris &amp; Île-de-France</span></li>
+          </ul>
         </div>
+      </div>
+      <div class="wrap footer__end">
+        <p>© 2026 Adel Redjemi. All rights reserved.</p>
+        <p>v3.0</p>
       </div>
     </footer>
 
-    <script type="module" src="/js/main.js"></script>
+
+    <script type="module" src="/js/site.js"></script>
   </body>
 </html>

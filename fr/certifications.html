@@ -1,127 +1,198 @@
 <!doctype html>
-<html lang="fr">
+<!-- Page générée par scripts/build.mjs : modifier src/ ou data/, puis relancer « node scripts/build.mjs ». -->
+<html lang="fr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Certifications — Adel Redjemi</title>
-    <meta name="description" content="Certifications obtenues et en préparation par Adel Redjemi : management, cloud/DevOps, réseaux, IA." />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Certifications obtenues et en préparation par Adel Redjemi : Java, gestion de projets Agile, CS50, réseaux et cybersécurité." />
+    <meta name="theme-color" content="#000000" />
 
-    <!-- Thème appliqué avant le 1er paint pour éviter le flash (FOUC). Logique alignée sur theme.js -->
+    <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
     <script>
-      (function () {
+      (function (d) {
+        d.classList.add('js');
         try {
-          var t = localStorage.getItem('theme');
-          if (t !== 'light' && t !== 'dark')
-            t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', t);
+          if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light';
         } catch (e) {}
-      })();
+      })(document.documentElement);
     </script>
 
     <link rel="canonical" href="https://adelredjemi.vercel.app/fr/certifications" />
     <link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/certifications" />
     <link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/certifications" />
+    <link rel="alternate" hreflang="x-default" href="https://adelredjemi.vercel.app/fr/certifications" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:title" content="Certifications — Adel Redjemi" />
-    <meta property="og:description" content="Certifications obtenues et objectifs à venir." />
+    <meta property="og:description" content="Certifications obtenues et en préparation par Adel Redjemi : Java, gestion de projets Agile, CS50, réseaux et cybersécurité." />
     <meta property="og:url" content="https://adelredjemi.vercel.app/fr/certifications" />
     <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/og/og-home.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Certifications — Adel Redjemi" />
+    <meta name="twitter:description" content="Certifications obtenues et en préparation par Adel Redjemi : Java, gestion de projets Agile, CS50, réseaux et cybersécurité." />
+    <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/og/og-home.jpg" />
 
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
-    <link rel="icon" href="/favicon.ico?v=2" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+    <link rel="icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Onest:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/awards.css" />
+    <link rel="stylesheet" href="/css/diploma.css" />
+    <link rel="stylesheet" href="/css/certs.css" />
   </head>
   <body>
-    <a href="#main" class="skip-link">Aller au contenu principal</a>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
 
     <header class="header" data-header>
-      <div class="container header__inner">
-        <a href="/fr/" class="header__logo">Adel <span class="text-accent">REDJEMI</span></a>
-        <nav class="header__nav" id="main-nav" data-nav aria-label="Navigation principale">
-          <ul class="header__nav-list">
-            <li><a href="/fr/" class="header__nav-link">Accueil</a></li>
-            <li><a href="/fr/projets" class="header__nav-link">Projets</a></li>
-            <li><a href="/fr/certifications" class="header__nav-link">Certifications</a></li>
-            <li><a href="/fr/a-propos" class="header__nav-link">À propos</a></li>
-            <li><a href="/fr/contact" class="header__nav-link">Contact</a></li>
+      <div class="wrap header__in">
+        <a class="header__logo" href="/fr/">Adel REDJEMI</a>
+        <nav class="nav" id="nav" data-nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="/fr/">Accueil</a></li>
+            <li><a href="/fr/projets">Projets</a></li>
+            <li><a href="/fr/certifications" aria-current="page">Certifications</a></li>
+            <li><a href="/fr/a-propos">À propos</a></li>
+            <li><a href="/fr/contact">Contact</a></li>
+            <li class="nav__lang"><a href="/en/certifications" hreflang="en" lang="en">View in English</a></li>
           </ul>
         </nav>
-        <div class="header__actions">
-          <a href="/en/certifications" class="header__lang" data-lang-switch aria-label="View in English">EN</a>
-          <button class="header__theme" data-theme-toggle aria-pressed="false"></button>
-          <a href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" class="button button--outline button--small" target="_blank" rel="noopener">CV</a>
-          <button class="header__burger" data-burger aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="header__tools">
+          <p class="lang"><span aria-hidden="true">FR</span><a href="/en/certifications" hreflang="en" lang="en" aria-label="EN, View in English" title="View in English">EN</a></p>
+          <button class="tool" type="button" data-theme-toggle data-to-light="Passer en mode clair" data-to-dark="Passer en mode sombre" aria-label="Passer en mode clair">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <a class="button button--small" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">CV</a>
+          <button class="tool burger" type="button" data-burger data-open="Ouvrir le menu" data-close="Fermer le menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+          </button>
         </div>
       </div>
     </header>
 
-    <main id="main" class="main main--padded">
-      <header class="container page-header">
-        <h1>Certifications</h1>
-        <p>Validations officielles et objectifs en préparation.</p>
-      </header>
+    <main id="main">
 
-      <section class="container section">
-        <div class="cert-grid" data-certs-grid></div>
+      <section class="wrap certs-head">
+        <div>
+          <h1 class="page-title">Certifi&shy;cations</h1>
+          <p>Validations officielles et objectifs en préparation.</p>
+        </div>
+        <div class="rack" aria-hidden="true"><div style="--i: 0"><div class="metal"></div><svg class="ticks" viewBox="0 0 1000 1000"><path class="ticks__bold" d="M500.0 38.0L500.0 14.0M580.2 45.0L584.4 21.4M658.0 65.9L666.2 43.3M731.0 99.9L743.0 79.1M797.0 146.1L812.4 127.7M853.9 203.0L872.3 187.6M900.1 269.0L920.9 257.0M934.1 342.0L956.7 333.8M955.0 419.8L978.6 415.6M962.0 500.0L986.0 500.0M955.0 580.2L978.6 584.4M934.1 658.0L956.7 666.2M900.1 731.0L920.9 743.0M853.9 797.0L872.3 812.4M797.0 853.9L812.4 872.3M731.0 900.1L743.0 920.9M658.0 934.1L666.2 956.7M580.2 955.0L584.4 978.6M500.0 962.0L500.0 986.0M419.8 955.0L415.6 978.6M342.0 934.1L333.8 956.7M269.0 900.1L257.0 920.9M203.0 853.9L187.6 872.3M146.1 797.0L127.7 812.4M99.9 731.0L79.1 743.0M65.9 658.0L43.3 666.2M45.0 580.2L21.4 584.4M38.0 500.0L14.0 500.0M45.0 419.8L21.4 415.6M65.9 342.0L43.3 333.8M99.9 269.0L79.1 257.0M146.1 203.0L127.7 187.6M203.0 146.1L187.6 127.7M269.0 99.9L257.0 79.1M342.0 65.9L333.8 43.3M419.8 45.0L415.6 21.4"/></svg><div class="disc" style="--turn: 0deg"></div></div><div style="--i: 1"><div class="metal"></div><svg class="ticks" viewBox="0 0 1000 1000"><path class="ticks__bold" d="M500.0 38.0L500.0 14.0M580.2 45.0L584.4 21.4M658.0 65.9L666.2 43.3M731.0 99.9L743.0 79.1M797.0 146.1L812.4 127.7M853.9 203.0L872.3 187.6M900.1 269.0L920.9 257.0M934.1 342.0L956.7 333.8M955.0 419.8L978.6 415.6M962.0 500.0L986.0 500.0M955.0 580.2L978.6 584.4M934.1 658.0L956.7 666.2M900.1 731.0L920.9 743.0M853.9 797.0L872.3 812.4M797.0 853.9L812.4 872.3M731.0 900.1L743.0 920.9M658.0 934.1L666.2 956.7M580.2 955.0L584.4 978.6M500.0 962.0L500.0 986.0M419.8 955.0L415.6 978.6M342.0 934.1L333.8 956.7M269.0 900.1L257.0 920.9M203.0 853.9L187.6 872.3M146.1 797.0L127.7 812.4M99.9 731.0L79.1 743.0M65.9 658.0L43.3 666.2M45.0 580.2L21.4 584.4M38.0 500.0L14.0 500.0M45.0 419.8L21.4 415.6M65.9 342.0L43.3 333.8M99.9 269.0L79.1 257.0M146.1 203.0L127.7 187.6M203.0 146.1L187.6 127.7M269.0 99.9L257.0 79.1M342.0 65.9L333.8 43.3M419.8 45.0L415.6 21.4"/></svg><div class="disc" style="--turn: 40deg"></div></div><div style="--i: 2"><div class="metal"></div><svg class="ticks" viewBox="0 0 1000 1000"><path class="ticks__bold" d="M500.0 38.0L500.0 14.0M580.2 45.0L584.4 21.4M658.0 65.9L666.2 43.3M731.0 99.9L743.0 79.1M797.0 146.1L812.4 127.7M853.9 203.0L872.3 187.6M900.1 269.0L920.9 257.0M934.1 342.0L956.7 333.8M955.0 419.8L978.6 415.6M962.0 500.0L986.0 500.0M955.0 580.2L978.6 584.4M934.1 658.0L956.7 666.2M900.1 731.0L920.9 743.0M853.9 797.0L872.3 812.4M797.0 853.9L812.4 872.3M731.0 900.1L743.0 920.9M658.0 934.1L666.2 956.7M580.2 955.0L584.4 978.6M500.0 962.0L500.0 986.0M419.8 955.0L415.6 978.6M342.0 934.1L333.8 956.7M269.0 900.1L257.0 920.9M203.0 853.9L187.6 872.3M146.1 797.0L127.7 812.4M99.9 731.0L79.1 743.0M65.9 658.0L43.3 666.2M45.0 580.2L21.4 584.4M38.0 500.0L14.0 500.0M45.0 419.8L21.4 415.6M65.9 342.0L43.3 333.8M99.9 269.0L79.1 257.0M146.1 203.0L127.7 187.6M203.0 146.1L187.6 127.7M269.0 99.9L257.0 79.1M342.0 65.9L333.8 43.3M419.8 45.0L415.6 21.4"/></svg><div class="disc" style="--turn: 90deg"></div></div><div style="--i: 3"><div class="metal"></div><svg class="ticks" viewBox="0 0 1000 1000"><path class="ticks__bold" d="M500.0 38.0L500.0 14.0M580.2 45.0L584.4 21.4M658.0 65.9L666.2 43.3M731.0 99.9L743.0 79.1M797.0 146.1L812.4 127.7M853.9 203.0L872.3 187.6M900.1 269.0L920.9 257.0M934.1 342.0L956.7 333.8M955.0 419.8L978.6 415.6M962.0 500.0L986.0 500.0M955.0 580.2L978.6 584.4M934.1 658.0L956.7 666.2M900.1 731.0L920.9 743.0M853.9 797.0L872.3 812.4M797.0 853.9L812.4 872.3M731.0 900.1L743.0 920.9M658.0 934.1L666.2 956.7M580.2 955.0L584.4 978.6M500.0 962.0L500.0 986.0M419.8 955.0L415.6 978.6M342.0 934.1L333.8 956.7M269.0 900.1L257.0 920.9M203.0 853.9L187.6 872.3M146.1 797.0L127.7 812.4M99.9 731.0L79.1 743.0M65.9 658.0L43.3 666.2M45.0 580.2L21.4 584.4M38.0 500.0L14.0 500.0M45.0 419.8L21.4 415.6M65.9 342.0L43.3 333.8M99.9 269.0L79.1 257.0M146.1 203.0L127.7 187.6M203.0 146.1L187.6 127.7M269.0 99.9L257.0 79.1M342.0 65.9L333.8 43.3M419.8 45.0L415.6 21.4"/></svg><div class="disc" style="--turn: 150deg"></div></div></div>
+      </section>
+
+      <section class="wrap certs-list" aria-label="Certifications obtenues et en préparation">
+        <div class="diplomas">
+          <article class="diploma diploma--java">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="diploma__icon"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 2.500c-1 1.200 1 2.300 0 3.500M12.500 2.500c-1 1.200 1 2.300 0 3.500"/></svg>
+            <p class="diploma__state"><b>Obtenue</b> 2026</p>
+            <h2 class="diploma__title">L’essentiel de Java</h2>
+            <p class="diploma__issuer">LinkedIn Learning</p>
+            <p class="diploma__text">Maîtrise de la syntaxe Java, structures de données, POO, gestion des exceptions et manipulation d’E/S.</p>
+            <a class="button button--small" href="https://www.linkedin.com/learning/certificates/3b8f8a24c6e1f07b1885e4f8ad2986188b430b948691c6b4bb643da1b921b356" target="_blank" rel="noopener">Vérifier la certification<span class="sr-only"> L’essentiel de Java</span></a>
+          </article>
+          <article class="diploma diploma--agile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="diploma__icon"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M5.500 8h1M5.500 11h1M11.500 8h1M17.500 8h1M17.500 11h1M17.500 14h1"/></svg>
+            <p class="diploma__state"><b>Obtenue</b> 2026</p>
+            <h2 class="diploma__title">Gestion de Projets Agile</h2>
+            <p class="diploma__issuer">LinkedIn Learning</p>
+            <p class="diploma__text">Méthodologies Agile (Scrum, Kanban), gestion d’équipe et conduite de projet.</p>
+            <a class="button button--small" href="https://www.linkedin.com/learning/certificates/90f2cb4c16745b41d55476f54112d8c854a80d4cb1dd6bf47904e8157f0b0b6e?u=43271628" target="_blank" rel="noopener">Vérifier la certification<span class="sr-only"> Gestion de Projets Agile</span></a>
+          </article>
+          <article class="diploma">
+            <p class="diploma__state"><b>En cours</b></p>
+            <h2 class="diploma__title">CS50’s Introduction to Computer Science</h2>
+            <p class="diploma__issuer">HarvardX (Harvard University · edX)</p>
+            <p class="diploma__text">Le cours d’introduction à l’informatique de Harvard&nbsp;: algorithmique, mémoire et structures de données en C, puis Python, SQL, développement web et une introduction à la cybersécurité.</p>
+          </article>
+          <article class="diploma">
+            <p class="diploma__state"><b>En cours / Prévu</b></p>
+            <h2 class="diploma__title">Cisco Networking &amp; Cybersecurity Essentials</h2>
+            <p class="diploma__issuer">Cisco Networking Academy</p>
+            <p class="diploma__text">Renforcement des bases théoriques et pratiques en réseaux TCP/IP, routage, commutation et principes de sécurité des réseaux.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="distinctions" aria-labelledby="awards-title">
+        <div class="wrap">
+          <h2 class="title" id="awards-title">Distinctions</h2>
+          <div class="awards">
+            <article class="award">
+              <div class="award__body">
+                <h3>Workshop Rube Goldberg<span>1ère place</span></h3>
+                <p class="muted">Workshop EPSI 2025. Machine à réaction en chaîne réalisée en équipe de 5. 1ère place locale après présentation devant jury académique, puis participation au niveau national.</p>
+                <a class="button" href="/assets/certificates/rube-goldberg.jpg" data-cert data-alt="Certificat 1ère place — Workshop Rube Goldberg" data-name="Workshop Rube Goldberg">Voir le certificat<span class="sr-only"> Workshop Rube Goldberg</span></a>
+              </div>
+              <div class="medal" aria-hidden="true"><div class="metal"></div><svg class="ticks" viewBox="0 0 1000 1000"><path class="ticks__bold" d="M500.0 38.0L500.0 14.0M580.2 45.0L584.4 21.4M658.0 65.9L666.2 43.3M731.0 99.9L743.0 79.1M797.0 146.1L812.4 127.7M853.9 203.0L872.3 187.6M900.1 269.0L920.9 257.0M934.1 342.0L956.7 333.8M955.0 419.8L978.6 415.6M962.0 500.0L986.0 500.0M955.0 580.2L978.6 584.4M934.1 658.0L956.7 666.2M900.1 731.0L920.9 743.0M853.9 797.0L872.3 812.4M797.0 853.9L812.4 872.3M731.0 900.1L743.0 920.9M658.0 934.1L666.2 956.7M580.2 955.0L584.4 978.6M500.0 962.0L500.0 986.0M419.8 955.0L415.6 978.6M342.0 934.1L333.8 956.7M269.0 900.1L257.0 920.9M203.0 853.9L187.6 872.3M146.1 797.0L127.7 812.4M99.9 731.0L79.1 743.0M65.9 658.0L43.3 666.2M45.0 580.2L21.4 584.4M38.0 500.0L14.0 500.0M45.0 419.8L21.4 415.6M65.9 342.0L43.3 333.8M99.9 269.0L79.1 257.0M146.1 203.0L127.7 187.6M203.0 146.1L187.6 127.7M269.0 99.9L257.0 79.1M342.0 65.9L333.8 43.3M419.8 45.0L415.6 21.4"/></svg><div class="disc"></div><span>1</span></div>
+            </article>
+            <article class="award">
+              <div class="award__body">
+                <h3>Best Data Cleaner<span>1ère place</span></h3>
+                <p class="muted">Atelier nettoyage de données et optimisation des performances. Restauration de la fluidité sur poste de travail.</p>
+                <a class="button" href="/assets/certificates/data-cleaner.jpg" data-cert data-alt="Certificat 1ère place — Best Data Cleaner" data-name="Best Data Cleaner">Voir le certificat<span class="sr-only"> Best Data Cleaner</span></a>
+              </div>
+              <div class="medal" aria-hidden="true"><div class="metal"></div><svg class="ticks" viewBox="0 0 1000 1000"><path class="ticks__bold" d="M500.0 38.0L500.0 14.0M580.2 45.0L584.4 21.4M658.0 65.9L666.2 43.3M731.0 99.9L743.0 79.1M797.0 146.1L812.4 127.7M853.9 203.0L872.3 187.6M900.1 269.0L920.9 257.0M934.1 342.0L956.7 333.8M955.0 419.8L978.6 415.6M962.0 500.0L986.0 500.0M955.0 580.2L978.6 584.4M934.1 658.0L956.7 666.2M900.1 731.0L920.9 743.0M853.9 797.0L872.3 812.4M797.0 853.9L812.4 872.3M731.0 900.1L743.0 920.9M658.0 934.1L666.2 956.7M580.2 955.0L584.4 978.6M500.0 962.0L500.0 986.0M419.8 955.0L415.6 978.6M342.0 934.1L333.8 956.7M269.0 900.1L257.0 920.9M203.0 853.9L187.6 872.3M146.1 797.0L127.7 812.4M99.9 731.0L79.1 743.0M65.9 658.0L43.3 666.2M45.0 580.2L21.4 584.4M38.0 500.0L14.0 500.0M45.0 419.8L21.4 415.6M65.9 342.0L43.3 333.8M99.9 269.0L79.1 257.0M146.1 203.0L127.7 187.6M203.0 146.1L187.6 127.7M269.0 99.9L257.0 79.1M342.0 65.9L333.8 43.3M419.8 45.0L415.6 21.4"/></svg><div class="disc"></div><span>1</span></div>
+            </article>
+          </div>
+        </div>
       </section>
     </main>
+
     <footer class="footer">
-      <div class="container">
-        <div class="footer__main">
-          <div class="footer__brand">
-            <a href="/fr/" class="footer__logo">Adel <span class="text-accent">REDJEMI</span></a>
-            <p class="footer__tagline">Étudiant Bachelor 02 · EPITECH Paris · Cyber &amp; Full-Stack</p>
-            <p class="footer__status">
-              <span class="footer__status-dot" aria-hidden="true"></span>
-              <span>Recherche un stage de 4 à 6 mois · mars 2027</span>
-            </p>
-            <div class="footer__socials">
-              <a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener" aria-label="LinkedIn" class="footer__social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
-              <a href="https://github.com/adelred78" target="_blank" rel="noopener" aria-label="GitHub" class="footer__social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-              <a href="mailto:redjemitechkraft@gmail.com" aria-label="Email" class="footer__social"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
-            </div>
-          </div>
-
-          <div class="footer__col">
-            <h4 class="footer__heading">Navigation</h4>
-            <ul class="footer__links">
-              <li><a href="/fr/">Accueil</a></li>
-              <li><a href="/fr/projets">Projets</a></li>
-              <li><a href="/fr/certifications">Certifications</a></li>
-              <li><a href="/fr/a-propos">À propos</a></li>
-              <li><a href="/fr/contact">Contact</a></li>
-            </ul>
-          </div>
-
-          <div class="footer__col">
-            <h4 class="footer__heading">Contact</h4>
-            <ul class="footer__links">
-              <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
-              <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
-              <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
-              <li><span class="footer__muted">Paris &amp; Île-de-France</span></li>
-            </ul>
-          </div>
+      <div class="wrap footer__main">
+        <div>
+          <a class="footer__logo" href="/fr/">Adel REDJEMI</a>
+          <p class="muted">Étudiant Bachelor 02 · EPITECH Paris · Cyber &amp; Full-Stack</p>
+          <p>Recherche un stage de 4 à 6 mois · mars 2027</p>
         </div>
-
-        <div class="footer__bottom">
-          <p class="footer__copyright">© 2026 Adel Redjemi. Tous droits réservés.</p>
-          <p class="footer__version">v2.0</p>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navigation</h2>
+          <ul>
+            <li><a href="/fr/">Accueil</a></li>
+            <li><a href="/fr/projets">Projets</a></li>
+            <li><a href="/fr/certifications">Certifications</a></li>
+            <li><a href="/fr/a-propos">À propos</a></li>
+            <li><a href="/fr/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:redjemitechkraft@gmail.com">redjemitechkraft@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/m-redjemi/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/adelred78" target="_blank" rel="noopener">GitHub</a></li>
+            <li><span class="muted">Paris &amp; Île-de-France</span></li>
+          </ul>
         </div>
+      </div>
+      <div class="wrap footer__end">
+        <p>© 2026 Adel Redjemi. Tous droits réservés.</p>
+        <p>v3.0</p>
       </div>
     </footer>
 
-    <script type="module" src="/js/main.js"></script>
+    <dialog class="modal certificate" data-certificate>
+      <div class="certificate__in">
+        <div class="certificate__flash" aria-hidden="true"></div>
+        <div class="certificate__frame">
+          <img data-cert-img alt="" width="1600" height="1085" />
+          <div class="certificate__sheen" aria-hidden="true"></div>
+          <div aria-hidden="true"><div class="door door--left"><div class="door__wheel"><div class="door__turn"><div class="metal"></div><svg class="ticks" viewBox="0 0 1000 1000"><path class="ticks__fine" d="M516.3 32.3L516.8 18.3M532.6 33.1L533.6 19.2M548.9 34.6L550.4 20.6M565.1 36.6L567.1 22.7M597.3 42.2L600.2 28.5M613.2 45.9L616.6 32.3M629.0 50.1L632.9 36.7M644.6 54.9L648.9 41.6M675.3 66.1L680.6 53.1M690.4 72.5L696.0 59.7M705.2 79.4L711.3 66.8M719.7 86.8L726.3 74.4M748.0 103.1L755.4 91.2M761.7 112.0L769.5 100.4M775.1 121.4L783.3 110.1M788.1 131.2L796.7 120.2M813.2 152.2L822.5 141.8M825.1 163.3L834.8 153.3M836.7 174.9L846.7 165.2M847.8 186.8L858.2 177.5M868.8 211.9L879.8 203.3M878.6 224.9L889.9 216.7M888.0 238.3L899.6 230.5M896.9 252.0L908.8 244.6M913.2 280.3L925.6 273.7M920.6 294.8L933.2 288.7M927.5 309.6L940.3 304.0M933.9 324.7L946.9 319.4M945.1 355.4L958.4 351.1M949.9 371.0L963.3 367.1M954.1 386.8L967.7 383.4M957.8 402.7L971.5 399.8M963.4 434.9L977.3 432.9M965.4 451.1L979.4 449.6M966.9 467.4L980.8 466.4M967.7 483.7L981.7 483.2M967.7 516.3L981.7 516.8M966.9 532.6L980.8 533.6M965.4 548.9L979.4 550.4M963.4 565.1L977.3 567.1M957.8 597.3L971.5 600.2M954.1 613.2L967.7 616.6M949.9 629.0L963.3 632.9M945.1 644.6L958.4 648.9M933.9 675.3L946.9 680.6M927.5 690.4L940.3 696.0M920.6 705.2L933.2 711.3M913.2 719.7L925.6 726.3M896.9 748.0L908.8 755.4M888.0 761.7L899.6 769.5M878.6 775.1L889.9 783.3M868.8 788.1L879.8 796.7M847.8 813.2L858.2 822.5M836.7 825.1L846.7 834.8M825.1 836.7L834.8 846.7M813.2 847.8L822.5 858.2M788.1 868.8L796.7 879.8M775.1 878.6L783.3 889.9M761.7 888.0L769.5 899.6M748.0 896.9L755.4 908.8M719.7 913.2L726.3 925.6M705.2 920.6L711.3 933.2M690.4 927.5L696.0 940.3M675.3 933.9L680.6 946.9M644.6 945.1L648.9 958.4M629.0 949.9L632.9 963.3M613.2 954.1L616.6 967.7M597.3 957.8L600.2 971.5M565.1 963.4L567.1 977.3M548.9 965.4L550.4 979.4M532.6 966.9L533.6 980.8M516.3 967.7L516.8 981.7M483.7 967.7L483.2 981.7M467.4 966.9L466.4 980.8M451.1 965.4L449.6 979.4M434.9 963.4L432.9 977.3M402.7 957.8L399.8 971.5M386.8 954.1L383.4 967.7M371.0 949.9L367.1 963.3M355.4 945.1L351.1 958.4M324.7 933.9L319.4 946.9M309.6 927.5L304.0 940.3M294.8 920.6L288.7 933.2M280.3 913.2L273.7 925.6M252.0 896.9L244.6 908.8M238.3 888.0L230.5 899.6M224.9 878.6L216.7 889.9M211.9 868.8L203.3 879.8M186.8 847.8L177.5 858.2M174.9 836.7L165.2 846.7M163.3 825.1L153.3 834.8M152.2 813.2L141.8 822.5M131.2 788.1L120.2 796.7M121.4 775.1L110.1 783.3M112.0 761.7L100.4 769.5M103.1 748.0L91.2 755.4M86.8 719.7L74.4 726.3M79.4 705.2L66.8 711.3M72.5 690.4L59.7 696.0M66.1 675.3L53.1 680.6M54.9 644.6L41.6 648.9M50.1 629.0L36.7 632.9M45.9 613.2L32.3 616.6M42.2 597.3L28.5 600.2M36.6 565.1L22.7 567.1M34.6 548.9L20.6 550.4M33.1 532.6L19.2 533.6M32.3 516.3L18.3 516.8M32.3 483.7L18.3 483.2M33.1 467.4L19.2 466.4M34.6 451.1L20.6 449.6M36.6 434.9L22.7 432.9M42.2 402.7L28.5 399.8M45.9 386.8L32.3 383.4M50.1 371.0L36.7 367.1M54.9 355.4L41.6 351.1M66.1 324.7L53.1 319.4M72.5 309.6L59.7 304.0M79.4 294.8L66.8 288.7M86.8 280.3L74.4 273.7M103.1 252.0L91.2 244.6M112.0 238.3L100.4 230.5M121.4 224.9L110.1 216.7M131.2 211.9L120.2 203.3M152.2 186.8L141.8 177.5M163.3 174.9L153.3 165.2M174.9 163.3L165.2 153.3M186.8 152.2L177.5 141.8M211.9 131.2L203.3 120.2M224.9 121.4L216.7 110.1M238.3 112.0L230.5 100.4M252.0 103.1L244.6 91.2M280.3 86.8L273.7 74.4M294.8 79.4L288.7 66.8M309.6 72.5L304.0 59.7M324.7 66.1L319.4 53.1M355.4 54.9L351.1 41.6M371.0 50.1L367.1 36.7M386.8 45.9L383.4 32.3M402.7 42.2L399.8 28.5M434.9 36.6L432.9 22.7M451.1 34.6L449.6 20.6M467.4 33.1L466.4 19.2M483.7 32.3L483.2 18.3"/><path class="ticks__bold" d="M500.0 38.0L500.0 14.0M580.2 45.0L584.4 21.4M658.0 65.9L666.2 43.3M731.0 99.9L743.0 79.1M797.0 146.1L812.4 127.7M853.9 203.0L872.3 187.6M900.1 269.0L920.9 257.0M934.1 342.0L956.7 333.8M955.0 419.8L978.6 415.6M962.0 500.0L986.0 500.0M955.0 580.2L978.6 584.4M934.1 658.0L956.7 666.2M900.1 731.0L920.9 743.0M853.9 797.0L872.3 812.4M797.0 853.9L812.4 872.3M731.0 900.1L743.0 920.9M658.0 934.1L666.2 956.7M580.2 955.0L584.4 978.6M500.0 962.0L500.0 986.0M419.8 955.0L415.6 978.6M342.0 934.1L333.8 956.7M269.0 900.1L257.0 920.9M203.0 853.9L187.6 872.3M146.1 797.0L127.7 812.4M99.9 731.0L79.1 743.0M65.9 658.0L43.3 666.2M45.0 580.2L21.4 584.4M38.0 500.0L14.0 500.0M45.0 419.8L21.4 415.6M65.9 342.0L43.3 333.8M99.9 269.0L79.1 257.0M146.1 203.0L127.7 187.6M203.0 146.1L187.6 127.7M269.0 99.9L257.0 79.1M342.0 65.9L333.8 43.3M419.8 45.0L415.6 21.4"/></svg><div class="disc" style="inset: 9%; --turn: 20deg"></div><div class="disc" style="inset: 22%; --turn: 90deg"></div><div class="door__eye"></div><div class="door__bar"></div></div></div></div><div class="door door--right"><div class="door__wheel"><div class="door__turn"><div class="metal"></div><svg class="ticks" viewBox="0 0 1000 1000"><path class="ticks__fine" d="M516.3 32.3L516.8 18.3M532.6 33.1L533.6 19.2M548.9 34.6L550.4 20.6M565.1 36.6L567.1 22.7M597.3 42.2L600.2 28.5M613.2 45.9L616.6 32.3M629.0 50.1L632.9 36.7M644.6 54.9L648.9 41.6M675.3 66.1L680.6 53.1M690.4 72.5L696.0 59.7M705.2 79.4L711.3 66.8M719.7 86.8L726.3 74.4M748.0 103.1L755.4 91.2M761.7 112.0L769.5 100.4M775.1 121.4L783.3 110.1M788.1 131.2L796.7 120.2M813.2 152.2L822.5 141.8M825.1 163.3L834.8 153.3M836.7 174.9L846.7 165.2M847.8 186.8L858.2 177.5M868.8 211.9L879.8 203.3M878.6 224.9L889.9 216.7M888.0 238.3L899.6 230.5M896.9 252.0L908.8 244.6M913.2 280.3L925.6 273.7M920.6 294.8L933.2 288.7M927.5 309.6L940.3 304.0M933.9 324.7L946.9 319.4M945.1 355.4L958.4 351.1M949.9 371.0L963.3 367.1M954.1 386.8L967.7 383.4M957.8 402.7L971.5 399.8M963.4 434.9L977.3 432.9M965.4 451.1L979.4 449.6M966.9 467.4L980.8 466.4M967.7 483.7L981.7 483.2M967.7 516.3L981.7 516.8M966.9 532.6L980.8 533.6M965.4 548.9L979.4 550.4M963.4 565.1L977.3 567.1M957.8 597.3L971.5 600.2M954.1 613.2L967.7 616.6M949.9 629.0L963.3 632.9M945.1 644.6L958.4 648.9M933.9 675.3L946.9 680.6M927.5 690.4L940.3 696.0M920.6 705.2L933.2 711.3M913.2 719.7L925.6 726.3M896.9 748.0L908.8 755.4M888.0 761.7L899.6 769.5M878.6 775.1L889.9 783.3M868.8 788.1L879.8 796.7M847.8 813.2L858.2 822.5M836.7 825.1L846.7 834.8M825.1 836.7L834.8 846.7M813.2 847.8L822.5 858.2M788.1 868.8L796.7 879.8M775.1 878.6L783.3 889.9M761.7 888.0L769.5 899.6M748.0 896.9L755.4 908.8M719.7 913.2L726.3 925.6M705.2 920.6L711.3 933.2M690.4 927.5L696.0 940.3M675.3 933.9L680.6 946.9M644.6 945.1L648.9 958.4M629.0 949.9L632.9 963.3M613.2 954.1L616.6 967.7M597.3 957.8L600.2 971.5M565.1 963.4L567.1 977.3M548.9 965.4L550.4 979.4M532.6 966.9L533.6 980.8M516.3 967.7L516.8 981.7M483.7 967.7L483.2 981.7M467.4 966.9L466.4 980.8M451.1 965.4L449.6 979.4M434.9 963.4L432.9 977.3M402.7 957.8L399.8 971.5M386.8 954.1L383.4 967.7M371.0 949.9L367.1 963.3M355.4 945.1L351.1 958.4M324.7 933.9L319.4 946.9M309.6 927.5L304.0 940.3M294.8 920.6L288.7 933.2M280.3 913.2L273.7 925.6M252.0 896.9L244.6 908.8M238.3 888.0L230.5 899.6M224.9 878.6L216.7 889.9M211.9 868.8L203.3 879.8M186.8 847.8L177.5 858.2M174.9 836.7L165.2 846.7M163.3 825.1L153.3 834.8M152.2 813.2L141.8 822.5M131.2 788.1L120.2 796.7M121.4 775.1L110.1 783.3M112.0 761.7L100.4 769.5M103.1 748.0L91.2 755.4M86.8 719.7L74.4 726.3M79.4 705.2L66.8 711.3M72.5 690.4L59.7 696.0M66.1 675.3L53.1 680.6M54.9 644.6L41.6 648.9M50.1 629.0L36.7 632.9M45.9 613.2L32.3 616.6M42.2 597.3L28.5 600.2M36.6 565.1L22.7 567.1M34.6 548.9L20.6 550.4M33.1 532.6L19.2 533.6M32.3 516.3L18.3 516.8M32.3 483.7L18.3 483.2M33.1 467.4L19.2 466.4M34.6 451.1L20.6 449.6M36.6 434.9L22.7 432.9M42.2 402.7L28.5 399.8M45.9 386.8L32.3 383.4M50.1 371.0L36.7 367.1M54.9 355.4L41.6 351.1M66.1 324.7L53.1 319.4M72.5 309.6L59.7 304.0M79.4 294.8L66.8 288.7M86.8 280.3L74.4 273.7M103.1 252.0L91.2 244.6M112.0 238.3L100.4 230.5M121.4 224.9L110.1 216.7M131.2 211.9L120.2 203.3M152.2 186.8L141.8 177.5M163.3 174.9L153.3 165.2M174.9 163.3L165.2 153.3M186.8 152.2L177.5 141.8M211.9 131.2L203.3 120.2M224.9 121.4L216.7 110.1M238.3 112.0L230.5 100.4M252.0 103.1L244.6 91.2M280.3 86.8L273.7 74.4M294.8 79.4L288.7 66.8M309.6 72.5L304.0 59.7M324.7 66.1L319.4 53.1M355.4 54.9L351.1 41.6M371.0 50.1L367.1 36.7M386.8 45.9L383.4 32.3M402.7 42.2L399.8 28.5M434.9 36.6L432.9 22.7M451.1 34.6L449.6 20.6M467.4 33.1L466.4 19.2M483.7 32.3L483.2 18.3"/><path class="ticks__bold" d="M500.0 38.0L500.0 14.0M580.2 45.0L584.4 21.4M658.0 65.9L666.2 43.3M731.0 99.9L743.0 79.1M797.0 146.1L812.4 127.7M853.9 203.0L872.3 187.6M900.1 269.0L920.9 257.0M934.1 342.0L956.7 333.8M955.0 419.8L978.6 415.6M962.0 500.0L986.0 500.0M955.0 580.2L978.6 584.4M934.1 658.0L956.7 666.2M900.1 731.0L920.9 743.0M853.9 797.0L872.3 812.4M797.0 853.9L812.4 872.3M731.0 900.1L743.0 920.9M658.0 934.1L666.2 956.7M580.2 955.0L584.4 978.6M500.0 962.0L500.0 986.0M419.8 955.0L415.6 978.6M342.0 934.1L333.8 956.7M269.0 900.1L257.0 920.9M203.0 853.9L187.6 872.3M146.1 797.0L127.7 812.4M99.9 731.0L79.1 743.0M65.9 658.0L43.3 666.2M45.0 580.2L21.4 584.4M38.0 500.0L14.0 500.0M45.0 419.8L21.4 415.6M65.9 342.0L43.3 333.8M99.9 269.0L79.1 257.0M146.1 203.0L127.7 187.6M203.0 146.1L187.6 127.7M269.0 99.9L257.0 79.1M342.0 65.9L333.8 43.3M419.8 45.0L415.6 21.4"/></svg><div class="disc" style="inset: 9%; --turn: 20deg"></div><div class="disc" style="inset: 22%; --turn: 90deg"></div><div class="door__eye"></div><div class="door__bar"></div></div></div></div></div>
+        </div>
+        <div class="certificate__foot">
+          <p><b data-cert-name></b><span>1ère place</span></p>
+          <button class="button" type="button" data-close>Fermer</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/awards.js"></script>
   </body>
 </html>

@@ -1,0 +1,61 @@
+/* certs.css — page Certifications (à charger après site.css et awards.css). */
+
+.certs-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px;
+  align-items: center;
+  padding-block: 56px 48px;
+}
+
+.certs-head p {
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+/* Quatre disques d'acier, en décor : ils tiennent toujours dans leur colonne. */
+.rack {
+  position: relative;
+  aspect-ratio: 2.1;
+}
+
+.rack > div {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * 17.3%);
+  width: 47.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 56px -12px var(--glow);
+}
+
+.rack .metal {
+  position: absolute;
+  inset: 0;
+}
+
+.rack .disc {
+  inset: 14%;
+}
+
+.certs-list {
+  padding-bottom: 72px;
+}
+
+/* ── Téléphone et tablette ───────────────────────────────── */
+@media (max-width: 900px) {
+  .certs-head {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 44px 36px;
+  }
+
+  .rack {
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 760px) {
+  .certs-list {
+    padding-bottom: 60px;
+  }
+}

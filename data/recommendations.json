@@ -39,7 +39,7 @@
       "label_en": "Curiosity",
       "claim_fr": "ma curiosité",
       "claim_en": "my curiosity",
-      "stems": { "fr": ["curieu", "curiosit"], "en": ["curious", "curiosit"] }
+      "stems": { "fr": ["curieu", "poser des question", "curiosit"], "en": ["curious", "ask you question", "ask relevant question", "curiosit"] }
     },
     {
       "id": "perseverance",

@@ -1,0 +1,906 @@
+/* about.css — page À propos (à charger après site.css). */
+
+:root {
+  --leader: #3f444e;
+  --text: #c9ccd2; /* texte de lecture : plus doux que le blanc pur, plus net que --muted */
+}
+
+:root[data-theme='light'] {
+  --leader: #a9b0bc;
+  --text: #2c3038;
+}
+
+/* ── Ouverture : un titre encore sur la planche à dessin ─── */
+.opening {
+  overflow: clip;
+  padding-block: 64px 88px;
+}
+
+.lockup {
+  container-type: inline-size;
+  font-weight: 500;
+}
+
+.lockup__line {
+  display: block;
+  font-size: calc(100cqw / var(--fit));
+  font-family: var(--display);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.lockup .phone {
+  display: none;
+}
+
+/* 1 em = le corps du mot dessiné ; chaque mot fait --w em de large. */
+.lockup__drawn {
+  display: flex;
+  gap: 0.29em;
+  margin-top: 0.12em;
+  font-size: calc(100cqw / var(--units));
+}
+
+.word {
+  flex: none;
+  width: calc(var(--w) * 1em);
+  max-width: none;
+  overflow: visible;
+}
+
+.word--first {
+  position: relative; /* au-dessus des lignes de construction */
+}
+
+.word path {
+  vector-effect: non-scaling-stroke;
+}
+
+.word__guides {
+  stroke: var(--line);
+}
+
+.word__outline {
+  stroke: var(--ink);
+  stroke-width: 1.25;
+}
+
+.word__handles,
+.word__tips,
+.word__anchors,
+.word__holes {
+  fill: none;
+}
+
+.word__handles {
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.word__tips {
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.word__anchors {
+  stroke-width: 8;
+  stroke-linecap: square;
+}
+
+.word__holes {
+  stroke-width: 5;
+  stroke-linecap: square;
+}
+
+.fill-a {
+  stop-color: var(--ink);
+}
+
+.fill-b {
+  stop-color: var(--ink);
+  stop-opacity: 0;
+}
+
+.node-a {
+  stop-color: var(--blue);
+  stop-opacity: 0;
+}
+
+.node-b {
+  stop-color: var(--blue);
+}
+
+.hole-a {
+  stop-color: var(--bg);
+  stop-opacity: 0;
+}
+
+.hole-b {
+  stop-color: var(--bg);
+}
+
+.word.is-near {
+  cursor: grab;
+}
+
+.word.is-held {
+  cursor: grabbing;
+}
+
+.word__cursor {
+  fill: none;
+  stroke: var(--blue-ink);
+  stroke-width: 20;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+.opening__hint {
+  margin-top: 30px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-align: right;
+}
+
+.opening__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+  gap: 24px 80px;
+  align-items: end;
+  margin-top: 40px;
+}
+
+.opening__lede {
+  font-size: 1.375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.opening__by {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9375rem;
+}
+
+/* ── Article et notes en marge ───────────────────────────── */
+.article {
+  --column: 640px;
+  --note: 344px;
+  --gap: calc(min(var(--content), 100vw - 2 * var(--gutter)) - var(--column) - var(--note));
+  position: relative;
+}
+
+/* Un trait plein écran et de l'air entre les chapitres */
+.chapter {
+  display: flow-root;
+  position: relative;
+  padding-block: 104px 88px;
+}
+
+.chapter::before,
+.closing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  border-top: 1px solid var(--line);
+  transform: translateX(-50%);
+}
+
+.closing {
+  position: relative;
+  clear: both;
+}
+
+article ~ .section {
+  padding-block: 104px;
+}
+
+.article__text {
+  max-width: var(--column);
+  color: var(--text);
+  font-size: 1.1875rem;
+  line-height: 1.75;
+}
+
+.article__text .title {
+  margin-bottom: 32px;
+  color: var(--ink);
+}
+
+.article__text > p + p,
+.article__text > p + .noted,
+.noted + p,
+.noted + .noted {
+  margin-top: 1.4em;
+}
+
+.article__text strong {
+  color: var(--ink);
+}
+
+/* La note flotte dans la marge de droite, sans rétrécir le texte. */
+.note {
+  float: right;
+  clear: right;
+  width: var(--note);
+  margin: 4px calc(-1 * (var(--note) + var(--gap))) 48px 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  scroll-margin-top: 140px;
+}
+
+.note img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.note p {
+  text-wrap: pretty;
+}
+
+.note > img + p {
+  margin-top: 12px;
+}
+
+.note__figure {
+  color: var(--ink);
+  font-size: 4rem;
+  font-weight: 300;
+  font-family: var(--display);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.note__figure small {
+  margin-left: 0.1em;
+  color: var(--blue-ink);
+  font-size: 0.4em;
+  letter-spacing: 0;
+}
+
+.note__figure + p {
+  margin-top: 12px;
+}
+
+.ref,
+.ref-link {
+  color: var(--ink);
+  text-decoration: underline 1px var(--blue-line);
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
+  transition: background-color 0.2s;
+}
+
+.ref {
+  font-weight: 600;
+}
+
+.ref:hover,
+.ref.is-on {
+  background: var(--mark-dim);
+  color: var(--ink);
+}
+
+/* Traits de rappel : du passage souligné à sa note */
+.leaders {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.leader path {
+  fill: none;
+  stroke: var(--leader);
+  transition: stroke 0.2s;
+}
+
+.leader .leader__run {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.leader rect {
+  fill: var(--bg);
+  stroke: var(--blue);
+  stroke-width: 1.5;
+  transition: fill 0.2s;
+}
+
+.leader.is-on path {
+  stroke: var(--blue);
+}
+
+.leader.is-on .leader__run {
+  opacity: 1;
+}
+
+.leader.is-on rect {
+  fill: var(--blue);
+}
+
+/* Note : projets */
+.note__projects {
+  display: grid;
+  gap: 14px;
+}
+
+.note__projects > * {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.note__projects img {
+  border-radius: var(--radius-s);
+}
+
+.note__projects b,
+.languages b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.note__projects a:hover b {
+  color: var(--blue-ink);
+}
+
+/* Note : paquet réseau */
+.packet {
+  margin: 0;
+  color: var(--muted);
+  font: 400 1.0625rem/1.75 var(--mono);
+}
+
+.packet b {
+  font-weight: 400;
+}
+
+.byte--a {
+  --byte: #8fb0ff;
+}
+
+.byte--b {
+  --byte: #6fcfac;
+}
+
+.byte--c {
+  --byte: #f0a868;
+}
+
+.byte--d {
+  --byte: #f2a0c4;
+}
+
+[data-theme='light'] .byte--a {
+  --byte: #1d4fd8;
+}
+
+[data-theme='light'] .byte--b {
+  --byte: #0b6b52;
+}
+
+[data-theme='light'] .byte--c {
+  --byte: #94480c;
+}
+
+[data-theme='light'] .byte--d {
+  --byte: #a3215f;
+}
+
+.byte {
+  color: var(--byte);
+}
+
+.packet-key {
+  display: grid;
+  gap: 2px;
+  margin: 14px 0;
+}
+
+.packet-key div {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+}
+
+.packet-key dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.packet-key i {
+  width: 8px;
+  height: 8px;
+  background: var(--byte);
+}
+
+/* Deux côtés du profil, article Medium, phrase de fin */
+.sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+  margin-top: 44px;
+}
+
+.sides h3 {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--blue-line);
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 500;
+  font-family: var(--display);
+  line-height: 1.2;
+}
+
+.sides dl > div {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.sides dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sides dd {
+  color: var(--muted);
+}
+
+.medium {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+  margin-top: 44px;
+  padding: 24px 26px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--card);
+  transition: border-color 0.2s;
+}
+
+.medium:hover {
+  border-color: var(--blue);
+}
+
+.medium__text {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.medium__logo {
+  width: auto;
+  height: 22px;
+  margin-bottom: 14px;
+  align-self: flex-start;
+  color: var(--ink);
+}
+
+.medium b {
+  margin-bottom: 3px;
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.article__quote {
+  max-width: 980px;
+  padding-top: 104px;
+  font-size: clamp(2.125rem, 5.4vw, 4.25rem);
+  font-weight: 300;
+  font-family: var(--display);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.signature {
+  padding-block: 44px 104px;
+}
+
+.signature__name {
+  margin-block: 4px 8px;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 500;
+  font-family: var(--display);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+/* ── Trois leçons ────────────────────────────────────────── */
+.lessons {
+  margin-top: 44px;
+}
+
+.lessons li {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  gap: 16px 40px;
+  align-items: center;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.lessons h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-family: var(--display);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lessons p {
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.lesson__project {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  font-size: 0.9375rem;
+}
+
+.lesson__project img {
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.lesson__project .muted {
+  display: block;
+}
+
+.lesson__project .link {
+  padding-block: 4px;
+}
+
+/* ── Parcours : chaque trait est à l'échelle ─────────────── */
+.path {
+  --label: 400px;
+  position: relative;
+  margin-top: 44px;
+}
+
+.path__scale {
+  position: absolute;
+  inset: 0 0 0 var(--label);
+}
+
+.path__scale span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.path__scale i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--blue-line);
+  font-style: normal;
+}
+
+.path__scale b {
+  position: absolute;
+  bottom: -30px;
+  left: 0;
+  color: var(--blue-ink);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.path__steps {
+  position: relative;
+  margin: 0;
+  padding: 44px 0 0;
+  list-style: none;
+}
+
+.path__steps li {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  align-items: center;
+  padding-block: 14px;
+}
+
+.step__text {
+  display: grid;
+  padding-right: 32px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.step__text h3 {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.step__track {
+  position: relative;
+  height: 14px;
+}
+
+/* Un trait de cote : deux repères carrés et la durée entre eux */
+.bar {
+  position: absolute;
+  top: 6px;
+  height: 2px;
+  min-width: 14px;
+  background: var(--blue);
+}
+
+.bar::before,
+.bar::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--blue);
+  background: var(--bg);
+}
+
+.bar::before {
+  left: 0;
+}
+
+.bar::after {
+  right: 0;
+}
+
+.bar--point {
+  background: none;
+}
+
+.bar--point::after {
+  content: none;
+}
+
+.bar--open::after {
+  background: var(--blue);
+  box-shadow: 0 0 16px 2px var(--glow);
+}
+
+.bar--next {
+  background: repeating-linear-gradient(90deg, var(--edge) 0 6px, transparent 6px 12px);
+}
+
+.bar--next::before,
+.bar--next::after {
+  border-color: var(--muted);
+}
+
+/* ── Langues et passions ─────────────────────────────────── */
+.more {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 56px 64px;
+}
+
+.more__title {
+  margin-bottom: 26px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-family: var(--display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.languages {
+  display: grid;
+  gap: 24px;
+}
+
+.languages li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.languages .muted {
+  display: block;
+  font-size: 0.9375rem;
+}
+
+.languages .flag {
+  border-radius: var(--radius-s);
+}
+
+.passions > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 24px;
+  padding-block: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.passions dt {
+  font-weight: 600;
+}
+
+.more .actions {
+  margin-top: 32px;
+}
+
+/* ── Écrans moyens : la marge ne tient plus, les notes suivent leur paragraphe ── */
+@media (max-width: 1200px) {
+  .word__anchors {
+    stroke-width: 6;
+  }
+
+  .word__holes {
+    stroke-width: 3;
+  }
+
+  .word__tips {
+    stroke-width: 4;
+  }
+
+  .opening__intro {
+    grid-template-columns: minmax(0, 680px);
+  }
+
+  .opening__by {
+    flex-flow: row wrap;
+    gap: 2px 18px;
+  }
+
+  .article__text {
+    max-width: 680px;
+  }
+
+  .leaders {
+    display: none;
+  }
+
+  .noted {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .note {
+    float: none;
+    width: 100%;
+    max-width: 440px;
+    margin: 28px 0 20px;
+  }
+
+  .path {
+    --label: 340px;
+  }
+
+  .lessons li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .lessons h3 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .opening {
+    padding-block: 40px;
+  }
+
+  .lockup .phone {
+    display: inline;
+  }
+
+  .lockup__line {
+    font-size: calc(100cqw / var(--phone));
+    line-height: 1.02;
+  }
+
+  .lockup__drawn {
+    flex-direction: column;
+    gap: 0.1em;
+    margin-top: 0.3em;
+    font-size: calc(100cqw / var(--second));
+  }
+
+  .word__handles,
+  .word__tips {
+    display: none;
+  }
+
+  .word__anchors {
+    stroke-width: 3.5;
+  }
+
+  .word__holes {
+    display: none;
+  }
+
+  .opening__intro {
+    margin-top: 32px;
+  }
+
+  .opening__lede {
+    font-size: 1.1875rem;
+  }
+
+  .chapter {
+    padding-block: 64px 56px;
+  }
+
+  .article__quote {
+    padding-top: 64px;
+  }
+
+  .signature {
+    padding-bottom: 64px;
+  }
+
+  article ~ .section {
+    padding-block: 64px;
+  }
+
+  .article__text {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .lessons li,
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .path {
+    --label: 0px;
+  }
+
+  .path__steps li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-block: 16px;
+  }
+
+  .step__text {
+    width: fit-content;
+    padding-right: 12px;
+    background: var(--bg);
+  }
+}
+
+@media (max-width: 480px) {
+  .sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lesson__project {
+    grid-template-columns: 132px minmax(0, 1fr);
+  }
+}
