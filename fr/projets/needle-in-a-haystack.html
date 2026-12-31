@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Needle in a Haystack — Adel Redjemi</title>
-    <meta name="description" content="Une enquête passive en sources ouvertes, menée à deux : 113 entrées de journal, 111 captures indexées et contrôlées par empreinte SHA-256, un rapport et une carte des relations." />
+    <meta name="description" content="Une enquête en sources ouvertes sur un cas fictif, menée à deux : 113 entrées de journal, 111 captures vérifiables, un rapport et une carte des relations." />
     <meta name="theme-color" content="#000000" />
 
     <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
@@ -91,17 +91,25 @@
             <dl>
               <div><dt>Équipe</dt><dd>2 personnes</dd></div>
               <div><dt>Durée</dt><dd>Novembre – décembre 2026</dd></div>
-              <div><dt>Mon rôle</dt><dd>Enquête, journal et rapport</dd></div>
+              <div><dt>Mon rôle</dt><dd>Méthode, 69 entrées du journal, rapport</dd></div>
               <div><dt>Résultat</dt><dd>113 entrées de journal, 111 captures vérifiables</dd></div>
-              <div><dt>Technologies</dt><dd><ul class="tags"><li>OSINT</li><li>SHA-256</li><li>Mind map</li></ul></dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>OSINT</li><li>SHA-256</li><li>Graphviz</li><li>Python</li><li>Wayback Machine</li></ul></dd></div>
             </dl>
+            <div class="facts__links"><a class="button" href="https://github.com/adelred78/needle-osint" target="_blank" rel="noopener">Lire le dossier complet</a></div>
           </aside>
 
           <div class="project-body">
           <p class="project-lede">Une enquête menée uniquement à partir de sources publiques, où chaque affirmation renvoie à une preuve.</p>
+          <section aria-labelledby="demo">
+            <h2 id="demo">Démonstration</h2>
+            <figure class="demo">
+              <video controls muted playsinline preload="none" src="/assets/video/needle-in-a-haystack.mp4" poster="/assets/video/needle-in-a-haystack.webp" width="1280" height="720" aria-label="Démonstration" aria-describedby="demo-text"></video>
+              <figcaption id="demo-text">Du premier message de la cliente à la conclusion, en suivant la carte. Puis la vérification du dossier&nbsp;: un seul caractère ajouté à une preuve, et l’outil le signale.</figcaption>
+            </figure>
+          </section>
           <section aria-labelledby="context">
             <h2 id="context">Contexte</h2>
-            <p>Projet EPITECH d’OSINT, le renseignement en sources ouvertes, sur un scénario fictif. Une cliente remarque des anomalies sur sa voiture et veut comprendre qui l’utilise. Tout doit venir de publications accessibles à tous.</p>
+            <p>Projet EPITECH d’OSINT, le renseignement en sources ouvertes. L’école a créé une fausse cliente, sa famille et leurs comptes sur de vrais réseaux sociaux. La cliente remarque que sa voiture consomme trop, que le siège a bougé et que le compteur monte. Il faut comprendre qui la conduit, pourquoi, et qui est au courant.</p>
           </section>
           <section aria-labelledby="problem">
             <h2 id="problem">Problème</h2>
@@ -109,7 +117,7 @@
           </section>
           <section aria-labelledby="solution">
             <h2 id="solution">Solution</h2>
-            <p>Une méthode strictement passive&nbsp;: aucun contact, aucune connexion à un compte. Chaque recherche est notée dans un journal, chaque capture est indexée avec son empreinte SHA-256, et le rapport renvoie à ces numéros. Une carte des relations montre comment chaque piste a été trouvée.</p>
+            <p>Une méthode strictement passive&nbsp;: aucun contact, aucune connexion au compte de quelqu’un. Chaque découverte a sa ligne dans le journal, chaque capture son numéro et son empreinte SHA-256, et chaque phrase du rapport renvoie à ces numéros. Notre conclusion&nbsp;: un usage sans doute partagé de la voiture, avec le fils comme conducteur principal présumé. Le mot «&nbsp;présumé&nbsp;» compte, et le rapport dit ce qui manque pour en être sûr.</p>
             <h3 class="sr-only">Comment ça marche</h3>
             <ol class="flow" style="--steps: 5">
               <li><b>Question</b><span class="muted">Ce qu’on cherche</span></li>
@@ -121,13 +129,28 @@
           </section>
           <section aria-labelledby="work">
             <h2 id="work">Ce que j’ai fait</h2>
-            <ul class="done"><li>Mise en place de la méthode&nbsp;: plan, hypothèses, journal et index des preuves</li><li>Exploration des comptes publics de l’entourage et archivage des sources</li><li>Datation et mise à l’écart des comptes créés après les faits</li><li>Carte détaillée des relations et des chaînes de découverte</li><li>Rédaction du rapport, avec les incertitudes clairement indiquées</li></ul>
+            <ul class="done"><li>Mise en place de la méthode&nbsp;: plan, hypothèses, journal et index des preuves</li><li>69 des 113 entrées du journal&nbsp;: la famille, le mari, le frère et le fils</li><li>Datation et mise à l’écart des cinq comptes créés après les faits</li><li>Rédaction du rapport et carte détaillée des relations</li><li>Pour la version publique&nbsp;: un outil Python testé, qui revérifie les empreintes, les renvois et les liens</li></ul>
+          </section>
+          <section aria-labelledby="detail-1">
+            <h2 id="detail-1">Six hypothèses, comparées jusqu’au bout</h2>
+            <p>Nous avions d’abord misé sur une autre piste&nbsp;: la cliente elle-même, somnambule. Les preuves nous ont fait changer d’avis.</p>
+            <dl class="lessons"><div><dt>Le fils&nbsp;: piste principale</dt><dd>Un document prévoit qu’il cède son véhicule le 15 juillet. Deux jours plus tard, un compte qui semble être le sien raconte un trajet de nuit.</dd></div><div><dt>Le frère et le voisin&nbsp;: possibles</dt><dd>Une voiture bleue apparaît aussi sur leurs photos. Rien ne prouve que c’est celle de la cliente.</dd></div><div><dt>Le mari et la cliente&nbsp;: peu étayées</dt><dd>Aucune publication ne les montre au volant au mauvais moment.</dd></div><div><dt>Le vol de carburant&nbsp;: écartée</dt><dd>Cela n’explique ni le siège, ni le compteur. Et la seule source est un compte créé après les faits.</dd></div></dl>
+          </section>
+          <section aria-labelledby="detail-2">
+            <h2 id="detail-2">Repérer un faux compte</h2>
+            <p>Cinq comptes sont apparus après les faits, sans doute pour brouiller les pistes. Voici ce qui les a trahis.</p>
+            <dl class="lessons"><div><dt>La date</dt><dd>Créés en novembre et décembre, pour des faits de l’été.</dd></div><div><dt>L’activité</dt><dd>Tout est publié le même jour, avec presque aucun abonné.</dd></div><div><dt>La cohérence</dt><dd>Une «&nbsp;fille&nbsp;» absente de l’arbre généalogique, une photo du mauvais modèle de voiture.</dd></div><div><dt>Trop beau pour être vrai</dt><dd>Le message répond exactement à la question que l’on se pose.</dd></div></dl>
           </section>
           <section aria-labelledby="takeaways">
             <h2 id="takeaways">Ce que j’en retiens</h2>
             <dl class="lessons"><div><dt>Une ressemblance n’est pas une preuve</dt><dd>Même modèle, même couleur&nbsp;: cela oriente, cela ne prouve pas. Le rapport garde cette nuance partout.</dd></div><div><dt>Noter tout de suite</dt><dd>Une publication peut disparaître. Capturer, archiver et numéroter au moment où l’on trouve évite de perdre une piste.</dd></div><div><dt>Poser une limite</dt><dd>Certaines pistes ont été retirées parce que leur collecte posait question. Savoir s’arrêter fait partie de l’enquête.</dd></div></dl>
           </section>
-
+          <section aria-labelledby="gallery">
+            <h2 id="gallery">En images</h2>
+            <div class="gallery" data-gallery>
+              <figure><button type="button" data-zoom aria-label="Agrandir : La carte complète : chaque compte, la façon dont on l'a trouvé, les hypothèses et la conclusion. En pointillés, les liens déduits."><img src="/assets/img/projects/needle-in-a-haystack/carte.webp" width="2400" height="814" alt="" loading="lazy" decoding="async" /></button><figcaption>La carte complète&nbsp;: chaque compte, la façon dont on l’a trouvé, les hypothèses et la conclusion. En pointillés, les liens déduits.</figcaption></figure>
+            </div>
+          </section>
           </div>
         </div>
       </article>
@@ -179,7 +202,11 @@
       </div>
     </footer>
 
-
+    <dialog class="modal zoom" data-zoom-dialog aria-label="En images">
+      <figure><img alt="" data-zoom-image /><figcaption data-zoom-caption></figcaption></figure>
+      <button class="icon-button zoom__close" type="button" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </dialog>
     <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/project-page.js"></script>
   </body>
 </html>

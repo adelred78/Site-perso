@@ -432,43 +432,42 @@
         "en": "Exegol / CTF Security Labs"
       },
       "subtitle": {
-        "fr": "Résolution de challenges de sécurité et laboratoires pratiques dans l'environnement containerisé Exegol d'EPITECH.",
-        "en": "Security challenge resolution and practical labs in EPITECH's containerized Exegol environment."
+        "fr": "Trouver la faille, comprendre pourquoi elle existe, puis l'expliquer clairement.",
+        "en": "Finding the flaw, understanding why it exists, then explaining it clearly."
       },
       "pitch": {
-        "fr": "Pratique offensive et défensive : énumération Nmap/curl, analyse d'applications web, exploitation de mauvais paramétrages FTP/SSH, et élévation de privilèges Linux.",
-        "en": "Offensive and defensive practice: Nmap/curl enumeration, web app analysis, FTP/SSH misconfiguration exploitation, and Linux privilege escalation."
+        "fr": "Seize machines vulnérables analysées à deux dans Exegol : reconnaissance, applications web, services mal configurés et droits Linux, chaque étape notée.",
+        "en": "Sixteen vulnerable machines analysed as a pair in Exegol: reconnaissance, web applications, misconfigured services and Linux permissions, with every step written down."
       },
       "meta": {
         "team": {
-          "fr": "En équipe",
-          "en": "Team project"
+          "fr": "2 personnes",
+          "en": "2 people"
         },
         "duration": {
           "fr": "Septembre 2026",
           "en": "September 2026"
         },
         "role": {
-          "fr": "Recherche de vulnérabilités & CTF",
-          "en": "Vulnerability Research & CTF"
+          "fr": "8 des 16 comptes rendus",
+          "en": "8 of the 16 write-ups"
         },
         "result": {
-          "fr": "🏁 Challenges validés",
-          "en": "🏁 Solved challenges"
+          "fr": "16 épreuves documentées",
+          "en": "16 challenges documented"
         }
       },
       "tech": [
         "Exegol",
         "Linux",
         "Nmap",
-        "Web Security",
+        "curl",
+        "Gobuster",
         "SSH",
-        "FTP",
-        "Privilege Escalation",
-        "CTF"
+        "FTP"
       ],
       "links": {
-        "github": "https://github.com/adelred78",
+        "github": null,
         "demo": null,
         "certificate": null
       },
@@ -477,113 +476,315 @@
       },
       "content": {
         "context": {
-          "fr": "Projet EPITECH de sécurité offensive, mené en équipe sous Exegol : 16 épreuves documentées pas à pas, réparties entre injection, fuzzing, reverse engineering et cassage de mots de passe.",
-          "en": "EPITECH offensive security project, carried out as a team in Exegol: 16 challenges documented step by step, across injection, fuzzing, reverse engineering and password cracking."
+          "fr": "Projet EPITECH de sécurité offensive. L'école met en ligne des machines volontairement vulnérables, dans un environnement fermé et autorisé. À chaque fois, il faut entrer, puis passer d'un simple utilisateur à l'administrateur.",
+          "en": "EPITECH offensive security project. The school hosts machines that are vulnerable on purpose, in a closed and authorized environment. Each time, you have to get in, then go from a simple user to the administrator."
         },
         "problem": {
-          "fr": "Comment identifier méthodiquement les points d'entrée d'un système distant et comprendre les faiblesses d'application ou de configuration d'un serveur ?",
-          "en": "How to methodically identify remote system entry points and understand server configuration or application weaknesses?"
+          "fr": "Comment avancer avec méthode sur une machine dont on ne sait rien, et expliquer ensuite chaque étape à quelqu'un qui n'était pas là ?",
+          "en": "How do you work methodically on a machine you know nothing about, then explain every step to someone who was not there?"
         },
         "solution": {
-          "fr": "Application d'une démarche d'investigation rigoureuse : reconnaissance, énumération de services, analyse du comportement des applications et élévation de privilèges sur Linux.",
-          "en": "Application of a rigorous investigation process: reconnaissance, service enumeration, application behavior analysis, and Linux privilege escalation."
+          "fr": "La même démarche à chaque fois : lister ce qui est visible, comprendre le rôle de chaque service, formuler une hypothèse, la tester, puis noter la commande et son résultat. Les seize comptes rendus couvrent quatre familles : injection, fuzzing, rétro-ingénierie et cracking. Le sujet interdit de publier les solutions : je peux les expliquer en entretien.",
+          "en": "The same approach every time: list what is visible, understand what each service does, form a hypothesis, test it, then write down the command and its result. The sixteen write-ups cover four families: injection, fuzzing, reverse engineering and cracking. The project rules forbid publishing solutions: I can explain them in an interview."
         },
         "myWork": {
           "fr": [
-            "Challenge 'Fun With Functional' : énumération réseau Nmap, requêtes HTTP/curl, analyse d'upload de fichiers Haskell et comportement serveur",
-            "Challenge 'Batman's Secret' : investigation de services FTP anonymes, accès SSH, analyse de journaux et comportement d'application web",
-            "Challenge 'Toss a Coin #2' : énumération Apache/SSH, privilèges sudo (sudo -l), exécution Python contrôlée et limites de privilèges utilisateur",
-            "Pratique régulière des commandes de reconnaissance et d'inspection sur conteneurs Exegol"
+            "Huit comptes rendus rédigés, en injection et en fuzzing",
+            "Reconnaissance réseau et web : ports ouverts, services, pages cachées",
+            "Lecture de code et de scripts pour comprendre d'où vient la faille",
+            "Analyse des droits Linux : fichiers lisibles par tous, règles sudo trop larges",
+            "Soutenance : expliquer n'importe laquelle des épreuves, y compris celles de mon binôme"
           ],
           "en": [
-            "'Fun With Functional' Challenge: Nmap network enumeration, HTTP/curl requests, Haskell file upload analysis, and server behavior assessment",
-            "'Batman's Secret' Challenge: Anonymous FTP service investigation, SSH access, log analysis, and web application behavior",
-            "'Toss a Coin #2' Challenge: Apache/SSH enumeration, sudo privilege inspection (sudo -l), controlled Python execution, and user privilege boundaries",
-            "Regular practice of reconnaissance and inspection commands using Exegol containers"
+            "Eight write-ups, on injection and fuzzing",
+            "Network and web reconnaissance: open ports, services, hidden pages",
+            "Reading code and scripts to understand where the flaw comes from",
+            "Analysing Linux permissions: files anyone can read, sudo rules that are too broad",
+            "Defense: explaining any of the challenges, including my partner's"
           ]
         },
         "takeaways": [
           {
             "title": {
-              "fr": "Énumération rigoureuse",
-              "en": "Rigorous Enumeration"
+              "fr": "Une entrée n'est jamais sûre",
+              "en": "Input is never safe"
             },
             "body": {
-              "fr": "Apprentissage de la méthodologie de découverte sans précipiter l'exploitation.",
-              "en": "Learning discovery methodology without rushing into exploitation."
+              "fr": "La plupart des failles viennent d'un texte que le programme exécute au lieu de le lire. Côté développeur, on le valide et on ne le transmet jamais à un interpréteur.",
+              "en": "Most flaws come from text that the program runs instead of reading. As a developer, you validate it and never pass it to an interpreter."
             }
           },
           {
             "title": {
-              "fr": "Compréhension des services",
-              "en": "Service Understanding"
+              "fr": "Donner le moins de droits possible",
+              "en": "Give as few rights as possible"
             },
             "body": {
-              "fr": "Analyse approfondie du fonctionnement de HTTP, SSH, FTP et des limites de privilèges Linux.",
-              "en": "In-depth analysis of HTTP, SSH, FTP mechanisms and Linux privilege boundaries."
+              "fr": "Une petite faille devient grave quand le service tourne avec trop de droits. Les limiter réduit les dégâts.",
+              "en": "A small flaw becomes serious when the service runs with too many rights. Limiting them reduces the damage."
             }
           },
           {
             "title": {
-              "fr": "Expérimentation contrôlée",
-              "en": "Controlled Experimentation"
+              "fr": "Énumérer avant d'attaquer",
+              "en": "Enumerate before attacking"
             },
             "body": {
-              "fr": "Utilisation d'Exegol pour tester et documenter la logique de chaque vulnérabilité.",
-              "en": "Using Exegol to test and document the logic of each vulnerability."
+              "fr": "Presque toujours, l'information utile était déjà visible. Se précipiter fait perdre du temps.",
+              "en": "The useful information was almost always visible already. Rushing wastes time."
             }
           }
         ],
         "flow": [
           {
             "name": {
-              "fr": "Reconnaissance",
-              "en": "Reconnaissance"
+              "fr": "Observer",
+              "en": "Observe"
             },
             "text": {
-              "fr": "Nmap",
-              "en": "Nmap"
+              "fr": "Ports et services",
+              "en": "Ports and services"
             }
           },
           {
             "name": {
-              "fr": "Énumération",
-              "en": "Enumeration"
+              "fr": "Énumérer",
+              "en": "Enumerate"
             },
             "text": {
-              "fr": "HTTP, FTP, SSH",
-              "en": "HTTP, FTP, SSH"
+              "fr": "Pages, fichiers, comptes",
+              "en": "Pages, files, accounts"
             }
           },
           {
             "name": {
-              "fr": "Analyse",
-              "en": "Analysis"
+              "fr": "Comprendre",
+              "en": "Understand"
             },
             "text": {
-              "fr": "Comportement du service",
-              "en": "Service behaviour"
+              "fr": "Pourquoi ça cède",
+              "en": "Why it breaks"
             }
           },
           {
             "name": {
-              "fr": "Élévation",
-              "en": "Escalation"
+              "fr": "Élever",
+              "en": "Escalate"
             },
             "text": {
-              "fr": "sudo et droits Linux",
-              "en": "sudo and Linux rights"
+              "fr": "Droits Linux",
+              "en": "Linux permissions"
             }
           },
           {
             "name": {
+              "fr": "Expliquer",
+              "en": "Explain"
+            },
+            "text": {
               "fr": "Compte rendu",
               "en": "Write-up"
-            },
-            "text": {
-              "fr": "Logique de la faille",
-              "en": "How the flaw works"
             }
+          }
+        ],
+        "details": [
+          {
+            "title": {
+              "fr": "Quatre familles d'épreuves",
+              "en": "Four families of challenges"
+            },
+            "intro": {
+              "fr": "Le dépôt est rangé par famille. Mes huit comptes rendus se partagent entre l'injection et le fuzzing ; mon binôme a rédigé les autres.",
+              "en": "The repository is sorted by family. My eight write-ups are split between injection and fuzzing; my partner wrote the others."
+            },
+            "rows": [
+              {
+                "name": {
+                  "fr": "Injection, 7 épreuves",
+                  "en": "Injection, 7 challenges"
+                },
+                "text": {
+                  "fr": "Faire exécuter à un programme un texte qu'il devait seulement lire.",
+                  "en": "Getting a program to run text it was only meant to read."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Fuzzing, 6 épreuves",
+                  "en": "Fuzzing, 6 challenges"
+                },
+                "text": {
+                  "fr": "Essayer beaucoup de noms et de valeurs pour trouver ce qui n'est affiché nulle part : pages, dossiers, paramètres.",
+                  "en": "Trying many names and values to find what is shown nowhere: pages, folders, parameters."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Rétro-ingénierie, 2 épreuves",
+                  "en": "Reverse engineering, 2 challenges"
+                },
+                "text": {
+                  "fr": "Comprendre un programme sans avoir son code source.",
+                  "en": "Understanding a program without its source code."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Cracking, 1 épreuve",
+                  "en": "Cracking, 1 challenge"
+                },
+                "text": {
+                  "fr": "Obtenir un accès à partir de ce que la machine laisse voir.",
+                  "en": "Getting in from what the machine leaves visible."
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "fr": "Les failles, et comment les corriger",
+              "en": "The flaws, and how to fix them"
+            },
+            "intro": {
+              "fr": "Les mêmes erreurs reviennent d'une machine à l'autre. Elles existent aussi dans de vraies applications.",
+              "en": "The same mistakes come back from one machine to the next. They also exist in real applications."
+            },
+            "rows": [
+              {
+                "name": {
+                  "fr": "Une saisie envoyée au système",
+                  "en": "Input sent to the system"
+                },
+                "text": {
+                  "fr": "Le texte de l'utilisateur est collé dans une commande : il peut en ajouter une autre.",
+                  "en": "The user's text is pasted into a command: they can add another one."
+                },
+                "fix": {
+                  "fr": "Passer chaque argument séparément, sans interpréteur de commandes, et refuser ce qui n'a pas le bon format.",
+                  "en": "Pass each argument separately, without a shell, and refuse anything in the wrong format."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Un texte évalué comme du code",
+                  "en": "Text evaluated as code"
+                },
+                "text": {
+                  "fr": "Le programme calcule directement ce qu'on lui écrit, donc il exécute aussi autre chose qu'un calcul.",
+                  "en": "The program directly evaluates what it is given, so it also runs things that are not a calculation."
+                },
+                "fix": {
+                  "fr": "Utiliser un analyseur prévu pour ça, qui n'accepte que les opérations autorisées.",
+                  "en": "Use a parser made for the job, one that only accepts the allowed operations."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Des accès laissés ouverts",
+                  "en": "Access left open"
+                },
+                "text": {
+                  "fr": "Un service accepte les anonymes, ou un identifiant traîne dans une page. Le cacher à l'écran ne le protège pas.",
+                  "en": "A service accepts anonymous users, or a credential is left in a page. Hiding it on screen does not protect it."
+                },
+                "fix": {
+                  "fr": "Fermer l'accès anonyme et ne jamais mettre un secret dans ce que le navigateur reçoit.",
+                  "en": "Close anonymous access and never put a secret in what the browser receives."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Des droits sudo trop larges",
+                  "en": "Sudo rights that are too broad"
+                },
+                "text": {
+                  "fr": "Un simple utilisateur peut lancer un langage comme Perl ou Python en administrateur : il peut alors tout faire.",
+                  "en": "A simple user can run a language such as Perl or Python as administrator: they can then do anything."
+                },
+                "fix": {
+                  "fr": "Autoriser une commande précise, jamais un interpréteur.",
+                  "en": "Allow one precise command, never an interpreter."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Un programme qui se trompe de fichier",
+                  "en": "A program that picks the wrong file"
+                },
+                "text": {
+                  "fr": "Un script privilégié cherche ses modules ou ses commandes dans un dossier où tout le monde peut écrire.",
+                  "en": "A privileged script looks for its modules or commands in a folder anyone can write to."
+                },
+                "fix": {
+                  "fr": "Écrire les chemins en entier et repartir d'un environnement propre.",
+                  "en": "Write full paths and start from a clean environment."
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "fr": "Un exemple, avant et après",
+              "en": "An example, before and after"
+            },
+            "intro": {
+              "fr": "Exemple général que j'utilise pour l'expliquer : il ne vient d'aucune épreuve.",
+              "en": "A general example to explain the idea: it does not come from any challenge."
+            },
+            "code": [
+              {
+                "label": {
+                  "fr": "À éviter : le nom du fichier peut contenir une autre commande",
+                  "en": "Avoid: the file name can contain another command"
+                },
+                "text": "os.system(\"wc -l \" + name)"
+              },
+              {
+                "label": {
+                  "fr": "Correct : le nom reste un nom, quoi qu'il contienne",
+                  "en": "Correct: the name stays a name, whatever it contains"
+                },
+                "text": "subprocess.run([\"wc\", \"-l\", \"--\", name], check=True)"
+              }
+            ]
+          },
+          {
+            "title": {
+              "fr": "Quand ça bloquait",
+              "en": "When I got stuck"
+            },
+            "rows": [
+              {
+                "name": {
+                  "fr": "Aucun port ne répondait",
+                  "en": "No port was answering"
+                },
+                "text": {
+                  "fr": "Un scan classique ne teste que les 1 000 ports les plus courants. J'ai relancé sur les 65 535 : le service était plus loin.",
+                  "en": "A standard scan only tests the 1,000 most common ports. I ran it again on all 65,535: the service was further away."
+                }
+              },
+              {
+                "name": {
+                  "fr": "La connexion SSH échouait sans raison claire",
+                  "en": "The SSH connection failed for no clear reason"
+                },
+                "text": {
+                  "fr": "Le mode détaillé a montré que les deux machines ne s'accordaient pas sur l'échange de clés. En imposer un a suffi.",
+                  "en": "Verbose mode showed that the two machines could not agree on a key exchange. Forcing one was enough."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Mon fichier était créé, mais vide",
+                  "en": "My file was created, but empty"
+                },
+                "text": {
+                  "fr": "J'ai repris avec le test le plus simple possible, puis ajouté un élément à la fois. Le problème venait des guillemets, pas de l'idée.",
+                  "en": "I went back to the simplest possible test, then added one thing at a time. The problem was the quotes, not the idea."
+                }
+              }
+            ]
           }
         ]
       }
@@ -2217,8 +2418,8 @@
         "en": "An investigation based only on public sources, where every statement points to a piece of evidence."
       },
       "pitch": {
-        "fr": "Une enquête passive en sources ouvertes, menée à deux : 113 entrées de journal, 111 captures indexées et contrôlées par empreinte SHA-256, un rapport et une carte des relations.",
-        "en": "A passive open-source investigation, done as a pair: 113 log entries, 111 captures indexed and checked with SHA-256 hashes, a report and a relationship map."
+        "fr": "Une enquête en sources ouvertes sur un cas fictif, menée à deux : 113 entrées de journal, 111 captures vérifiables, un rapport et une carte des relations.",
+        "en": "An open-source investigation on a fictional case, done as a pair: 113 log entries, 111 verifiable captures, a report and a relationship map."
       },
       "meta": {
         "team": {
@@ -2230,8 +2431,8 @@
           "en": "November – December 2026"
         },
         "role": {
-          "fr": "Enquête, journal et rapport",
-          "en": "Investigation, log and report"
+          "fr": "Méthode, 69 entrées du journal, rapport",
+          "en": "Method, 69 log entries, report"
         },
         "result": {
           "fr": "113 entrées de journal, 111 captures vérifiables",
@@ -2241,43 +2442,69 @@
       "tech": [
         "OSINT",
         "SHA-256",
-        "Mind map"
+        "Graphviz",
+        "Python",
+        "Wayback Machine"
       ],
       "links": {
-        "github": null,
+        "github": "https://github.com/adelred78/needle-osint",
         "demo": null,
-        "certificate": null
+        "certificate": null,
+        "githubLabel": {
+          "fr": "Lire le dossier complet",
+          "en": "Read the full case file"
+        }
       },
       "images": {
-        "gallery": []
+        "gallery": [
+          {
+            "src": "/assets/img/projects/needle-in-a-haystack/carte.webp",
+            "width": 2400,
+            "height": 814,
+            "alt": {
+              "fr": "La carte complète : chaque compte, la façon dont on l'a trouvé, les hypothèses et la conclusion. En pointillés, les liens déduits.",
+              "en": "The full map: each account, how we found it, the hypotheses and the conclusion. Dotted lines are deduced links."
+            }
+          }
+        ],
+        "video": {
+          "src": "/assets/video/needle-in-a-haystack.mp4",
+          "poster": "/assets/video/needle-in-a-haystack.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": {
+            "fr": "Du premier message de la cliente à la conclusion, en suivant la carte. Puis la vérification du dossier : un seul caractère ajouté à une preuve, et l'outil le signale.",
+            "en": "From the client's first message to the conclusion, following the map. Then the check of the case file: a single character added to a piece of evidence, and the tool reports it."
+          }
+        }
       },
       "content": {
         "context": {
-          "fr": "Projet EPITECH d'OSINT, le renseignement en sources ouvertes, sur un scénario fictif. Une cliente remarque des anomalies sur sa voiture et veut comprendre qui l'utilise. Tout doit venir de publications accessibles à tous.",
-          "en": "EPITECH project on OSINT, open-source intelligence, based on a fictional scenario. A client notices anomalies on her car and wants to understand who is using it. Everything must come from publicly available posts."
+          "fr": "Projet EPITECH d'OSINT, le renseignement en sources ouvertes. L'école a créé une fausse cliente, sa famille et leurs comptes sur de vrais réseaux sociaux. La cliente remarque que sa voiture consomme trop, que le siège a bougé et que le compteur monte. Il faut comprendre qui la conduit, pourquoi, et qui est au courant.",
+          "en": "EPITECH project on OSINT, open-source intelligence. The school created a fake client, her family and their accounts on real social networks. The client notices that her car uses too much fuel, that the seat has moved and that the mileage is climbing. We have to understand who is driving it, why, and who knows."
         },
         "problem": {
           "fr": "Des dizaines de comptes, de photos et de commentaires, dont certains sont faux. Comment relier les bons indices, écarter les mauvais, et présenter une conclusion sans affirmer plus que ce que les preuves montrent ?",
           "en": "Dozens of accounts, photos and comments, some of them fake. How do you connect the right clues, rule out the wrong ones, and present a conclusion without claiming more than the evidence shows?"
         },
         "solution": {
-          "fr": "Une méthode strictement passive : aucun contact, aucune connexion à un compte. Chaque recherche est notée dans un journal, chaque capture est indexée avec son empreinte SHA-256, et le rapport renvoie à ces numéros. Une carte des relations montre comment chaque piste a été trouvée.",
-          "en": "A strictly passive method: no contact, no access to any account. Every search is written in a log, every capture is indexed with its SHA-256 hash, and the report refers to those numbers. A relationship map shows how each lead was found."
+          "fr": "Une méthode strictement passive : aucun contact, aucune connexion au compte de quelqu'un. Chaque découverte a sa ligne dans le journal, chaque capture son numéro et son empreinte SHA-256, et chaque phrase du rapport renvoie à ces numéros. Notre conclusion : un usage sans doute partagé de la voiture, avec le fils comme conducteur principal présumé. Le mot « présumé » compte, et le rapport dit ce qui manque pour en être sûr.",
+          "en": "A strictly passive method: no contact, no login to anyone's account. Each finding has its line in the log, each capture its number and SHA-256 hash, and each sentence of the report points to those numbers. Our conclusion: the car was probably shared, with the son as the presumed main driver. The word “presumed” matters, and the report says what is missing to be sure."
         },
         "myWork": {
           "fr": [
             "Mise en place de la méthode : plan, hypothèses, journal et index des preuves",
-            "Exploration des comptes publics de l'entourage et archivage des sources",
-            "Datation et mise à l'écart des comptes créés après les faits",
-            "Carte détaillée des relations et des chaînes de découverte",
-            "Rédaction du rapport, avec les incertitudes clairement indiquées"
+            "69 des 113 entrées du journal : la famille, le mari, le frère et le fils",
+            "Datation et mise à l'écart des cinq comptes créés après les faits",
+            "Rédaction du rapport et carte détaillée des relations",
+            "Pour la version publique : un outil Python testé, qui revérifie les empreintes, les renvois et les liens"
           ],
           "en": [
             "Setting up the method: plan, hypotheses, log and evidence index",
-            "Exploring the public accounts of the people involved and archiving the sources",
-            "Dating and ruling out accounts created after the events",
-            "A detailed map of relationships and discovery chains",
-            "Writing the report, with the uncertainties clearly stated"
+            "69 of the 113 log entries: the family, the husband, the brother and the son",
+            "Dating and ruling out the five accounts created after the events",
+            "Writing the report and the detailed relationship map",
+            "For the public version: a tested Python tool that rechecks the hashes, references and links"
           ]
         },
         "takeaways": [
@@ -2363,6 +2590,112 @@
               "en": "With its limits"
             }
           }
+        ],
+        "details": [
+          {
+            "title": {
+              "fr": "Six hypothèses, comparées jusqu'au bout",
+              "en": "Six hypotheses, compared to the end"
+            },
+            "intro": {
+              "fr": "Nous avions d'abord misé sur une autre piste : la cliente elle-même, somnambule. Les preuves nous ont fait changer d'avis.",
+              "en": "We first bet on another lead: the client herself, sleepwalking. The evidence changed our minds."
+            },
+            "rows": [
+              {
+                "name": {
+                  "fr": "Le fils : piste principale",
+                  "en": "The son: main lead"
+                },
+                "text": {
+                  "fr": "Un document prévoit qu'il cède son véhicule le 15 juillet. Deux jours plus tard, un compte qui semble être le sien raconte un trajet de nuit.",
+                  "en": "A document says he is due to give up his vehicle on 15 July. Two days later, an account that appears to be his describes a night drive."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Le frère et le voisin : possibles",
+                  "en": "The brother and the neighbour: possible"
+                },
+                "text": {
+                  "fr": "Une voiture bleue apparaît aussi sur leurs photos. Rien ne prouve que c'est celle de la cliente.",
+                  "en": "A blue car also appears in their photos. Nothing proves it is the client's."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Le mari et la cliente : peu étayées",
+                  "en": "The husband and the client: weak"
+                },
+                "text": {
+                  "fr": "Aucune publication ne les montre au volant au mauvais moment.",
+                  "en": "No post shows them driving at the wrong time."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Le vol de carburant : écartée",
+                  "en": "Fuel theft: ruled out"
+                },
+                "text": {
+                  "fr": "Cela n'explique ni le siège, ni le compteur. Et la seule source est un compte créé après les faits.",
+                  "en": "It explains neither the seat nor the mileage. And the only source is an account created after the events."
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "fr": "Repérer un faux compte",
+              "en": "Spotting a fake account"
+            },
+            "intro": {
+              "fr": "Cinq comptes sont apparus après les faits, sans doute pour brouiller les pistes. Voici ce qui les a trahis.",
+              "en": "Five accounts appeared after the events, probably to muddy the waters. This is what gave them away."
+            },
+            "rows": [
+              {
+                "name": {
+                  "fr": "La date",
+                  "en": "The date"
+                },
+                "text": {
+                  "fr": "Créés en novembre et décembre, pour des faits de l'été.",
+                  "en": "Created in November and December, for events from the summer."
+                }
+              },
+              {
+                "name": {
+                  "fr": "L'activité",
+                  "en": "The activity"
+                },
+                "text": {
+                  "fr": "Tout est publié le même jour, avec presque aucun abonné.",
+                  "en": "Everything is posted on the same day, with almost no followers."
+                }
+              },
+              {
+                "name": {
+                  "fr": "La cohérence",
+                  "en": "The consistency"
+                },
+                "text": {
+                  "fr": "Une « fille » absente de l'arbre généalogique, une photo du mauvais modèle de voiture.",
+                  "en": "A “daughter” missing from the family tree, a photo of the wrong car model."
+                }
+              },
+              {
+                "name": {
+                  "fr": "Trop beau pour être vrai",
+                  "en": "Too good to be true"
+                },
+                "text": {
+                  "fr": "Le message répond exactement à la question que l'on se pose.",
+                  "en": "The message answers exactly the question we were asking."
+                }
+              }
+            ]
+          }
         ]
       }
     },
@@ -2414,11 +2747,21 @@
         "GitHub Actions"
       ],
       "links": {
-        "github": null,
+        "github": "https://github.com/adelred78/codewash",
         "demo": null,
         "certificate": null
       },
       "images": {
+        "video": {
+          "src": "/assets/video/codewash.mp4",
+          "poster": "/assets/video/codewash.webp",
+          "width": 1280,
+          "height": 720,
+          "caption": {
+            "fr": "Le formulaire de signalement de bug que j'ai développé : le rapport part avec sa capture et ses erreurs, et arrive sur un serveur de test. Puis les 255 tests du projet.",
+            "en": "The bug report form I built: the report leaves with its screenshot and errors, and reaches a test server. Then the 255 tests of the project."
+          }
+        },
         "gallery": []
       },
       "content": {

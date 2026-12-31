@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Exegol / CTF Security Labs — Adel Redjemi</title>
-    <meta name="description" content="Pratique offensive et défensive : énumération Nmap/curl, analyse d'applications web, exploitation de mauvais paramétrages FTP/SSH, et élévation de privilèges Linux." />
+    <meta name="description" content="Seize machines vulnérables analysées à deux dans Exegol : reconnaissance, applications web, services mal configurés et droits Linux, chaque étape notée." />
     <meta name="theme-color" content="#000000" />
 
     <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
@@ -27,12 +27,12 @@
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:title" content="Exegol / CTF Security Labs" />
-    <meta property="og:description" content="Résolution de challenges de sécurité et laboratoires pratiques dans l'environnement containerisé Exegol d'EPITECH." />
+    <meta property="og:description" content="Trouver la faille, comprendre pourquoi elle existe, puis l'expliquer clairement." />
     <meta property="og:url" content="https://adelredjemi.vercel.app/fr/projets/exegol-ctf-labs" />
     <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/exegol-ctf-labs/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Exegol / CTF Security Labs" />
-    <meta name="twitter:description" content="Résolution de challenges de sécurité et laboratoires pratiques dans l'environnement containerisé Exegol d'EPITECH." />
+    <meta name="twitter:description" content="Trouver la faille, comprendre pourquoi elle existe, puis l'expliquer clairement." />
     <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/projects/exegol-ctf-labs/og.jpg" />
 
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
@@ -88,44 +88,62 @@
 
           <aside class="facts" aria-label="En bref">
             <dl>
-              <div><dt>Équipe</dt><dd>En équipe</dd></div>
+              <div><dt>Équipe</dt><dd>2 personnes</dd></div>
               <div><dt>Durée</dt><dd>Septembre 2026</dd></div>
-              <div><dt>Mon rôle</dt><dd>Recherche de vulnérabilités &amp; CTF</dd></div>
-              <div><dt>Résultat</dt><dd>Challenges validés</dd></div>
-              <div><dt>Technologies</dt><dd><ul class="tags"><li>Exegol</li><li>Linux</li><li>Nmap</li><li>Web Security</li><li>SSH</li><li>FTP</li><li>Privilege Escalation</li><li>CTF</li></ul></dd></div>
+              <div><dt>Mon rôle</dt><dd>8 des 16 comptes rendus</dd></div>
+              <div><dt>Résultat</dt><dd>16 épreuves documentées</dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>Exegol</li><li>Linux</li><li>Nmap</li><li>curl</li><li>Gobuster</li><li>SSH</li><li>FTP</li></ul></dd></div>
             </dl>
-            <div class="facts__links"><a class="button" href="https://github.com/adelred78" target="_blank" rel="noopener">Mon GitHub</a></div>
           </aside>
 
           <div class="project-body">
-          <p class="project-lede">Résolution de challenges de sécurité et laboratoires pratiques dans l’environnement containerisé Exegol d’EPITECH.</p>
+          <p class="project-lede">Trouver la faille, comprendre pourquoi elle existe, puis l’expliquer clairement.</p>
           <section aria-labelledby="context">
             <h2 id="context">Contexte</h2>
-            <p>Projet EPITECH de sécurité offensive, mené en équipe sous Exegol&nbsp;: 16 épreuves documentées pas à pas, réparties entre injection, fuzzing, reverse engineering et cassage de mots de passe.</p>
+            <p>Projet EPITECH de sécurité offensive. L’école met en ligne des machines volontairement vulnérables, dans un environnement fermé et autorisé. À chaque fois, il faut entrer, puis passer d’un simple utilisateur à l’administrateur.</p>
           </section>
           <section aria-labelledby="problem">
             <h2 id="problem">Problème</h2>
-            <p>Comment identifier méthodiquement les points d’entrée d’un système distant et comprendre les faiblesses d’application ou de configuration d’un serveur&nbsp;?</p>
+            <p>Comment avancer avec méthode sur une machine dont on ne sait rien, et expliquer ensuite chaque étape à quelqu’un qui n’était pas là&nbsp;?</p>
           </section>
           <section aria-labelledby="solution">
             <h2 id="solution">Solution</h2>
-            <p>Application d’une démarche d’investigation rigoureuse&nbsp;: reconnaissance, énumération de services, analyse du comportement des applications et élévation de privilèges sur Linux.</p>
+            <p>La même démarche à chaque fois&nbsp;: lister ce qui est visible, comprendre le rôle de chaque service, formuler une hypothèse, la tester, puis noter la commande et son résultat. Les seize comptes rendus couvrent quatre familles&nbsp;: injection, fuzzing, rétro-ingénierie et cracking. Le sujet interdit de publier les solutions&nbsp;: je peux les expliquer en entretien.</p>
             <h3 class="sr-only">Comment ça marche</h3>
             <ol class="flow" style="--steps: 5">
-              <li><b>Reconnaissance</b><span class="muted">Nmap</span></li>
-              <li><b>Énumération</b><span class="muted">HTTP, FTP, SSH</span></li>
-              <li><b>Analyse</b><span class="muted">Comportement du service</span></li>
-              <li><b>Élévation</b><span class="muted">sudo et droits Linux</span></li>
-              <li><b>Compte rendu</b><span class="muted">Logique de la faille</span></li>
+              <li><b>Observer</b><span class="muted">Ports et services</span></li>
+              <li><b>Énumérer</b><span class="muted">Pages, fichiers, comptes</span></li>
+              <li><b>Comprendre</b><span class="muted">Pourquoi ça cède</span></li>
+              <li><b>Élever</b><span class="muted">Droits Linux</span></li>
+              <li><b>Expliquer</b><span class="muted">Compte rendu</span></li>
             </ol>
           </section>
           <section aria-labelledby="work">
             <h2 id="work">Ce que j’ai fait</h2>
-            <ul class="done"><li>Challenge ’Fun With Functional’&nbsp;: énumération réseau Nmap, requêtes HTTP/curl, analyse d’upload de fichiers Haskell et comportement serveur</li><li>Challenge ’Batman’s Secret’&nbsp;: investigation de services FTP anonymes, accès SSH, analyse de journaux et comportement d’application web</li><li>Challenge ’Toss a Coin #2’&nbsp;: énumération Apache/SSH, privilèges sudo (sudo -l), exécution Python contrôlée et limites de privilèges utilisateur</li><li>Pratique régulière des commandes de reconnaissance et d’inspection sur conteneurs Exegol</li></ul>
+            <ul class="done"><li>Huit comptes rendus rédigés, en injection et en fuzzing</li><li>Reconnaissance réseau et web&nbsp;: ports ouverts, services, pages cachées</li><li>Lecture de code et de scripts pour comprendre d’où vient la faille</li><li>Analyse des droits Linux&nbsp;: fichiers lisibles par tous, règles sudo trop larges</li><li>Soutenance&nbsp;: expliquer n’importe laquelle des épreuves, y compris celles de mon binôme</li></ul>
+          </section>
+          <section aria-labelledby="detail-1">
+            <h2 id="detail-1">Quatre familles d’épreuves</h2>
+            <p>Le dépôt est rangé par famille. Mes huit comptes rendus se partagent entre l’injection et le fuzzing&nbsp;; mon binôme a rédigé les autres.</p>
+            <dl class="lessons"><div><dt>Injection, 7 épreuves</dt><dd>Faire exécuter à un programme un texte qu’il devait seulement lire.</dd></div><div><dt>Fuzzing, 6 épreuves</dt><dd>Essayer beaucoup de noms et de valeurs pour trouver ce qui n’est affiché nulle part&nbsp;: pages, dossiers, paramètres.</dd></div><div><dt>Rétro-ingénierie, 2 épreuves</dt><dd>Comprendre un programme sans avoir son code source.</dd></div><div><dt>Cracking, 1 épreuve</dt><dd>Obtenir un accès à partir de ce que la machine laisse voir.</dd></div></dl>
+          </section>
+          <section aria-labelledby="detail-2">
+            <h2 id="detail-2">Les failles, et comment les corriger</h2>
+            <p>Les mêmes erreurs reviennent d’une machine à l’autre. Elles existent aussi dans de vraies applications.</p>
+            <dl class="lessons"><div><dt>Une saisie envoyée au système</dt><dd>Le texte de l’utilisateur est collé dans une commande&nbsp;: il peut en ajouter une autre.</dd><dd class="fix"><b>Correction</b> Passer chaque argument séparément, sans interpréteur de commandes, et refuser ce qui n’a pas le bon format.</dd></div><div><dt>Un texte évalué comme du code</dt><dd>Le programme calcule directement ce qu’on lui écrit, donc il exécute aussi autre chose qu’un calcul.</dd><dd class="fix"><b>Correction</b> Utiliser un analyseur prévu pour ça, qui n’accepte que les opérations autorisées.</dd></div><div><dt>Des accès laissés ouverts</dt><dd>Un service accepte les anonymes, ou un identifiant traîne dans une page. Le cacher à l’écran ne le protège pas.</dd><dd class="fix"><b>Correction</b> Fermer l’accès anonyme et ne jamais mettre un secret dans ce que le navigateur reçoit.</dd></div><div><dt>Des droits sudo trop larges</dt><dd>Un simple utilisateur peut lancer un langage comme Perl ou Python en administrateur&nbsp;: il peut alors tout faire.</dd><dd class="fix"><b>Correction</b> Autoriser une commande précise, jamais un interpréteur.</dd></div><div><dt>Un programme qui se trompe de fichier</dt><dd>Un script privilégié cherche ses modules ou ses commandes dans un dossier où tout le monde peut écrire.</dd><dd class="fix"><b>Correction</b> Écrire les chemins en entier et repartir d’un environnement propre.</dd></div></dl>
+          </section>
+          <section aria-labelledby="detail-3">
+            <h2 id="detail-3">Un exemple, avant et après</h2>
+            <p>Exemple général que j’utilise pour l’expliquer&nbsp;: il ne vient d’aucune épreuve.</p>
+            <figure class="code"><figcaption>À éviter&nbsp;: le nom du fichier peut contenir une autre commande</figcaption><pre tabindex="0"><code>os.system(&quot;wc -l &quot; + name)</code></pre></figure><figure class="code"><figcaption>Correct&nbsp;: le nom reste un nom, quoi qu’il contienne</figcaption><pre tabindex="0"><code>subprocess.run([&quot;wc&quot;, &quot;-l&quot;, &quot;--&quot;, name], check=True)</code></pre></figure>
+          </section>
+          <section aria-labelledby="detail-4">
+            <h2 id="detail-4">Quand ça bloquait</h2>
+            <dl class="lessons"><div><dt>Aucun port ne répondait</dt><dd>Un scan classique ne teste que les 1 000 ports les plus courants. J’ai relancé sur les 65 535&nbsp;: le service était plus loin.</dd></div><div><dt>La connexion SSH échouait sans raison claire</dt><dd>Le mode détaillé a montré que les deux machines ne s’accordaient pas sur l’échange de clés. En imposer un a suffi.</dd></div><div><dt>Mon fichier était créé, mais vide</dt><dd>J’ai repris avec le test le plus simple possible, puis ajouté un élément à la fois. Le problème venait des guillemets, pas de l’idée.</dd></div></dl>
           </section>
           <section aria-labelledby="takeaways">
             <h2 id="takeaways">Ce que j’en retiens</h2>
-            <dl class="lessons"><div><dt>Énumération rigoureuse</dt><dd>Apprentissage de la méthodologie de découverte sans précipiter l’exploitation.</dd></div><div><dt>Compréhension des services</dt><dd>Analyse approfondie du fonctionnement de HTTP, SSH, FTP et des limites de privilèges Linux.</dd></div><div><dt>Expérimentation contrôlée</dt><dd>Utilisation d’Exegol pour tester et documenter la logique de chaque vulnérabilité.</dd></div></dl>
+            <dl class="lessons"><div><dt>Une entrée n’est jamais sûre</dt><dd>La plupart des failles viennent d’un texte que le programme exécute au lieu de le lire. Côté développeur, on le valide et on ne le transmet jamais à un interpréteur.</dd></div><div><dt>Donner le moins de droits possible</dt><dd>Une petite faille devient grave quand le service tourne avec trop de droits. Les limiter réduit les dégâts.</dd></div><div><dt>Énumérer avant d’attaquer</dt><dd>Presque toujours, l’information utile était déjà visible. Se précipiter fait perdre du temps.</dd></div></dl>
           </section>
 
           </div>

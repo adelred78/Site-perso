@@ -20,6 +20,7 @@ const T = {
     context: 'Contexte',
     problem: 'Problème',
     solution: 'Solution',
+    fix: 'Correction',
     myWork: 'Ce que j’ai fait',
     takeaways: 'Ce que j’en retiens',
     video: 'Démonstration',
@@ -43,6 +44,7 @@ const T = {
     context: 'Context',
     problem: 'Problem',
     solution: 'Solution',
+    fix: 'Fix',
     myWork: 'What I did',
     takeaways: 'What I learned',
     video: 'Demo',
@@ -87,6 +89,13 @@ const neighbour = (p, label, lang, cls) => {
             <span><span class="muted">${label}</span><b>${text(name, lang)}</b>${sub ? `<span class="muted">${text(sub, lang)}</span>` : ''}</span>
           </a>`;
 };
+
+/** Sections propres à un projet (content.details) : des points nommés, ou du code commenté. */
+const detail = (d, i, t, lang, part) => part(`detail-${i + 1}`, text(loc(d.title, lang), lang), [
+  d.intro && `<p>${prose(loc(d.intro, lang), lang)}</p>`,
+  d.rows && `<dl class="lessons">${d.rows.map((r) => `<div><dt>${prose(loc(r.name, lang), lang)}</dt><dd>${prose(loc(r.text, lang), lang)}</dd>${r.fix ? `<dd class="fix"><b>${t.fix}</b> ${prose(loc(r.fix, lang), lang)}</dd>` : ''}</div>`).join('')}</dl>`,
+  d.code && d.code.map((c) => `<figure class="code"><figcaption>${prose(loc(c.label, lang), lang)}</figcaption><pre tabindex="0"><code>${esc(c.text)}</code></pre></figure>`).join(''),
+].filter(Boolean).join('\n            '));
 
 export function projectPage(lang, slug, data) {
   const t = T[lang];
@@ -145,7 +154,7 @@ ${part('solution', t.solution, `<p>${prose(loc(c.solution, lang), lang)}</p>
 ${c.flow.map((s) => `              <li><b>${text(loc(s.name, lang), lang)}</b><span class="muted">${text(loc(s.text, lang), lang)}</span></li>`).join('\n')}
             </ol>`)}
 ${part('work', t.myWork, `<ul class="done">${loc(c.myWork, lang).map((x) => `<li>${prose(x, lang)}</li>`).join('')}</ul>`)}
-${part('takeaways', t.takeaways, `<dl class="lessons">${c.takeaways.map((x) => `<div><dt>${prose(loc(x.title, lang), lang)}</dt><dd>${prose(loc(x.body, lang), lang)}</dd></div>`).join('')}</dl>`)}
+${(c.details || []).map((d, i) => detail(d, i, t, lang, part) + '\n').join('')}${part('takeaways', t.takeaways, `<dl class="lessons">${c.takeaways.map((x) => `<div><dt>${prose(loc(x.title, lang), lang)}</dt><dd>${prose(loc(x.body, lang), lang)}</dd></div>`).join('')}</dl>`)}
 ${gallery.length ? part('gallery', t.gallery, `<div class="gallery" data-gallery>
 ${gallery.map((g) => `              <figure><button type="button" data-zoom aria-label="${t.zoom} : ${esc(loc(g.alt, lang))}"><img src="${g.src}" width="${g.width}" height="${g.height}" alt="" loading="lazy" decoding="async" /></button><figcaption>${prose(loc(g.alt, lang), lang)}</figcaption></figure>`).join('\n')}
             </div>`) : ''}

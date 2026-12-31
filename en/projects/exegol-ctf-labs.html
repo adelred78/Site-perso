@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Exegol / CTF Security Labs — Adel Redjemi</title>
-    <meta name="description" content="Offensive and defensive practice: Nmap/curl enumeration, web app analysis, FTP/SSH misconfiguration exploitation, and Linux privilege escalation." />
+    <meta name="description" content="Sixteen vulnerable machines analysed as a pair in Exegol: reconnaissance, web applications, misconfigured services and Linux permissions, with every step written down." />
     <meta name="theme-color" content="#000000" />
 
     <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
@@ -27,12 +27,12 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="fr_FR" />
     <meta property="og:title" content="Exegol / CTF Security Labs" />
-    <meta property="og:description" content="Security challenge resolution and practical labs in EPITECH's containerized Exegol environment." />
+    <meta property="og:description" content="Finding the flaw, understanding why it exists, then explaining it clearly." />
     <meta property="og:url" content="https://adelredjemi.vercel.app/en/projects/exegol-ctf-labs" />
     <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/exegol-ctf-labs/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Exegol / CTF Security Labs" />
-    <meta name="twitter:description" content="Security challenge resolution and practical labs in EPITECH's containerized Exegol environment." />
+    <meta name="twitter:description" content="Finding the flaw, understanding why it exists, then explaining it clearly." />
     <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/projects/exegol-ctf-labs/og.jpg" />
 
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
@@ -88,44 +88,62 @@
 
           <aside class="facts" aria-label="At a glance">
             <dl>
-              <div><dt>Team</dt><dd>Team project</dd></div>
+              <div><dt>Team</dt><dd>2 people</dd></div>
               <div><dt>Duration</dt><dd>September 2026</dd></div>
-              <div><dt>My role</dt><dd>Vulnerability Research &amp; CTF</dd></div>
-              <div><dt>Result</dt><dd>Solved challenges</dd></div>
-              <div><dt>Technologies</dt><dd><ul class="tags"><li>Exegol</li><li>Linux</li><li>Nmap</li><li>Web Security</li><li>SSH</li><li>FTP</li><li>Privilege Escalation</li><li>CTF</li></ul></dd></div>
+              <div><dt>My role</dt><dd>8 of the 16 write-ups</dd></div>
+              <div><dt>Result</dt><dd>16 challenges documented</dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>Exegol</li><li>Linux</li><li>Nmap</li><li>curl</li><li>Gobuster</li><li>SSH</li><li>FTP</li></ul></dd></div>
             </dl>
-            <div class="facts__links"><a class="button" href="https://github.com/adelred78" target="_blank" rel="noopener">My GitHub</a></div>
           </aside>
 
           <div class="project-body">
-          <p class="project-lede">Security challenge resolution and practical labs in EPITECH’s containerized Exegol environment.</p>
+          <p class="project-lede">Finding the flaw, understanding why it exists, then explaining it clearly.</p>
           <section aria-labelledby="context">
             <h2 id="context">Context</h2>
-            <p>EPITECH offensive security project, carried out as a team in Exegol: 16 challenges documented step by step, across injection, fuzzing, reverse engineering and password cracking.</p>
+            <p>EPITECH offensive security project. The school hosts machines that are vulnerable on purpose, in a closed and authorized environment. Each time, you have to get in, then go from a simple user to the administrator.</p>
           </section>
           <section aria-labelledby="problem">
             <h2 id="problem">Problem</h2>
-            <p>How to methodically identify remote system entry points and understand server configuration or application weaknesses?</p>
+            <p>How do you work methodically on a machine you know nothing about, then explain every step to someone who was not there?</p>
           </section>
           <section aria-labelledby="solution">
             <h2 id="solution">Solution</h2>
-            <p>Application of a rigorous investigation process: reconnaissance, service enumeration, application behavior analysis, and Linux privilege escalation.</p>
+            <p>The same approach every time: list what is visible, understand what each service does, form a hypothesis, test it, then write down the command and its result. The sixteen write-ups cover four families: injection, fuzzing, reverse engineering and cracking. The project rules forbid publishing solutions: I can explain them in an interview.</p>
             <h3 class="sr-only">How it works</h3>
             <ol class="flow" style="--steps: 5">
-              <li><b>Reconnaissance</b><span class="muted">Nmap</span></li>
-              <li><b>Enumeration</b><span class="muted">HTTP, FTP, SSH</span></li>
-              <li><b>Analysis</b><span class="muted">Service behaviour</span></li>
-              <li><b>Escalation</b><span class="muted">sudo and Linux rights</span></li>
-              <li><b>Write-up</b><span class="muted">How the flaw works</span></li>
+              <li><b>Observe</b><span class="muted">Ports and services</span></li>
+              <li><b>Enumerate</b><span class="muted">Pages, files, accounts</span></li>
+              <li><b>Understand</b><span class="muted">Why it breaks</span></li>
+              <li><b>Escalate</b><span class="muted">Linux permissions</span></li>
+              <li><b>Explain</b><span class="muted">Write-up</span></li>
             </ol>
           </section>
           <section aria-labelledby="work">
             <h2 id="work">What I did</h2>
-            <ul class="done"><li>’Fun With Functional’ Challenge: Nmap network enumeration, HTTP/curl requests, Haskell file upload analysis, and server behavior assessment</li><li>’Batman’s Secret’ Challenge: Anonymous FTP service investigation, SSH access, log analysis, and web application behavior</li><li>’Toss a Coin #2’ Challenge: Apache/SSH enumeration, sudo privilege inspection (sudo -l), controlled Python execution, and user privilege boundaries</li><li>Regular practice of reconnaissance and inspection commands using Exegol containers</li></ul>
+            <ul class="done"><li>Eight write-ups, on injection and fuzzing</li><li>Network and web reconnaissance: open ports, services, hidden pages</li><li>Reading code and scripts to understand where the flaw comes from</li><li>Analysing Linux permissions: files anyone can read, sudo rules that are too broad</li><li>Defense: explaining any of the challenges, including my partner’s</li></ul>
+          </section>
+          <section aria-labelledby="detail-1">
+            <h2 id="detail-1">Four families of challenges</h2>
+            <p>The repository is sorted by family. My eight write-ups are split between injection and fuzzing; my partner wrote the others.</p>
+            <dl class="lessons"><div><dt>Injection, 7 challenges</dt><dd>Getting a program to run text it was only meant to read.</dd></div><div><dt>Fuzzing, 6 challenges</dt><dd>Trying many names and values to find what is shown nowhere: pages, folders, parameters.</dd></div><div><dt>Reverse engineering, 2 challenges</dt><dd>Understanding a program without its source code.</dd></div><div><dt>Cracking, 1 challenge</dt><dd>Getting in from what the machine leaves visible.</dd></div></dl>
+          </section>
+          <section aria-labelledby="detail-2">
+            <h2 id="detail-2">The flaws, and how to fix them</h2>
+            <p>The same mistakes come back from one machine to the next. They also exist in real applications.</p>
+            <dl class="lessons"><div><dt>Input sent to the system</dt><dd>The user’s text is pasted into a command: they can add another one.</dd><dd class="fix"><b>Fix</b> Pass each argument separately, without a shell, and refuse anything in the wrong format.</dd></div><div><dt>Text evaluated as code</dt><dd>The program directly evaluates what it is given, so it also runs things that are not a calculation.</dd><dd class="fix"><b>Fix</b> Use a parser made for the job, one that only accepts the allowed operations.</dd></div><div><dt>Access left open</dt><dd>A service accepts anonymous users, or a credential is left in a page. Hiding it on screen does not protect it.</dd><dd class="fix"><b>Fix</b> Close anonymous access and never put a secret in what the browser receives.</dd></div><div><dt>Sudo rights that are too broad</dt><dd>A simple user can run a language such as Perl or Python as administrator: they can then do anything.</dd><dd class="fix"><b>Fix</b> Allow one precise command, never an interpreter.</dd></div><div><dt>A program that picks the wrong file</dt><dd>A privileged script looks for its modules or commands in a folder anyone can write to.</dd><dd class="fix"><b>Fix</b> Write full paths and start from a clean environment.</dd></div></dl>
+          </section>
+          <section aria-labelledby="detail-3">
+            <h2 id="detail-3">An example, before and after</h2>
+            <p>A general example to explain the idea: it does not come from any challenge.</p>
+            <figure class="code"><figcaption>Avoid: the file name can contain another command</figcaption><pre tabindex="0"><code>os.system(&quot;wc -l &quot; + name)</code></pre></figure><figure class="code"><figcaption>Correct: the name stays a name, whatever it contains</figcaption><pre tabindex="0"><code>subprocess.run([&quot;wc&quot;, &quot;-l&quot;, &quot;--&quot;, name], check=True)</code></pre></figure>
+          </section>
+          <section aria-labelledby="detail-4">
+            <h2 id="detail-4">When I got stuck</h2>
+            <dl class="lessons"><div><dt>No port was answering</dt><dd>A standard scan only tests the 1,000 most common ports. I ran it again on all 65,535: the service was further away.</dd></div><div><dt>The SSH connection failed for no clear reason</dt><dd>Verbose mode showed that the two machines could not agree on a key exchange. Forcing one was enough.</dd></div><div><dt>My file was created, but empty</dt><dd>I went back to the simplest possible test, then added one thing at a time. The problem was the quotes, not the idea.</dd></div></dl>
           </section>
           <section aria-labelledby="takeaways">
             <h2 id="takeaways">What I learned</h2>
-            <dl class="lessons"><div><dt>Rigorous Enumeration</dt><dd>Learning discovery methodology without rushing into exploitation.</dd></div><div><dt>Service Understanding</dt><dd>In-depth analysis of HTTP, SSH, FTP mechanisms and Linux privilege boundaries.</dd></div><div><dt>Controlled Experimentation</dt><dd>Using Exegol to test and document the logic of each vulnerability.</dd></div></dl>
+            <dl class="lessons"><div><dt>Input is never safe</dt><dd>Most flaws come from text that the program runs instead of reading. As a developer, you validate it and never pass it to an interpreter.</dd></div><div><dt>Give as few rights as possible</dt><dd>A small flaw becomes serious when the service runs with too many rights. Limiting them reduces the damage.</dd></div><div><dt>Enumerate before attacking</dt><dd>The useful information was almost always visible already. Rushing wastes time.</dd></div></dl>
           </section>
 
           </div>

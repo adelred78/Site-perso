@@ -258,6 +258,48 @@
   margin-top: 6px;
 }
 
+/* Sections propres à un projet : points nommés, correction, code */
+.project-body p + .lessons,
+.project-body p + .code {
+  margin-top: 36px;
+}
+
+.lessons .fix {
+  margin-top: 14px;
+  padding-left: 18px;
+  border-left: 2px solid var(--blue);
+}
+
+.fix b {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.code {
+  margin: 28px 0 0;
+}
+
+.code figcaption {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.code pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
 /* ── Galerie ─────────────────────────────────────────────── */
 .demo {
   margin: 0;

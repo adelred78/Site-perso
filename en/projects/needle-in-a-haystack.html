@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Needle in a Haystack — Adel Redjemi</title>
-    <meta name="description" content="A passive open-source investigation, done as a pair: 113 log entries, 111 captures indexed and checked with SHA-256 hashes, a report and a relationship map." />
+    <meta name="description" content="An open-source investigation on a fictional case, done as a pair: 113 log entries, 111 verifiable captures, a report and a relationship map." />
     <meta name="theme-color" content="#000000" />
 
     <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
@@ -91,17 +91,25 @@
             <dl>
               <div><dt>Team</dt><dd>2 people</dd></div>
               <div><dt>Duration</dt><dd>November – December 2026</dd></div>
-              <div><dt>My role</dt><dd>Investigation, log and report</dd></div>
+              <div><dt>My role</dt><dd>Method, 69 log entries, report</dd></div>
               <div><dt>Result</dt><dd>113 log entries, 111 verifiable captures</dd></div>
-              <div><dt>Technologies</dt><dd><ul class="tags"><li>OSINT</li><li>SHA-256</li><li>Mind map</li></ul></dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>OSINT</li><li>SHA-256</li><li>Graphviz</li><li>Python</li><li>Wayback Machine</li></ul></dd></div>
             </dl>
+            <div class="facts__links"><a class="button" href="https://github.com/adelred78/needle-osint" target="_blank" rel="noopener">Read the full case file</a></div>
           </aside>
 
           <div class="project-body">
           <p class="project-lede">An investigation based only on public sources, where every statement points to a piece of evidence.</p>
+          <section aria-labelledby="demo">
+            <h2 id="demo">Demo</h2>
+            <figure class="demo">
+              <video controls muted playsinline preload="none" src="/assets/video/needle-in-a-haystack.mp4" poster="/assets/video/needle-in-a-haystack.webp" width="1280" height="720" aria-label="Demo" aria-describedby="demo-text"></video>
+              <figcaption id="demo-text">From the client’s first message to the conclusion, following the map. Then the check of the case file: a single character added to a piece of evidence, and the tool reports it.</figcaption>
+            </figure>
+          </section>
           <section aria-labelledby="context">
             <h2 id="context">Context</h2>
-            <p>EPITECH project on OSINT, open-source intelligence, based on a fictional scenario. A client notices anomalies on her car and wants to understand who is using it. Everything must come from publicly available posts.</p>
+            <p>EPITECH project on OSINT, open-source intelligence. The school created a fake client, her family and their accounts on real social networks. The client notices that her car uses too much fuel, that the seat has moved and that the mileage is climbing. We have to understand who is driving it, why, and who knows.</p>
           </section>
           <section aria-labelledby="problem">
             <h2 id="problem">Problem</h2>
@@ -109,7 +117,7 @@
           </section>
           <section aria-labelledby="solution">
             <h2 id="solution">Solution</h2>
-            <p>A strictly passive method: no contact, no access to any account. Every search is written in a log, every capture is indexed with its SHA-256 hash, and the report refers to those numbers. A relationship map shows how each lead was found.</p>
+            <p>A strictly passive method: no contact, no login to anyone’s account. Each finding has its line in the log, each capture its number and SHA-256 hash, and each sentence of the report points to those numbers. Our conclusion: the car was probably shared, with the son as the presumed main driver. The word “presumed” matters, and the report says what is missing to be sure.</p>
             <h3 class="sr-only">How it works</h3>
             <ol class="flow" style="--steps: 5">
               <li><b>Question</b><span class="muted">What we look for</span></li>
@@ -121,13 +129,28 @@
           </section>
           <section aria-labelledby="work">
             <h2 id="work">What I did</h2>
-            <ul class="done"><li>Setting up the method: plan, hypotheses, log and evidence index</li><li>Exploring the public accounts of the people involved and archiving the sources</li><li>Dating and ruling out accounts created after the events</li><li>A detailed map of relationships and discovery chains</li><li>Writing the report, with the uncertainties clearly stated</li></ul>
+            <ul class="done"><li>Setting up the method: plan, hypotheses, log and evidence index</li><li>69 of the 113 log entries: the family, the husband, the brother and the son</li><li>Dating and ruling out the five accounts created after the events</li><li>Writing the report and the detailed relationship map</li><li>For the public version: a tested Python tool that rechecks the hashes, references and links</li></ul>
+          </section>
+          <section aria-labelledby="detail-1">
+            <h2 id="detail-1">Six hypotheses, compared to the end</h2>
+            <p>We first bet on another lead: the client herself, sleepwalking. The evidence changed our minds.</p>
+            <dl class="lessons"><div><dt>The son: main lead</dt><dd>A document says he is due to give up his vehicle on 15 July. Two days later, an account that appears to be his describes a night drive.</dd></div><div><dt>The brother and the neighbour: possible</dt><dd>A blue car also appears in their photos. Nothing proves it is the client’s.</dd></div><div><dt>The husband and the client: weak</dt><dd>No post shows them driving at the wrong time.</dd></div><div><dt>Fuel theft: ruled out</dt><dd>It explains neither the seat nor the mileage. And the only source is an account created after the events.</dd></div></dl>
+          </section>
+          <section aria-labelledby="detail-2">
+            <h2 id="detail-2">Spotting a fake account</h2>
+            <p>Five accounts appeared after the events, probably to muddy the waters. This is what gave them away.</p>
+            <dl class="lessons"><div><dt>The date</dt><dd>Created in November and December, for events from the summer.</dd></div><div><dt>The activity</dt><dd>Everything is posted on the same day, with almost no followers.</dd></div><div><dt>The consistency</dt><dd>A “daughter” missing from the family tree, a photo of the wrong car model.</dd></div><div><dt>Too good to be true</dt><dd>The message answers exactly the question we were asking.</dd></div></dl>
           </section>
           <section aria-labelledby="takeaways">
             <h2 id="takeaways">What I learned</h2>
             <dl class="lessons"><div><dt>A resemblance is not proof</dt><dd>Same model, same colour: it points somewhere, it does not prove anything. The report keeps that nuance throughout.</dd></div><div><dt>Write it down right away</dt><dd>A post can disappear. Capturing, archiving and numbering as you go keeps you from losing a lead.</dd></div><div><dt>Set a limit</dt><dd>Some leads were removed because the way they were collected was questionable. Knowing when to stop is part of the investigation.</dd></div></dl>
           </section>
-
+          <section aria-labelledby="gallery">
+            <h2 id="gallery">In pictures</h2>
+            <div class="gallery" data-gallery>
+              <figure><button type="button" data-zoom aria-label="Enlarge : The full map: each account, how we found it, the hypotheses and the conclusion. Dotted lines are deduced links."><img src="/assets/img/projects/needle-in-a-haystack/carte.webp" width="2400" height="814" alt="" loading="lazy" decoding="async" /></button><figcaption>The full map: each account, how we found it, the hypotheses and the conclusion. Dotted lines are deduced links.</figcaption></figure>
+            </div>
+          </section>
           </div>
         </div>
       </article>
@@ -179,7 +202,11 @@
       </div>
     </footer>
 
-
+    <dialog class="modal zoom" data-zoom-dialog aria-label="In pictures">
+      <figure><img alt="" data-zoom-image /><figcaption data-zoom-caption></figcaption></figure>
+      <button class="icon-button zoom__close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </dialog>
     <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/project-page.js"></script>
   </body>
 </html>
