@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>EPSI Tech — Adel Redjemi</title>
-    <meta name="description" content="E-commerce informatique en HTML/CSS/PHP/MySQL." />
+    <meta name="description" content="Une boutique en ligne en PHP et MySQL : catalogue, comptes clients et panier enregistré en base de données." />
     <meta name="theme-color" content="#000000" />
 
     <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
@@ -27,12 +27,12 @@
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:title" content="EPSI Tech — E-commerce informatique" />
-    <meta property="og:description" content="Site e-commerce de matériel informatique avec catalogue, authentification utilisateur et gestion de commandes en MySQL." />
+    <meta property="og:description" content="Une boutique de matériel informatique, du compte client au panier." />
     <meta property="og:url" content="https://adelredjemi.vercel.app/fr/projets/epsi-tech" />
     <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/epsi-tech/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="EPSI Tech — E-commerce informatique" />
-    <meta name="twitter:description" content="Site e-commerce de matériel informatique avec catalogue, authentification utilisateur et gestion de commandes en MySQL." />
+    <meta name="twitter:description" content="Une boutique de matériel informatique, du compte client au panier." />
     <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/projects/epsi-tech/og.jpg" />
 
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
@@ -66,7 +66,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
-          <a class="button button--small" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">CV</a>
+          <a class="button button--small" href="/fr/cv">CV</a>
           <button class="tool burger" type="button" data-burger data-open="Ouvrir le menu" data-close="Fermer le menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
           </button>
@@ -89,44 +89,51 @@
 
           <aside class="facts" aria-label="En bref">
             <dl>
-              <div><dt>Durée</dt><dd>Plusieurs semaines</dd></div>
-              <div><dt>Mon rôle</dt><dd>Dev Full Stack</dd></div>
-              <div><dt>Résultat</dt><dd>Site fonctionnel</dd></div>
-              <div><dt>Technologies</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>PHP</li><li>MySQL</li></ul></dd></div>
+              <div><dt>Équipe</dt><dd>En équipe, puis seul</dd></div>
+              <div><dt>Durée</dt><dd>Novembre 2025 – février 2026</dd></div>
+              <div><dt>Mon rôle</dt><dd>Interface, base de données, comptes et panier</dd></div>
+              <div><dt>Résultat</dt><dd>Boutique fonctionnelle en local</dd></div>
+              <div><dt>Technologies</dt><dd><ul class="tags"><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>XAMPP</li></ul></dd></div>
             </dl>
-            <div class="facts__links"><a class="button" href="https://github.com/adelred78" target="_blank" rel="noopener">Mon GitHub</a></div>
           </aside>
 
           <div class="project-body">
-          <p class="project-lede">Site e-commerce de matériel informatique avec catalogue, authentification utilisateur et gestion de commandes en MySQL.</p>
+          <p class="project-lede">Une boutique de matériel informatique, du compte client au panier.</p>
           <section aria-labelledby="context">
             <h2 id="context">Contexte</h2>
-            <p>Itération sur les compétences e-commerce avec une autre marque fictive&nbsp;: EPSI Tech, spécialiste du matériel informatique.</p>
+            <p>Projet transversal EPSI, commencé en groupe. J’ai ensuite repris le site seul, avec l’aide d’un assistant IA, pour corriger les erreurs et finir l’interface.</p>
           </section>
           <section aria-labelledby="problem">
             <h2 id="problem">Problème</h2>
-            <p>Reproduire un parcours d’achat complet sur un catalogue tech, avec gestion des stocks et statuts de commandes.</p>
+            <p>Construire un vrai parcours d’achat&nbsp;: créer un compte, choisir un produit, le retrouver dans son panier, avec un stock et des prix justes.</p>
           </section>
           <section aria-labelledby="solution">
             <h2 id="solution">Solution</h2>
-            <p>Architecture PHP classique, base MySQL relationnelle, interface user + interface admin séparées.</p>
+            <p>Trois tables MySQL liées&nbsp;: clients, articles et commandes. Le panier est enregistré en base, donc il ne se perd pas quand on ferme la page. Le prix est toujours relu dans la base, jamais pris dans ce que le navigateur envoie. Les mots de passe sont hachés et les requêtes préparées contre l’injection SQL.</p>
             <h3 class="sr-only">Comment ça marche</h3>
             <ol class="flow" style="--steps: 4">
-              <li><b>Catalogue</b><span class="muted">Produits et catégories</span></li>
-              <li><b>Compte</b><span class="muted">Connexion du client</span></li>
-              <li><b>Commande</b><span class="muted">Statut et stock</span></li>
-              <li><b>Gestion</b><span class="muted">Espace administrateur</span></li>
+              <li><b>Compte</b><span class="muted">Mot de passe haché</span></li>
+              <li><b>Catalogue</b><span class="muted">Stock affiché</span></li>
+              <li><b>Panier</b><span class="muted">Gardé en base</span></li>
+              <li><b>Commande</b><span class="muted">Prix revérifié</span></li>
             </ol>
           </section>
           <section aria-labelledby="work">
             <h2 id="work">Ce que j’ai fait</h2>
-            <ul class="done"><li>Conception de la base MySQL (produits, catégories, stocks, commandes)</li><li>Implémentation des pages catalogue et fiches produits</li><li>Authentification utilisateur</li><li>Gestion administrateur du catalogue</li></ul>
+            <ul class="done"><li>Identité visuelle et intégration de toutes les pages</li><li>Conception de la base de données et de ses relations</li><li>Inscription et connexion, avec mots de passe hachés</li><li>Panier&nbsp;: ajouter, regrouper les quantités, supprimer</li><li>Affichage du stock restant sur chaque produit</li></ul>
           </section>
           <section aria-labelledby="takeaways">
             <h2 id="takeaways">Ce que j’en retiens</h2>
-            <dl class="lessons"><div><dt>Pratiquer renforce</dt><dd>Reprendre les mêmes patterns sur un nouveau contexte ancre vraiment les acquis.</dd></div></dl>
+            <dl class="lessons"><div><dt>Ne jamais croire le navigateur</dt><dd>Un visiteur peut modifier ce que sa page envoie. Le serveur doit revérifier le prix.</dd></div><div><dt>Reprendre un code, même le sien</dt><dd>Revenir sur un projet terminé montre tout de suite ce qui manquait&nbsp;: des noms clairs et des pages testées.</dd></div></dl>
           </section>
-
+          <section aria-labelledby="gallery">
+            <h2 id="gallery">En images</h2>
+            <div class="gallery" data-gallery>
+              <figure><button type="button" data-zoom aria-label="Agrandir : La page d'accueil de la boutique."><img src="/assets/img/projects/epsi-tech/accueil.webp" width="1600" height="760" alt="" loading="lazy" decoding="async" /></button><figcaption>La page d’accueil de la boutique.</figcaption></figure>
+              <figure><button type="button" data-zoom aria-label="Agrandir : Une page produit, avec son prix et le stock restant."><img src="/assets/img/projects/epsi-tech/produit.webp" width="1600" height="760" alt="" loading="lazy" decoding="async" /></button><figcaption>Une page produit, avec son prix et le stock restant.</figcaption></figure>
+              <figure><button type="button" data-zoom aria-label="Agrandir : Le panier et son total."><img src="/assets/img/projects/epsi-tech/panier.webp" width="1600" height="760" alt="" loading="lazy" decoding="async" /></button><figcaption>Le panier et son total.</figcaption></figure>
+            </div>
+          </section>
           </div>
         </div>
       </article>
@@ -178,7 +185,11 @@
       </div>
     </footer>
 
-
+    <dialog class="modal zoom" data-zoom-dialog aria-label="En images">
+      <figure><img alt="" data-zoom-image /><figcaption data-zoom-caption></figcaption></figure>
+      <button class="icon-button zoom__close" type="button" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </dialog>
     <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/project-page.js"></script>
   </body>
 </html>

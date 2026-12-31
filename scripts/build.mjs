@@ -5,7 +5,7 @@
  *   node scripts/build.mjs
  *
  * Lit   : src/ (gabarits et textes) + data/*.json (projets, certifications, recommandations)
- * Écrit : accueil, Projets (liste et détail), Certifications, À propos et Contact, en français et en anglais
+ * Écrit : accueil, Projets (liste et détail), Certifications, À propos, Contact et CV, en français et en anglais
  *
  * Le HTML généré est versionné : Vercel sert des fichiers statiques, sans étape de build.
  */
@@ -18,6 +18,7 @@ import { projectPage } from '../src/project.mjs';
 import { certsPage } from '../src/certs.mjs';
 import { contactPage } from '../src/contact.mjs';
 import { aboutPage } from '../src/about.mjs';
+import { cvPage } from '../src/cv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', file), 'utf8'));
@@ -39,6 +40,8 @@ const pages = {
   'en/contact.html': contactPage('en'),
   'fr/a-propos.html': aboutPage('fr'),
   'en/about.html': aboutPage('en'),
+  'fr/cv.html': cvPage('fr', data),
+  'en/resume.html': cvPage('en', data),
 };
 for (const { slug } of data.projects) {
   pages[`fr/projets/${slug}.html`] = projectPage('fr', slug, data);

@@ -102,7 +102,7 @@
   transition: stroke-dasharray 0.9s var(--out);
 }
 
-.dial.is-locked .dial__arc {
+.js .dial.is-locked .dial__arc {
   stroke-dasharray: 34 66;
 }
 
@@ -110,9 +110,48 @@
   fill: var(--blue);
 }
 
+/* Le reflet du métal suit la souris : on tourne la lumière, sans redessiner les disques. */
+.dial .disc::before,
+.dial .disc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.dial .disc::before {
+  background: inherit;
+  transform: rotate(var(--glint, 0deg));
+}
+
+.dial .disc::after {
+  box-shadow: var(--disc-edge);
+}
+
+.dial.is-shining .disc::before {
+  will-change: transform;
+}
+
+/* Un anneau = un calque : le tourner ne redessine pas son texte. */
 .ring {
-  transform-box: view-box;
-  transform-origin: 500px 500px;
+  position: absolute;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.js .dial:not(.is-still) .dial__lock,
+.js .dial:not(.is-still) .ring {
+  will-change: transform;
+}
+
+.js .dial:not(.is-still) .ring__plain {
+  will-change: opacity;
 }
 
 /* Au chargement les anneaux attendent brouillés ; home.js les aligne ensuite. */
@@ -128,20 +167,22 @@
 }
 
 .ring__plain {
+  transition: opacity 0.35s;
+}
+
+.ring__plain text {
   fill: var(--ink);
-  font-family: var(--sans);
   font-size: 25px;
   font-weight: 500;
   font-family: var(--display);
   text-anchor: middle;
-  transition: opacity 0.35s;
 }
 
-.ring__plain[font-size='23'] {
+.ring__plain [font-size='23'] {
   font-size: 23px;
 }
 
-.ring__plain[font-size='20'] {
+.ring__plain [font-size='20'] {
   font-size: 20px;
 }
 
@@ -1096,7 +1137,7 @@
   }
 }
 
-/* Mouvement réduit : cadran déjà aligné, coffre déjà ouvert. */
+/* Mouvement réduit : cadran déjà aligné. */
 @media (prefers-reduced-motion: reduce) {
   .js .ring {
     transform: none;

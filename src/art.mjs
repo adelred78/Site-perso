@@ -45,31 +45,37 @@ function cipher(seed) {
 
 export function dial(label) {
   const hex = cipher(20270301);
-  const paths = RINGS.map(({ r }, i) => `<path id="ring-${i}" d="M500 ${500 + r}A${r} ${r} 0 0 1 500 ${500 - r}A${r} ${r} 0 0 1 500 ${500 + r}"/>`).join('');
+  // Un calque par anneau : la carte graphique le fait tourner sans redessiner le texte courbé.
   const rings = RINGS.map(({ r, gap, from, key, value, size }, i) => {
     const n = Math.floor((Math.PI * r - gap / 2) / 13.3);
     const offset = Math.round(Math.PI * r + gap / 2);
     const plain = (key ? `<tspan class="ring__key">${key} </tspan>` : '') + value;
-    return `              <g class="ring" data-ring data-from="${from}" style="--from: ${from}deg">
+    const edge = 470 - r; // le calque dépasse le tracé de 30 unités, juste assez pour le texte
+    const box = `viewBox="${edge} ${edge} ${1000 - 2 * edge} ${1000 - 2 * edge}"`;
+    return `            <div class="ring" data-ring data-from="${from}" style="inset: ${edge / 10}%; --from: ${from}deg" aria-hidden="true">
+              <svg ${box}>
+                <path id="ring-${i}" fill="none" d="M500 ${500 + r}A${r} ${r} 0 0 1 500 ${500 - r}A${r} ${r} 0 0 1 500 ${500 + r}"/>
                 <text class="ring__cipher"><textPath href="#ring-${i}">${hex(n)}</textPath></text>
                 <text class="ring__cipher"><textPath href="#ring-${i}" startOffset="${offset}">${hex(n)}</textPath></text>
-                <text class="ring__plain"${size ? ` font-size="${size}"` : ''}><textPath href="#ring-${i}" startOffset="50%">${plain}</textPath></text>
-              </g>`;
+              </svg>
+              <svg class="ring__plain" ${box}>
+                <text${size ? ` font-size="${size}"` : ''}><textPath href="#ring-${i}" startOffset="50%">${plain}</textPath></text>
+              </svg>
+            </div>`;
   }).join('\n');
   const discs = [4.8, 9.6, 14.4, 19.2, 24, 28.8, 33.6]
     .map((inset, i) => `<div class="disc" style="inset: ${inset}%; --turn: ${[14, -10, 20, -4, 16, -12, 8][i]}deg"></div>`)
     .join('');
 
-  return `<div class="dial" data-dial>
+  return `<div class="dial is-locked" data-dial>
             <div class="dial__glow"></div>
             <div class="disc disc--rim" style="inset: 0"></div>${discs}
-            <svg class="ticks" viewBox="0 0 1000 1000" aria-hidden="true">
-              <defs>${paths}</defs>
-              ${FINE}${BOLD}
+            <svg class="ticks" viewBox="0 0 1000 1000" aria-hidden="true">${FINE}${BOLD}</svg>
+            <svg class="ticks dial__lock" viewBox="0 0 1000 1000" aria-hidden="true">
               <circle class="dial__arc" cx="500" cy="500" r="498" pathLength="100"/>
               <path class="dial__index" d="M486 4h28l-14 34z"/>
-${rings}
             </svg>
+${rings}
             <button class="dial__hub" type="button" data-dial-spin aria-label="${label}">
               <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M84 402 210 110 336 402M146 308H274" fill="none" stroke="#f5f6f8" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><rect x="374" y="386" width="92" height="34" rx="8" fill="#5b8cff"/></svg>
             </button>

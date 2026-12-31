@@ -1,0 +1,215 @@
+/* cv.css — page CV (à charger après site.css). */
+
+.cv-head {
+  padding-block: 56px 44px;
+}
+
+.cv-head p {
+  margin-top: 20px;
+}
+
+/* ── Le document à gauche, les actions à droite ──────────── */
+.cv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 0 60px;
+  align-items: start;
+  padding-bottom: 120px;
+}
+
+.cv__page {
+  grid-area: 1 / 1;
+}
+
+/* La colonne reste visible pendant la lecture. */
+.cv__side {
+  position: sticky;
+  top: calc(var(--header) + 24px);
+  grid-area: 1 / 2;
+}
+
+.cv__actions {
+  display: grid;
+  gap: 12px;
+}
+
+.cv__actions svg {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+}
+
+.cv__facts {
+  margin-top: 28px;
+  font-size: 1rem;
+}
+
+.cv__facts dl > div {
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.cv__facts dt {
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.cv__facts dd {
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.cv__facts h2 {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.cv__facts li a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.cv__facts li a:hover {
+  color: var(--blue-ink);
+}
+
+.cv__facts .link {
+  margin-top: 14px;
+}
+
+/* La feuille : du papier blanc, dans les deux thèmes */
+.cv__sheet {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius-s);
+  background: #fff;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color 0.25s;
+}
+
+.cv__sheet:hover {
+  border-color: var(--blue);
+}
+
+.cv__sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cv__hint {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+}
+
+/* ── Agrandissement ──────────────────────────────────────── */
+.cv-zoom {
+  padding: 24px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.cv-zoom[open] {
+  display: block;
+}
+
+.cv-zoom img {
+  display: block;
+  width: max(960px, min(1240px, 100vw - 48px));
+  max-width: none;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius-s);
+  background: #fff;
+}
+
+.cv-zoom__close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--bg);
+}
+
+/* ── Tablette et téléphone : actions, document, puis détails ─ */
+@media (max-width: 1040px) {
+  .cv {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 88px;
+  }
+
+  .cv__side {
+    display: contents;
+  }
+
+  .cv__actions {
+    display: flex;
+    flex-wrap: wrap;
+    order: 1;
+    margin-bottom: 28px;
+  }
+
+  .cv__page {
+    order: 2;
+  }
+
+  .cv__facts {
+    order: 3;
+    margin-top: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cv-head {
+    padding-block: 36px 28px;
+  }
+
+  .cv__actions {
+    display: grid;
+  }
+}
+
+/* Imprimer la page n'imprime que le CV. */
+@media print {
+  .skip-link,
+  .header,
+  .footer,
+  .cv-head,
+  .cv__side,
+  .cv__hint {
+    display: none;
+  }
+
+  .cv,
+  .cv__page {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .cv__sheet {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .cv__sheet img {
+    width: auto;
+    height: 296mm;
+    margin-inline: auto;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}

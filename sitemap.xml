@@ -30,6 +30,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://adelredjemi.vercel.app/fr/cv</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/cv" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/resume" />
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://adelredjemi.vercel.app/fr/contact</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/contact" />
     <xhtml:link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/contact" />
@@ -78,6 +84,12 @@
     <loc>https://adelredjemi.vercel.app/en/about</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/a-propos" />
     <xhtml:link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/about" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adelredjemi.vercel.app/en/resume</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://adelredjemi.vercel.app/fr/cv" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adelredjemi.vercel.app/en/resume" />
     <priority>0.8</priority>
   </url>
   <url>

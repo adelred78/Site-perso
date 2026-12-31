@@ -3,6 +3,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf",
+      "destination": "/assets/cv/CV-Adel-Redjemi.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/cv",
+      "destination": "/fr/cv",
+      "permanent": false
+    },
+    {
+      "source": "/resume",
+      "destination": "/en/resume",
+      "permanent": false
+    },
+    {
       "source": "/fr/projets/git-workflow",
       "destination": "/fr/projets",
       "permanent": true

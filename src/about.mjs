@@ -2,7 +2,7 @@
  * src/about.mjs — gabarit de la page À propos : un article annoté, comme un plan.
  * Textes : src/about.content.mjs. Lettres dessinées : src/lettering.mjs. Interactions : js/about.js.
  */
-import { page, esc, external, flag, CV, ROUTES } from './site.mjs';
+import { page, esc, external, flag, ROUTES } from './site.mjs';
 import { WORDS, X_HEIGHT, ASCENDER } from './lettering.mjs';
 import { parse, draw } from '../js/bezier.mjs';
 import content, { MEDIUM } from './about.content.mjs';
@@ -195,7 +195,7 @@ ${c.more.languages[1].map(([code, name, level]) => `              <li>${flag(cod
             <dl class="passions">
 ${c.more.passions[1].map(([k, v]) => `              <div><dt>${k}</dt><dd class="muted">${v}</dd></div>`).join('\n')}
             </dl>
-            <div class="actions"><a class="button button--main" href="${r.contact}">${c.actions.contact}</a><a class="button" href="${CV}" ${external}>${c.actions.cv}</a></div>
+            <div class="actions"><a class="button button--main" href="${r.contact}">${c.actions.contact}</a><a class="button" href="${r.cv}">${c.actions.cv}</a></div>
           </div>
         </div>
       </section>`,

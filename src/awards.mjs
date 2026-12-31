@@ -1,6 +1,6 @@
 /**
- * src/awards.mjs — distinctions, fenêtre du certificat et porte de coffre
- * (accueil, Certifications, Contact). Textes : `awards` dans src/home.content.mjs.
+ * src/awards.mjs — distinctions et fenêtre du certificat (accueil, Certifications),
+ * porte de coffre (Contact). Textes : `awards` dans src/home.content.mjs.
  */
 import { esc } from './site.mjs';
 import { FINE, BOLD } from './art.mjs';
@@ -29,11 +29,8 @@ export const doors = `<div aria-hidden="true">${half('left')}${half('right')}</d
 
 export const certificate = (t) => `    <dialog class="modal certificate" data-certificate>
       <div class="certificate__in">
-        <div class="certificate__flash" aria-hidden="true"></div>
         <div class="certificate__frame">
           <img data-cert-img alt="" width="1600" height="1085" />
-          <div class="certificate__sheen" aria-hidden="true"></div>
-          ${doors}
         </div>
         <div class="certificate__foot">
           <p><b data-cert-name></b><span>${t.place}</span></p>

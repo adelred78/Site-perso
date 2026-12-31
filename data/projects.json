@@ -1140,103 +1140,155 @@
         "en": "EPSI Tech — IT Hardware E-commerce"
       },
       "subtitle": {
-        "fr": "Site e-commerce de matériel informatique avec catalogue, authentification utilisateur et gestion de commandes en MySQL.",
-        "en": "IT hardware e-commerce site with catalog, user auth and MySQL-backed order management."
+        "fr": "Une boutique de matériel informatique, du compte client au panier.",
+        "en": "A computer hardware store, from the customer account to the cart."
       },
       "pitch": {
-        "fr": "E-commerce informatique en HTML/CSS/PHP/MySQL.",
-        "en": "IT e-commerce in HTML/CSS/PHP/MySQL."
+        "fr": "Une boutique en ligne en PHP et MySQL : catalogue, comptes clients et panier enregistré en base de données.",
+        "en": "An online store in PHP and MySQL: catalogue, customer accounts and a cart stored in the database."
       },
       "meta": {
         "team": {
-          "fr": "Projet académique",
-          "en": "Academic project"
+          "fr": "En équipe, puis seul",
+          "en": "Team, then solo"
         },
         "duration": {
-          "fr": "Plusieurs semaines",
-          "en": "Several weeks"
+          "fr": "Novembre 2025 – février 2026",
+          "en": "November 2025 – February 2026"
         },
         "role": {
-          "fr": "Dev Full Stack",
-          "en": "Full Stack Dev"
+          "fr": "Interface, base de données, comptes et panier",
+          "en": "Interface, database, accounts and cart"
         },
         "result": {
-          "fr": "Site fonctionnel",
-          "en": "Working site"
+          "fr": "Boutique fonctionnelle en local",
+          "en": "Store working locally"
         }
       },
       "tech": [
+        "PHP",
+        "MySQL",
+        "JavaScript",
         "HTML",
         "CSS",
-        "PHP",
-        "MySQL"
+        "XAMPP"
       ],
       "links": {
-        "github": "https://github.com/adelred78",
+        "github": null,
         "demo": null,
         "certificate": null
       },
       "images": {
-        "gallery": []
+        "gallery": [
+          {
+            "src": "/assets/img/projects/epsi-tech/accueil.webp",
+            "width": 1600,
+            "height": 760,
+            "alt": {
+              "fr": "La page d'accueil de la boutique.",
+              "en": "The store's home page."
+            }
+          },
+          {
+            "src": "/assets/img/projects/epsi-tech/produit.webp",
+            "width": 1600,
+            "height": 760,
+            "alt": {
+              "fr": "Une page produit, avec son prix et le stock restant.",
+              "en": "A product page, with its price and remaining stock."
+            }
+          },
+          {
+            "src": "/assets/img/projects/epsi-tech/panier.webp",
+            "width": 1600,
+            "height": 760,
+            "alt": {
+              "fr": "Le panier et son total.",
+              "en": "The cart and its total."
+            }
+          }
+        ]
       },
       "content": {
         "context": {
-          "fr": "Itération sur les compétences e-commerce avec une autre marque fictive : EPSI Tech, spécialiste du matériel informatique.",
-          "en": "Iteration on e-commerce skills with another fictional brand: EPSI Tech, an IT hardware shop."
+          "fr": "Projet transversal EPSI, commencé en groupe. J'ai ensuite repris le site seul, avec l'aide d'un assistant IA, pour corriger les erreurs et finir l'interface.",
+          "en": "EPSI cross-functional project, started as a group. I then took the site over on my own, with the help of an AI assistant, to fix the errors and finish the interface."
         },
         "problem": {
-          "fr": "Reproduire un parcours d'achat complet sur un catalogue tech, avec gestion des stocks et statuts de commandes.",
-          "en": "Reproduce a full purchase flow on a tech catalog, with stock and order-status handling."
+          "fr": "Construire un vrai parcours d'achat : créer un compte, choisir un produit, le retrouver dans son panier, avec un stock et des prix justes.",
+          "en": "Building a real purchase flow: create an account, choose a product, find it in the cart, with correct stock and prices."
         },
         "solution": {
-          "fr": "Architecture PHP classique, base MySQL relationnelle, interface user + interface admin séparées.",
-          "en": "Classic PHP architecture, relational MySQL database, separate user and admin interfaces."
+          "fr": "Trois tables MySQL liées : clients, articles et commandes. Le panier est enregistré en base, donc il ne se perd pas quand on ferme la page. Le prix est toujours relu dans la base, jamais pris dans ce que le navigateur envoie. Les mots de passe sont hachés et les requêtes préparées contre l'injection SQL.",
+          "en": "Three linked MySQL tables: customers, products and orders. The cart is stored in the database, so it is not lost when the page closes. The price is always read from the database, never taken from what the browser sends. Passwords are hashed and queries are prepared against SQL injection."
         },
         "myWork": {
           "fr": [
-            "Conception de la base MySQL (produits, catégories, stocks, commandes)",
-            "Implémentation des pages catalogue et fiches produits",
-            "Authentification utilisateur",
-            "Gestion administrateur du catalogue"
+            "Identité visuelle et intégration de toutes les pages",
+            "Conception de la base de données et de ses relations",
+            "Inscription et connexion, avec mots de passe hachés",
+            "Panier : ajouter, regrouper les quantités, supprimer",
+            "Affichage du stock restant sur chaque produit"
           ],
           "en": [
-            "Designed MySQL database (products, categories, stock, orders)",
-            "Implemented catalog and product detail pages",
-            "User authentication",
-            "Admin catalog management"
+            "Visual identity and integration of every page",
+            "Designing the database and its relations",
+            "Sign-up and sign-in, with hashed passwords",
+            "Cart: add, merge quantities, remove",
+            "Showing the remaining stock on each product"
           ]
         },
         "takeaways": [
           {
             "title": {
-              "fr": "Pratiquer renforce",
-              "en": "Practice reinforces"
+              "fr": "Ne jamais croire le navigateur",
+              "en": "Never trust the browser"
             },
             "body": {
-              "fr": "Reprendre les mêmes patterns sur un nouveau contexte ancre vraiment les acquis.",
-              "en": "Reusing the same patterns in a new context really cements what you learned."
+              "fr": "Un visiteur peut modifier ce que sa page envoie. Le serveur doit revérifier le prix.",
+              "en": "A visitor can change what their page sends. The server must check the price again."
+            }
+          },
+          {
+            "title": {
+              "fr": "Reprendre un code, même le sien",
+              "en": "Taking over code, even your own"
+            },
+            "body": {
+              "fr": "Revenir sur un projet terminé montre tout de suite ce qui manquait : des noms clairs et des pages testées.",
+              "en": "Going back to a finished project shows right away what was missing: clear names and tested pages."
             }
           }
         ],
         "flow": [
           {
             "name": {
-              "fr": "Catalogue",
-              "en": "Catalog"
-            },
-            "text": {
-              "fr": "Produits et catégories",
-              "en": "Products and categories"
-            }
-          },
-          {
-            "name": {
               "fr": "Compte",
               "en": "Account"
             },
             "text": {
-              "fr": "Connexion du client",
-              "en": "Customer sign-in"
+              "fr": "Mot de passe haché",
+              "en": "Hashed password"
+            }
+          },
+          {
+            "name": {
+              "fr": "Catalogue",
+              "en": "Catalogue"
+            },
+            "text": {
+              "fr": "Stock affiché",
+              "en": "Stock shown"
+            }
+          },
+          {
+            "name": {
+              "fr": "Panier",
+              "en": "Cart"
+            },
+            "text": {
+              "fr": "Gardé en base",
+              "en": "Kept in database"
             }
           },
           {
@@ -1245,18 +1297,8 @@
               "en": "Order"
             },
             "text": {
-              "fr": "Statut et stock",
-              "en": "Status and stock"
-            }
-          },
-          {
-            "name": {
-              "fr": "Gestion",
-              "en": "Management"
-            },
-            "text": {
-              "fr": "Espace administrateur",
-              "en": "Admin area"
+              "fr": "Prix revérifié",
+              "en": "Price rechecked"
             }
           }
         ]
@@ -1617,7 +1659,7 @@
       "order": 16,
       "type": "personal",
       "category": "embedded",
-      "date": "2024",
+      "date": "2026",
       "badge": {
         "fr": "💡 Personnel",
         "en": "💡 Personal"
@@ -1627,12 +1669,12 @@
         "en": "Arduino LED Sequencer"
       },
       "subtitle": {
-        "fr": "Premier projet Arduino : contrôle séquentiel de LED en C++ embarqué.",
-        "en": "First Arduino project: sequential LED control in embedded C++."
+        "fr": "Trois LED, trois résistances et vingt-cinq lignes de code : mon premier programme qui agit sur un vrai objet.",
+        "en": "Three LEDs, three resistors and twenty-five lines of code: my first program that acts on a real object."
       },
       "pitch": {
-        "fr": "Découverte de la programmation embarquée via un montage simple mais maîtrisé.",
-        "en": "Discovering embedded programming through a simple but well-controlled build."
+        "fr": "Trois LED allumées l'une après l'autre par un Arduino Uno, pour comprendre le lien entre le code et le circuit.",
+        "en": "Three LEDs lit one after another by an Arduino Uno, to understand the link between code and circuit."
       },
       "meta": {
         "team": {
@@ -1640,16 +1682,16 @@
           "en": "Solo"
         },
         "duration": {
-          "fr": "Week-end",
-          "en": "Weekend"
+          "fr": "Février 2026",
+          "en": "February 2026"
         },
         "role": {
-          "fr": "Maker",
-          "en": "Maker"
+          "fr": "Montage et code",
+          "en": "Wiring and code"
         },
         "result": {
-          "fr": "Premier contact réussi avec l'embarqué",
-          "en": "Successful first taste of embedded"
+          "fr": "La séquence fonctionne",
+          "en": "The sequence works"
         }
       },
       "tech": [
@@ -1657,47 +1699,76 @@
         "C++"
       ],
       "links": {
-        "github": "https://github.com/adelred78",
+        "github": "https://github.com/adelred78/arduino-led-sequencer",
         "demo": null,
         "certificate": null
       },
       "images": {
-        "gallery": []
+        "gallery": [
+          {
+            "src": "/assets/img/projects/arduino-led/montage.webp",
+            "width": 1600,
+            "height": 1200,
+            "alt": {
+              "fr": "Le montage : trois LED et leurs résistances sur la plaque d'essai.",
+              "en": "The circuit: three LEDs and their resistors on the breadboard."
+            }
+          },
+          {
+            "src": "/assets/img/projects/arduino-led/code.webp",
+            "width": 1264,
+            "height": 754,
+            "alt": {
+              "fr": "Le programme complet, dans l'éditeur Arduino.",
+              "en": "The full program, in the Arduino editor."
+            }
+          }
+        ]
       },
       "content": {
         "context": {
-          "fr": "Premier vrai contact avec le hardware. Objectif : comprendre la boucle setup/loop d'Arduino, écrire mon premier programme embarqué.",
-          "en": "First real contact with hardware. Goal: understand Arduino's setup/loop, write my first embedded program."
+          "fr": "Un petit projet personnel pour découvrir l'électronique. Je voulais comprendre comment une ligne de code allume une vraie lampe.",
+          "en": "A small personal project to discover electronics. I wanted to understand how a line of code turns on a real light."
         },
         "problem": {
-          "fr": "Faire défiler une séquence de LED avec un timing précis, sans bloquer le programme principal.",
-          "en": "Cycle through an LED sequence with precise timing, without blocking the main program."
+          "fr": "Brancher trois LED sans les griller, puis les allumer l'une après l'autre, en boucle.",
+          "en": "Wiring three LEDs without burning them, then lighting them one after another, in a loop."
         },
         "solution": {
-          "fr": "Utilisation de millis() au lieu de delay() pour gérer le timing en non-bloquant. Code modulaire avec fonctions séparées par responsabilité.",
-          "en": "Used millis() instead of delay() for non-blocking timing. Modular code with functions split by responsibility."
+          "fr": "Chaque LED est reliée à une broche de l'Arduino, avec une résistance de 220 ohms qui limite le courant. Le programme allume une broche pendant un dixième de seconde, l'éteint, puis passe à la suivante.",
+          "en": "Each LED is connected to an Arduino pin, with a 220-ohm resistor that limits the current. The program turns a pin on for a tenth of a second, turns it off, then moves to the next one."
         },
         "myWork": {
           "fr": [
-            "Montage électronique (résistances, LED, câblage breadboard)",
-            "Programmation en C++ embarqué",
-            "Gestion du timing non-bloquant"
+            "Câblage sur une plaque d'essai : LED, résistances et masse",
+            "Programme en C++ pour Arduino",
+            "Réglage du rythme de la séquence"
           ],
           "en": [
-            "Electronics wiring (resistors, LEDs, breadboard)",
-            "Embedded C++ programming",
-            "Non-blocking timing logic"
+            "Breadboard wiring: LEDs, resistors and ground",
+            "C++ program for Arduino",
+            "Adjusting the rhythm of the sequence"
           ]
         },
         "takeaways": [
           {
             "title": {
-              "fr": "Le hardware change tout",
+              "fr": "Le matériel change tout",
               "en": "Hardware changes everything"
             },
             "body": {
-              "fr": "Un bug ici ne vient pas toujours du code — un câble mal mis, et tout casse.",
-              "en": "A bug here isn't always from the code — a loose wire breaks everything."
+              "fr": "Un problème ne vient pas toujours du code : un câble mal enfoncé suffit.",
+              "en": "A problem does not always come from the code: a loose wire is enough."
+            }
+          },
+          {
+            "title": {
+              "fr": "Ce que je ferais autrement",
+              "en": "What I would do differently"
+            },
+            "body": {
+              "fr": "Mon programme utilise delay(), qui bloque tout pendant l'attente. Avec millis() et une boucle sur les broches, il pourrait aussi lire un bouton.",
+              "en": "My program uses delay(), which blocks everything while waiting. With millis() and a loop over the pins, it could also read a button."
             }
           }
         ],
@@ -1714,32 +1785,32 @@
           },
           {
             "name": {
+              "fr": "Allumer",
+              "en": "On"
+            },
+            "text": {
+              "fr": "0,1 seconde",
+              "en": "0.1 second"
+            }
+          },
+          {
+            "name": {
+              "fr": "Éteindre",
+              "en": "Off"
+            },
+            "text": {
+              "fr": "Puis LED suivante",
+              "en": "Then next LED"
+            }
+          },
+          {
+            "name": {
               "fr": "loop()",
               "en": "loop()"
             },
             "text": {
-              "fr": "Tourne en continu",
-              "en": "Runs forever"
-            }
-          },
-          {
-            "name": {
-              "fr": "millis()",
-              "en": "millis()"
-            },
-            "text": {
-              "fr": "Le temps, sans bloquer",
-              "en": "Time, without blocking"
-            }
-          },
-          {
-            "name": {
-              "fr": "LED",
-              "en": "LED"
-            },
-            "text": {
-              "fr": "La suivante s'allume",
-              "en": "The next one lights up"
+              "fr": "On recommence",
+              "en": "Start again"
             }
           }
         ]
@@ -1888,7 +1959,7 @@
       "order": 14,
       "type": "academic",
       "category": "vr",
-      "date": "2025",
+      "date": "2026",
       "badge": {
         "fr": "🥽 VR",
         "en": "🥽 VR"
@@ -1898,122 +1969,154 @@
         "en": "VR Dream Experience"
       },
       "subtitle": {
-        "fr": "3 scènes immersives fantastiques conçues pour faire ressentir évasion et émerveillement.",
-        "en": "3 fantasy immersive scenes designed to evoke wonder and escape."
+        "fr": "Faire voyager quelqu'un sans qu'il quitte son domicile, en trois scènes.",
+        "en": "Taking someone on a journey without leaving home, in three scenes."
       },
       "pitch": {
-        "fr": "3 environnements VR construits sur Delightex pour explorer le storytelling immersif.",
-        "en": "3 VR environments built on Delightex to explore immersive storytelling."
+        "fr": "Une aventure en réalité virtuelle en trois étapes, construite à six sur Delightex : un village, une montagne, un château en ruines.",
+        "en": "A virtual reality adventure in three steps, built by a team of six on Delightex: a village, a mountain, a ruined castle."
       },
       "meta": {
         "team": {
-          "fr": "Projet académique",
-          "en": "Academic project"
+          "fr": "6 personnes",
+          "en": "6 people"
         },
         "duration": {
-          "fr": "Plusieurs séances",
-          "en": "Several sessions"
+          "fr": "Février 2026",
+          "en": "February 2026"
         },
         "role": {
-          "fr": "Concepteur VR",
-          "en": "VR designer"
+          "fr": "Scènes et cahier des charges",
+          "en": "Scenes and specifications"
         },
         "result": {
-          "fr": "3 scènes livrées",
-          "en": "3 scenes shipped"
+          "fr": "3 scènes et leur dossier",
+          "en": "3 scenes and their documentation"
         }
       },
       "tech": [
         "Delightex",
         "VR",
-        "Storytelling"
+        "Storyboard"
       ],
       "links": {
-        "github": "https://github.com/adelred78",
+        "github": "https://github.com/adelred78/Immersive-VR-How-to-Make-People-Dream",
         "demo": null,
-        "certificate": null
+        "certificate": null,
+        "githubLabel": {
+          "fr": "Voir le dossier sur GitHub",
+          "en": "See the files on GitHub"
+        }
       },
       "images": {
-        "gallery": []
+        "gallery": [
+          {
+            "src": "/assets/img/projects/vr-dream/village.webp",
+            "width": 1600,
+            "height": 722,
+            "alt": {
+              "fr": "Scène 1 : le village médiéval fortifié, de nuit.",
+              "en": "Scene 1: the fortified medieval village, at night."
+            }
+          },
+          {
+            "src": "/assets/img/projects/vr-dream/montagne.webp",
+            "width": 1600,
+            "height": 659,
+            "alt": {
+              "fr": "Scène 2 : la montagne enneigée et le chemin vers le château.",
+              "en": "Scene 2: the snowy mountain and the path to the castle."
+            }
+          },
+          {
+            "src": "/assets/img/projects/vr-dream/ruines.webp",
+            "width": 1600,
+            "height": 659,
+            "alt": {
+              "fr": "Scène 3 : les ruines sous la pluie, pour le combat final.",
+              "en": "Scene 3: the ruins in the rain, for the final fight."
+            }
+          }
+        ]
       },
       "content": {
         "context": {
-          "fr": "Atelier réalité virtuelle EPSI : explorer comment un environnement immersif peut susciter une émotion forte chez l'utilisateur.",
-          "en": "EPSI VR workshop: explore how an immersive environment can spark a strong emotional response in the user."
+          "fr": "Projet EPSI de réalité virtuelle. Certaines personnes ne peuvent pas voyager, pour une raison de santé, de mobilité ou d'argent. La question posée : comment les faire rêver quand même ?",
+          "en": "EPSI virtual reality project. Some people cannot travel, because of health, mobility or money. The question: how can you still make them dream?"
         },
         "problem": {
-          "fr": "Au-delà de la technique, comment construire une atmosphère qui transporte vraiment l'utilisateur ?",
-          "en": "Beyond the technical side, how do you build an atmosphere that truly transports the user?"
+          "fr": "Construire un univers qui donne envie d'avancer, avec un outil à l'espace limité, et sans donner le mal des transports.",
+          "en": "Building a world that makes you want to move forward, with a tool that limits space, and without causing motion sickness."
         },
         "solution": {
-          "fr": "Trois scènes complémentaires sur Delightex, chacune travaillant une émotion : émerveillement, évasion, contemplation. Choix d'éclairages, de palettes et de sons en fonction de l'intention.",
-          "en": "Three complementary scenes on Delightex, each working a different emotion: wonder, escape, contemplation. Lighting, palette and sound chosen to match the intent."
+          "fr": "Une aventure qui se suit dans l'ordre. On découvre un village médiéval, on monte vers un château pour y trouver une épée, puis on arrive dans des ruines sous la pluie pour l'affrontement final. Deux gestes suffisent : cliquer et se téléporter. La téléportation évite les longs déplacements, qui rendent malade en VR.",
+          "en": "An adventure you follow in order. You discover a medieval village, climb towards a castle to find a sword, then reach rainy ruins for the final fight. Two gestures are enough: click and teleport. Teleporting avoids long movements, which cause motion sickness in VR."
         },
         "myWork": {
           "fr": [
-            "Conception narrative des 3 scènes",
-            "Construction des environnements sur Delightex",
-            "Travail des éclairages et des palettes",
-            "Tests utilisateurs informels"
+            "Conception des trois scènes et de leur ordre",
+            "Construction des décors sur Delightex",
+            "Choix des lumières et des couleurs de chaque scène",
+            "Rédaction du cahier des charges et organisation du dépôt GitHub"
           ],
           "en": [
-            "Narrative design for the 3 scenes",
-            "Built environments in Delightex",
-            "Lighting and palette work",
-            "Informal user testing"
+            "Designing the three scenes and their order",
+            "Building the environments in Delightex",
+            "Choosing the light and colours of each scene",
+            "Writing the specifications and organising the GitHub repository"
           ]
         },
         "takeaways": [
           {
             "title": {
-              "fr": "L'atmosphère prime",
-              "en": "Atmosphere first"
+              "fr": "L'ambiance avant la technique",
+              "en": "Mood before technique"
             },
             "body": {
-              "fr": "En VR, le détail technique compte moins que l'intention émotionnelle.",
-              "en": "In VR, technical detail matters less than emotional intent."
+              "fr": "Une lumière bien choisie fait plus voyager qu'un décor très détaillé.",
+              "en": "Well-chosen light takes you further than a very detailed setting."
+            }
+          },
+          {
+            "title": {
+              "fr": "Ce qui manque encore",
+              "en": "What is still missing"
+            },
+            "body": {
+              "fr": "Il y a peu d'interactions et pas de vrai travail sur le son. C'est ce que nous ajouterions en premier.",
+              "en": "There are few interactions and no real sound design. That is what we would add first."
             }
           }
         ],
         "flow": [
           {
             "name": {
-              "fr": "Émotion",
-              "en": "Emotion"
+              "fr": "Village",
+              "en": "Village"
             },
             "text": {
-              "fr": "Ce qu'on veut faire ressentir",
-              "en": "What to make people feel"
+              "fr": "Découvrir le monde",
+              "en": "Discover the world"
             }
           },
           {
             "name": {
-              "fr": "Scène",
-              "en": "Scene"
+              "fr": "Montagne",
+              "en": "Mountain"
             },
             "text": {
-              "fr": "Décor et parcours",
-              "en": "Setting and path"
+              "fr": "Trouver l'épée",
+              "en": "Find the sword"
             }
           },
           {
             "name": {
-              "fr": "Lumière",
-              "en": "Light"
+              "fr": "Ruines",
+              "en": "Ruins"
             },
             "text": {
-              "fr": "Palette et ambiance",
-              "en": "Palette and mood"
-            }
-          },
-          {
-            "name": {
-              "fr": "Essai",
-              "en": "Trial"
-            },
-            "text": {
-              "fr": "Retours d'utilisateurs",
-              "en": "User feedback"
+              "fr": "Affronter le boss",
+              "en": "Face the boss"
             }
           }
         ]

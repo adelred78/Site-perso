@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Séquenceur de LED Arduino — Adel Redjemi</title>
-    <meta name="description" content="Découverte de la programmation embarquée via un montage simple mais maîtrisé." />
+    <meta name="description" content="Trois LED allumées l'une après l'autre par un Arduino Uno, pour comprendre le lien entre le code et le circuit." />
     <meta name="theme-color" content="#000000" />
 
     <!-- Thème posé avant le premier affichage : pas de flash. Sombre par défaut, sinon le choix du visiteur. -->
@@ -27,12 +27,12 @@
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:title" content="Séquenceur de LED Arduino" />
-    <meta property="og:description" content="Premier projet Arduino : contrôle séquentiel de LED en C++ embarqué." />
+    <meta property="og:description" content="Trois LED, trois résistances et vingt-cinq lignes de code : mon premier programme qui agit sur un vrai objet." />
     <meta property="og:url" content="https://adelredjemi.vercel.app/fr/projets/arduino-led" />
     <meta property="og:image" content="https://adelredjemi.vercel.app/assets/img/projects/arduino-led/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Séquenceur de LED Arduino" />
-    <meta name="twitter:description" content="Premier projet Arduino : contrôle séquentiel de LED en C++ embarqué." />
+    <meta name="twitter:description" content="Trois LED, trois résistances et vingt-cinq lignes de code : mon premier programme qui agit sur un vrai objet." />
     <meta name="twitter:image" content="https://adelredjemi.vercel.app/assets/img/projects/arduino-led/og.jpg" />
 
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
@@ -66,7 +66,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tool__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
-          <a class="button button--small" href="/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10" target="_blank" rel="noopener">CV</a>
+          <a class="button button--small" href="/fr/cv">CV</a>
           <button class="tool burger" type="button" data-burger data-open="Ouvrir le menu" data-close="Fermer le menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
           </button>
@@ -79,7 +79,7 @@
       <article>
         <header class="wrap project-head">
           <a class="back" href="/fr/projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Tous les projets</a>
-          <p class="project-kind">Embarqué et IoT, projet personnel <span class="muted">2024</span></p>
+          <p class="project-kind">Embarqué et IoT, projet personnel <span class="muted">2026</span></p>
           <h1>Séquenceur de LED Arduino</h1>
         </header>
 
@@ -89,44 +89,50 @@
           <aside class="facts" aria-label="En bref">
             <dl>
               <div><dt>Équipe</dt><dd>Solo</dd></div>
-              <div><dt>Durée</dt><dd>Week-end</dd></div>
-              <div><dt>Mon rôle</dt><dd>Maker</dd></div>
-              <div><dt>Résultat</dt><dd>Premier contact réussi avec l’embarqué</dd></div>
+              <div><dt>Durée</dt><dd>Février 2026</dd></div>
+              <div><dt>Mon rôle</dt><dd>Montage et code</dd></div>
+              <div><dt>Résultat</dt><dd>La séquence fonctionne</dd></div>
               <div><dt>Technologies</dt><dd><ul class="tags"><li>Arduino Uno</li><li>C++</li></ul></dd></div>
             </dl>
-            <div class="facts__links"><a class="button" href="https://github.com/adelred78" target="_blank" rel="noopener">Mon GitHub</a></div>
+            <div class="facts__links"><a class="button" href="https://github.com/adelred78/arduino-led-sequencer" target="_blank" rel="noopener">Code sur GitHub</a></div>
           </aside>
 
           <div class="project-body">
-          <p class="project-lede">Premier projet Arduino&nbsp;: contrôle séquentiel de LED en C++ embarqué.</p>
+          <p class="project-lede">Trois LED, trois résistances et vingt-cinq lignes de code&nbsp;: mon premier programme qui agit sur un vrai objet.</p>
           <section aria-labelledby="context">
             <h2 id="context">Contexte</h2>
-            <p>Premier vrai contact avec le hardware. Objectif&nbsp;: comprendre la boucle setup/loop d’Arduino, écrire mon premier programme embarqué.</p>
+            <p>Un petit projet personnel pour découvrir l’électronique. Je voulais comprendre comment une ligne de code allume une vraie lampe.</p>
           </section>
           <section aria-labelledby="problem">
             <h2 id="problem">Problème</h2>
-            <p>Faire défiler une séquence de LED avec un timing précis, sans bloquer le programme principal.</p>
+            <p>Brancher trois LED sans les griller, puis les allumer l’une après l’autre, en boucle.</p>
           </section>
           <section aria-labelledby="solution">
             <h2 id="solution">Solution</h2>
-            <p>Utilisation de millis() au lieu de delay() pour gérer le timing en non-bloquant. Code modulaire avec fonctions séparées par responsabilité.</p>
+            <p>Chaque LED est reliée à une broche de l’Arduino, avec une résistance de 220 ohms qui limite le courant. Le programme allume une broche pendant un dixième de seconde, l’éteint, puis passe à la suivante.</p>
             <h3 class="sr-only">Comment ça marche</h3>
             <ol class="flow" style="--steps: 4">
               <li><b>setup()</b><span class="muted">Broches en sortie</span></li>
-              <li><b>loop()</b><span class="muted">Tourne en continu</span></li>
-              <li><b>millis()</b><span class="muted">Le temps, sans bloquer</span></li>
-              <li><b>LED</b><span class="muted">La suivante s’allume</span></li>
+              <li><b>Allumer</b><span class="muted">0,1 seconde</span></li>
+              <li><b>Éteindre</b><span class="muted">Puis LED suivante</span></li>
+              <li><b>loop()</b><span class="muted">On recommence</span></li>
             </ol>
           </section>
           <section aria-labelledby="work">
             <h2 id="work">Ce que j’ai fait</h2>
-            <ul class="done"><li>Montage électronique (résistances, LED, câblage breadboard)</li><li>Programmation en C++ embarqué</li><li>Gestion du timing non-bloquant</li></ul>
+            <ul class="done"><li>Câblage sur une plaque d’essai&nbsp;: LED, résistances et masse</li><li>Programme en C++ pour Arduino</li><li>Réglage du rythme de la séquence</li></ul>
           </section>
           <section aria-labelledby="takeaways">
             <h2 id="takeaways">Ce que j’en retiens</h2>
-            <dl class="lessons"><div><dt>Le hardware change tout</dt><dd>Un bug ici ne vient pas toujours du code&nbsp;: un câble mal mis, et tout casse.</dd></div></dl>
+            <dl class="lessons"><div><dt>Le matériel change tout</dt><dd>Un problème ne vient pas toujours du code&nbsp;: un câble mal enfoncé suffit.</dd></div><div><dt>Ce que je ferais autrement</dt><dd>Mon programme utilise delay(), qui bloque tout pendant l’attente. Avec millis() et une boucle sur les broches, il pourrait aussi lire un bouton.</dd></div></dl>
           </section>
-
+          <section aria-labelledby="gallery">
+            <h2 id="gallery">En images</h2>
+            <div class="gallery" data-gallery>
+              <figure><button type="button" data-zoom aria-label="Agrandir : Le montage : trois LED et leurs résistances sur la plaque d'essai."><img src="/assets/img/projects/arduino-led/montage.webp" width="1600" height="1200" alt="" loading="lazy" decoding="async" /></button><figcaption>Le montage&nbsp;: trois LED et leurs résistances sur la plaque d’essai.</figcaption></figure>
+              <figure><button type="button" data-zoom aria-label="Agrandir : Le programme complet, dans l'éditeur Arduino."><img src="/assets/img/projects/arduino-led/code.webp" width="1264" height="754" alt="" loading="lazy" decoding="async" /></button><figcaption>Le programme complet, dans l’éditeur Arduino.</figcaption></figure>
+            </div>
+          </section>
           </div>
         </div>
       </article>
@@ -178,7 +184,11 @@
       </div>
     </footer>
 
-
+    <dialog class="modal zoom" data-zoom-dialog aria-label="En images">
+      <figure><img alt="" data-zoom-image /><figcaption data-zoom-caption></figcaption></figure>
+      <button class="icon-button zoom__close" type="button" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </dialog>
     <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/project-page.js"></script>
   </body>
 </html>

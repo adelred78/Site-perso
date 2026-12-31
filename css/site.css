@@ -1,7 +1,6 @@
 /*
  * site.css — socle du portfolio v3 : couleurs des deux thèmes, typographie, boutons,
- * en-tête, pied de page, métal et fenêtres. Chargé par les pages passées au nouveau design.
- * (Les anciennes pages utilisent encore tokens.css / base.css / components.css.)
+ * en-tête, pied de page, métal et fenêtres. Chargé par toutes les pages.
  */
 
 /* ── Polices ─────────────────────────────────────────────── */
@@ -64,7 +63,8 @@
   --tick: #7d828c;
   --tick-bold: #e8eaee;
   --handle: linear-gradient(90deg, #5a606b, #e8eaee, #4a4f59);
-  --disc-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(255 255 255 / 0.05), 0 0 0 2px #000,
+  --disc-edge: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  --disc-shadow: var(--disc-edge), 0 0 0 2px #000,
     0 14px 34px rgb(0 0 0 / 0.9);
   --metal-edge: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 0 0 2px var(--bg);
   --cipher: 0.2;
@@ -120,7 +120,8 @@
   --tick: #7d848f;
   --tick-bold: #1a1c20;
   --handle: linear-gradient(90deg, #15171a, #4a4f59, #0b0c0d);
-  --disc-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 0 0 1px #8b929e,
+  --disc-edge: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(255 255 255 / 0.7);
+  --disc-shadow: var(--disc-edge), 0 0 0 1px #8b929e,
     0 10px 26px rgb(24 34 58 / 0.3);
   --metal-edge: inset 0 0 0 1px rgb(24 34 58 / 0.22), 0 0 0 2px var(--bg);
   --cipher: 0.36;
@@ -360,6 +361,11 @@ strong {
 }
 
 /* ── En-tête ─────────────────────────────────────────────── */
+/* Le bouton CV, quand on est sur la page CV */
+.header .button[aria-current] {
+  border-color: var(--blue);
+}
+
 .header {
   position: sticky;
   top: 0;

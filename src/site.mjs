@@ -7,11 +7,11 @@ export const SITE = 'https://adelredjemi.vercel.app';
 export const LINKEDIN = 'https://www.linkedin.com/in/m-redjemi/';
 export const GITHUB = 'https://github.com/adelred78';
 export const EMAIL = 'redjemitechkraft@gmail.com';
-export const CV = '/assets/cv/Redjemi_Adel_Curriculum_officiel.pdf?v=2026-10';
+export const CV = '/assets/cv/CV-Adel-Redjemi.pdf?v=2026-10';
 
 export const ROUTES = {
-  fr: { home: '/fr/', projects: '/fr/projets', certs: '/fr/certifications', about: '/fr/a-propos', contact: '/fr/contact' },
-  en: { home: '/en/', projects: '/en/projects', certs: '/en/certifications', about: '/en/about', contact: '/en/contact' },
+  fr: { home: '/fr/', projects: '/fr/projets', certs: '/fr/certifications', about: '/fr/a-propos', contact: '/fr/contact', cv: '/fr/cv' },
+  en: { home: '/en/', projects: '/en/projects', certs: '/en/certifications', about: '/en/about', contact: '/en/contact', cv: '/en/resume' },
 };
 
 const T = {
@@ -87,7 +87,7 @@ export function page(p) {
   const other = lang === 'fr' ? 'en' : 'fr';
   const route = (l) => p.routes?.[l] ?? ROUTES[l][key];
   const url = (l) => SITE + route(l);
-  const image = SITE + (p.image ?? '/assets/img/og/og-home.jpg');
+  const image = SITE + (p.image ?? '/assets/img/og/portfolio.jpg');
   const links = Object.entries(t.pages);
   const current = (k) => (k === key ? ` aria-current="${p.routes ? 'true' : 'page'}"` : '');
 
@@ -154,7 +154,7 @@ ${links.map(([k, label]) => `            <li><a href="${ROUTES[lang][k]}"${curre
             ${icon('<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>', ' class="tool__moon"')}
             ${icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>', ' class="tool__sun"')}
           </button>
-          <a class="button button--small" href="${CV}" ${external}>${t.cv}</a>
+          <a class="button button--small" href="${ROUTES[lang].cv}"${current('cv')}>${t.cv}</a>
           <button class="tool burger" type="button" data-burger data-open="${t.menuOpen}" data-close="${t.menuClose}" aria-label="${t.menuOpen}" aria-expanded="false" aria-controls="nav">
             ${icon('<path d="M3 8h18"/><path d="M3 16h18"/>')}
           </button>

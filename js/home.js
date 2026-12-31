@@ -13,7 +13,7 @@ const SNAP = 14; // degrés : en dessous, l'anneau relâché se cale tout seul
 
 /** Ramène un angle entre -180 et 180°. */
 const normalize = (deg) => ((((deg + 180) % 360) + 360) % 360) - 180;
-const ease = (x) => (x < 0.5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2);
+const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
 
 function initDial() {
   const dial = document.querySelector('[data-dial]');
@@ -22,55 +22,71 @@ function initDial() {
   const rings = [...dial.querySelectorAll('[data-ring]')];
   const start = rings.map((ring) => Number(ring.dataset.from));
   let angles = reduceMotion.matches ? rings.map(() => 0) : [...start];
-  let frame = 0;
-  let timer = 0;
+  let turning = null; // mouvement en cours : { from, target, anims }
+  let timers = [];
 
-  const paint = () => {
-    let open = true;
-    rings.forEach((ring, i) => {
-      const lit = Math.abs(normalize(angles[i])) < 1.5;
-      open &&= lit;
-      ring.style.transform = `rotate(${angles[i].toFixed(2)}deg)`;
-      ring.classList.toggle('is-lit', lit);
-    });
-    dial.classList.toggle('is-locked', !open);
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const place = (i) => (rings[i].style.transform = `rotate(${angles[i].toFixed(2)}deg)`);
+  const isLit = (deg) => Math.abs(normalize(deg)) < 1.5;
+
+  const light = (i, on) => {
+    rings[i].classList.toggle('is-lit', on);
+    dial.classList.toggle('is-locked', !rings.every((ring) => ring.classList.contains('is-lit')));
+  };
+  const settle = () => rings.forEach((_, i) => (place(i), light(i, isLit(angles[i]))));
+
+  /** Arrête tout et garde les anneaux là où ils sont. */
+  const halt = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (!turning) return;
+    const { from, target, anims } = turning;
+    turning = null;
+    angles = anims.map((anim, i) => from[i] + (target[i] - from[i]) * (anim.effect.getComputedTiming().progress ?? 0));
+    rings.forEach((_, i) => place(i));
+    anims.forEach((anim) => anim.cancel());
   };
 
-  /** Fait tourner les anneaux vers `target`, chacun décalé de `stagger` ms. */
+  /**
+   * Fait tourner les anneaux vers `target`, chacun décalé de `stagger` ms.
+   * L'animation est confiée au navigateur : elle reste fluide même pendant le chargement de la page.
+   */
   const turn = (target, duration, stagger, done) => {
-    cancelAnimationFrame(frame);
+    halt();
     if (reduceMotion.matches) {
       angles = [...target];
-      paint();
+      settle();
       done?.();
       return;
     }
     const from = [...angles];
-    const t0 = performance.now();
-    const step = (now) => {
-      let running = false;
-      angles = from.map((a, i) => {
-        const x = Math.min(1, Math.max(0, (now - t0 - i * stagger) / duration));
-        running ||= x < 1;
-        return a + (target[i] - a) * ease(x);
-      });
-      paint();
-      if (running) frame = requestAnimationFrame(step);
-      else done?.();
-    };
-    frame = requestAnimationFrame(step);
+    dial.classList.remove('is-still');
+    const anims = rings.map((ring, i) =>
+      ring.animate([{ transform: `rotate(${from[i]}deg)` }, { transform: `rotate(${target[i]}deg)` }], { duration, delay: i * stagger, easing: EASE, fill: 'both' })
+    );
+    turning = { from, target, anims };
+
+    rings.forEach((_, i) => {
+      const travel = Math.abs(target[i] - from[i]);
+      if (travel < 1.5) return light(i, isLit(target[i]));
+      // L'anneau s'éteint en partant et s'allume dans son dernier degré et demi.
+      later(() => light(i, false), i * stagger + duration * 0.2);
+      if (isLit(target[i])) later(() => light(i, true), i * stagger + duration * (1 - (3 / travel) ** 0.25 / 2));
+    });
+    later(() => {
+      halt();
+      angles = [...target];
+      settle();
+      done?.();
+      if (!done) later(() => dial.classList.add('is-still'), 500);
+    }, duration + (rings.length - 1) * stagger + 40);
   };
 
   const align = () => turn(angles.map((a) => a - normalize(a)), 1300, 190);
 
   const scramble = () => {
-    clearTimeout(timer);
-    turn(
-      angles.map((a, i) => a + start[(i + 3) % start.length]),
-      700,
-      40,
-      () => (timer = setTimeout(align, 260))
-    );
+    halt();
+    turn(angles.map((a, i) => a + start[(i + 3) % start.length]), 700, 40, () => later(align, 260));
   };
 
   dial.querySelector('[data-dial-spin]').addEventListener('click', scramble);
@@ -87,8 +103,8 @@ function initDial() {
   dial.addEventListener('pointerdown', (e) => {
     const { radius, deg } = locate(e);
     if (e.button || radius < HUB || radius > RING_OUTER) return;
-    cancelAnimationFrame(frame);
-    clearTimeout(timer);
+    halt();
+    dial.classList.remove('is-still');
     held = { ring: Math.min(rings.length - 1, Math.floor((RING_OUTER - radius) / RING_WIDTH)), deg };
     dial.setPointerCapture(e.pointerId);
     dial.classList.add('is-held');
@@ -99,7 +115,8 @@ function initDial() {
     const { deg } = locate(e);
     angles[held.ring] += normalize(deg - held.deg);
     held.deg = deg;
-    paint();
+    place(held.ring);
+    light(held.ring, isLit(angles[held.ring]));
   });
 
   const release = () => {
@@ -113,18 +130,27 @@ function initDial() {
   dial.addEventListener('pointercancel', release);
 
   /* La lumière du métal suit la souris */
-  let light = 0;
-  document.querySelector('[data-hero]').addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' || light) return;
-    light = requestAnimationFrame(() => {
-      light = 0;
+  let glint = 0;
+  const hero = document.querySelector('[data-hero]');
+  hero.addEventListener('pointerleave', () => dial.classList.remove('is-shining'));
+  hero.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || glint || turning) return;
+    dial.classList.add('is-shining');
+    glint = requestAnimationFrame(() => {
+      glint = 0;
       const box = dial.getBoundingClientRect();
-      dial.style.setProperty('--light', `${(((e.clientX - box.left) / box.width - 0.5) * 46).toFixed(1)}deg`);
+      dial.style.setProperty('--glint', `${(((e.clientX - box.left) / box.width - 0.5) * 46).toFixed(1)}deg`);
     });
   });
 
-  paint();
-  if (!reduceMotion.matches) timer = setTimeout(() => turn(rings.map(() => 0), 1500, 230), 450);
+  settle();
+  if (reduceMotion.matches) return void dial.classList.add('is-still');
+
+  /* Ouverture : on attend les polices (1 s au plus), sinon le texte serait redessiné en plein mouvement. */
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  Promise.all([wait(450), Promise.race([document.fonts.ready, wait(1000)])]).then(() => {
+    if (!held && !turning && !timers.length) turn(rings.map(() => 0), 1500, 230);
+  });
 }
 
 /* ── Recommandations ─────────────────────────────────────── */
